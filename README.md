@@ -407,8 +407,10 @@ $chart SnapShot -renderer "svg" -html $html
 ```
 > [!NOTE]   
 > - A temporary file is created when the command is executed (This may change in future versions of `ticklEcharts`).   
-> - Method not supported with 'chart3D' class.
+> - `SnapShot` method is not compatible with `chart3D` class.
 > - Highly unstable, depends on the version of `Chromium` installed.   
+> - Since version **3.2.8** an effort has been made to improve the debugging process and 
+>   to take advantage of the `chrome devtools protocol` with the `websocket` package.
 
 Global variables :
 -------------------------
