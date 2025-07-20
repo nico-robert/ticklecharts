@@ -28,7 +28,6 @@ foreach class {
             # Returns full path if 'png|svg' renderer,
             # data if 'base64' renderer or '-1' if there is an error.
             try {
-
                 my variable browser
                 my variable forever
                 my variable isrendered
@@ -186,6 +185,11 @@ foreach class {
                 set fileUrl "file://$tmpfile"
             }
 
+            if {$::ticklecharts::snapdebug} {
+                puts stderr "DEBUG: $exe\
+                    port=$port address=$address url=$fileUrl"
+            }
+
             set cmd [list $exe \
                         --remote-debugging-port=$port \
                         --remote-debugging-address=$address \
@@ -225,12 +229,17 @@ foreach class {
                 set browser 2
             } elseif {$result >= 0} {
                 if {[string match {*ERROR:*} $line]} {
-                    # Errors to ignore (specific to Edge/Chrome)
+                    # Errors to ignore (specific to Edge/Chrome or macOS).
+                    # These errors are not critical and can be ignored.
+                    # They are not related to the 'SnapShot' method.
                     if {
                         [string match "*error code 577*" $line] ||
                         [string match "*EDGE_IDENTITY:*" $line] ||
                         [string match "*edge_auth_errors*" $line] ||
                         [string match "*kImplicitSignInFailure*" $line] ||
+                        [string match "*CVDisplayLinkCreateWithCGDisplay failed*" $line] ||
+                        [string match "*TASK_CATEGORY_POLICY*" $line] ||
+                        [string match "*TASK_SUPPRESSION_POLICY*" $line] ||
                         [string match "*kAccountProviderFetchError*" $line]
                     } {
                         if {$::ticklecharts::snapdebug} {
