@@ -215,6 +215,9 @@ oo::class create ticklecharts::eStruct {
             set k    [string range $key 0 end-$len]
             # In case there are spaces in the key.
             set k [ticklecharts::mapSpaceString $k]
+            # Replace them with '%%', to avoid any problem
+            # with Tcl substitution in the key name.
+            set k [string map {% %%} $k]
 
             if {
                 ($type eq "") || $type ni {
@@ -235,7 +238,7 @@ oo::class create ticklecharts::eStruct {
                     if {![ticklecharts::iseStructClass $info]} {
                         error "wrong # args: Should be a 'eStruct'\
                                class if type '$type' is specified\
-                               for '$k' property in struct '$name'."
+                               for '$key' property in struct '$name'."
                     }
                     set type [$info sType]
                 }
@@ -249,12 +252,12 @@ oo::class create ticklecharts::eStruct {
                     if {![ticklecharts::iseListClass $info]} {
                         error "wrong # args: Should be a 'eList'\
                                class if type '$type' is specified\
-                               for '$k' property in struct '$name'."
+                               for '$key' property in struct '$name'."
                     }
                     set mylType [$info lType]
                     if {$mylType ne $type} {
                         error "Type in structure for 'eList' class doesn't\
-                               match with '$type' subtype for '$k' property\
+                               match with '$type' subtype for '$key' property\
                                in struct '$name'."
                     }
                     if {$mylType eq "elist.o"} {set info [$info get]}
@@ -262,28 +265,28 @@ oo::class create ticklecharts::eStruct {
                 list.d - list.o - list.n - list.s {
                     if {![ticklecharts::isListOfList $info]} {
                         error "'$type' should be a list of list\
-                                for '$k' property in struct '$name'."
+                                for '$key' property in struct '$name'."
                     }
                 }
                 str.e {
                     if {![ticklecharts::iseStringClass $info]} {
                         error "wrong # args: Should be a 'eString'\
                                class if type 'str.e' is specified\
-                               for '$k' property in struct '$name'."
+                               for '$key' property in struct '$name'."
                     }
                 }
                 jsfunc {
                     if {[ticklecharts::typeOf $info] ne "jsfunc"} {
                         error "wrong # args: Should be a 'jsfunc'\
                                class if type 'jsfunc' is specified\
-                               for '$k' property in struct '$name'."
+                               for '$key' property in struct '$name'."
                     }
                 }
                 e.color {
                     if {[ticklecharts::typeOf $info] ne "e.color"} {
                         error "wrong # args: Should be a 'e.color'\
                                class if type 'e.color' is specified\
-                               for '$k' property in struct '$name'."
+                               for '$key' property in struct '$name'."
                     }
                 }
                 str {
