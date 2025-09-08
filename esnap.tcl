@@ -560,7 +560,9 @@ proc ticklecharts::htmlTmpFile {html} {
     }
     # Temp directory not found, writes file 
     # according to script directory.
-    if {$tmpdir eq ""} {set tmpdir [info script]}
+    if {$tmpdir eq ""} {
+        set tmpdir [file dirname [info script]]
+    }
 
     set htmltmpfile [file join $tmpdir [clock click].html]
     set fp [open $htmltmpfile w+]
