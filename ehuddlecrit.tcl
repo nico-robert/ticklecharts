@@ -36,46 +36,45 @@ set CONTAINERH [format {{%s}} [join $cht ", "]]
 package require critcl
 
 # Tcl version
-set tcl_version [info tclversion]
-if {($tcl_version eq "8.6") &&
-    ([ticklecharts::vCompare [package present critcl] "3.3"] < 0)
+if {[package vsatisfies [package provide Tcl] 8.6] &&
+    ([package vcompare [package provide critcl] "3.3"] < 0)
 } {
     critcl::tcl 8.6
 }
 
-if {([ticklecharts::vCompare $tcl_version "9.0"] >= 0) &&
-    ([ticklecharts::vCompare [package present critcl] "3.3"] < 0)
+if {[package vsatisfies [package provide Tcl] 9.0-] &&
+    ([package vcompare [package provide critcl] "3.3"] < 0)
 } {
     error "'critcl' version 3.3 or higher is required with Tcl9."
 }
 
-# SIZEMAX definition for Tcl 8.6.
-if {$tcl_version eq "8.6"} {
-    set DEFSIZEMAX {
-        #ifndef TCL_SIZE_MAX
-            typedef int Tcl_Size;
-            # define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj
-            # define Tcl_NewSizeIntObj Tcl_NewIntObj
-            # define TCL_SIZE_MAX      INT_MAX
-            # define TCL_SIZE_MODIFIER ""
-        #endif
-    }
-} else {
-    set DEFSIZEMAX "// Not required with Tcl9 or supported by critcl."
+if {[package vsatisfies [package provide Tcl] 9.0-]} {
+    critcl::tcl 9
+}
+
+if {![critcl::compiling]} {
+    error "ticklecharts(error): Unable to build project,\
+          no proper compiler found."
 }
 
 set critCmd [string map [list \
         "%LENHTYPE%"   $LENHTYPE \
         "%HTYPE%"      $HTYPE \
         "%CONTAINERH%" $CONTAINERH \
-        "%DEFSIZEMAX%" $DEFSIZEMAX \
     ] {
         critcl::ccode {
             #include <stdio.h>
             #include <string.h>
 
-            // SIZEMAX definition for Tcl 8.6.
-            %DEFSIZEMAX%
+            #if TCL_MAJOR_VERSION == 8
+                #ifndef TCL_SIZE_MAX
+                    typedef int Tcl_Size;
+                    # define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj
+                    # define Tcl_NewSizeIntObj Tcl_NewIntObj
+                    # define TCL_SIZE_MAX      INT_MAX
+                    # define TCL_SIZE_MODIFIER ""
+                #endif
+            #endif
 
             const char *HUDDLETYPE[%LENHTYPE%]    = %HTYPE%;
             const char *HCONTAINER[%LENHTYPE%][2] = %CONTAINERH%;
