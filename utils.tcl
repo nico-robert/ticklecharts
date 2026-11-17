@@ -962,13 +962,9 @@ proc ticklecharts::isListOfList {args} {
     # false otherwise.
 
     # Cleans up the list of braces, spaces.
-    regsub -all -line {(^\s+)|(\s+$)|\n|\t} $args {} str
+    set str [regsub -all -line {\s+} $args {}]
 
-    return [expr {
-            [string range $str 0 1] eq "\{\{" &&
-            [string range $str end-1 end] eq "\}\}"
-        }
-    ]
+    return [string match "{{*}}" $str]
 }
 
 proc ticklecharts::uuid {} {
