@@ -935,6 +935,26 @@ oo::define ticklecharts::chart {
         return {}
     }
 
+    method AddChordSeries {args} {
+        # Add data series chart (use only for chord chart)
+        #
+        # args - Options described below.
+        #
+        # gets default option values : [self] getOptions -series chord
+        # or
+        # from doc : https://echarts.apache.org/en/option.html#series-chord
+        #
+        # Returns nothing
+        classvar indexchordseries
+
+        set options [ticklecharts::chordSeries [incr indexchordseries] $args]
+        set f [ticklecharts::optsToEchartsHuddle $options]
+
+        lappend _options @D=series [list {*}$f]
+
+        return {}
+    }
+
     method AddJSON {struct {args ""}} {
         # Build your own JSON.
         #
@@ -1047,6 +1067,7 @@ oo::define ticklecharts::chart {
             "treeMapSeries"      {my AddTreeMapSeries       {*}[lrange $args 1 end]}
             "mapSeries"          {my AddMapSeries           {*}[lrange $args 1 end]}
             "linesSeries"        {my AddLinesSeries         {*}[lrange $args 1 end]}
+            "chordSeries"        {my AddChordSeries         {*}[lrange $args 1 end]}
             default              {
                 set lb [ticklecharts::classDef [self class] [self method]]
                 set series {}
@@ -1107,6 +1128,7 @@ oo::define ticklecharts::chart {
         # -calendar                - https://echarts.apache.org/en/option.html#calendar
         # -aria                    - https://echarts.apache.org/en/option.html#aria
         # -gmap                    - https://github.com/plainheart/echarts-extension-gmap
+        # -matrix                  - https://echarts.apache.org/en/option.html#matrix
         #
         # Returns nothing
         if {[llength $args] % 2} {
@@ -1214,6 +1236,10 @@ oo::define ticklecharts::chart {
             lappend opts "@L=gmap" [ticklecharts::gmap $args]
         }
 
+        if {[dict exists $args -matrix]} {
+            lappend opts "@L=matrix" [ticklecharts::matrix $args]
+        }
+
         # delete keys from args to avoid warning for global options
         set keyopts [lmap k [dict keys $opts] {lassign [split $k "="] _ key ; format -%s $key}]
         set args [dict remove $args {*}$keyopts]
@@ -1243,5 +1269,5 @@ oo::define ticklecharts::chart {
            AddHeatmapSeries AddGraphic AddSunburstSeries AddTreeSeries AddThemeRiverSeries AddSankeySeries \
            Xaxis Yaxis RadiusAxis RadarCoordinate AngleAxis SetOptions SingleAxis Render AddPictorialBarSeries \
            AddCandlestickSeries AddParallelSeries ParallelAxis AddGaugeSeries AddGraphSeries AddWordCloudSeries \
-           AddBoxPlotSeries AddTreeMapSeries AddMapSeries AddLinesSeries Add AddJSON
+           AddBoxPlotSeries AddTreeMapSeries AddMapSeries AddLinesSeries AddChordSeries Add AddJSON
 }
