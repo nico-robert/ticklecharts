@@ -1817,3 +1817,58 @@ proc ticklecharts::graphic {value} {
 
     return $options
 }
+
+proc ticklecharts::chordSeries {index value} {
+    # options : https://echarts.apache.org/en/option.html#series-chord
+    #
+    # index - index series.
+    # value - Options described in proc ticklecharts::chordSeries below.
+    #
+    # Returns dict chordSeries options
+    if {[llength $value] % 2} ticklecharts::errorEvenArgs
+
+    setdef options -type                    -minversion 6  -validvalue formatTypePie      -type str                   -trace no   -default "chord"
+    setdef options -id                      -minversion 6  -validvalue {}                 -type str|null              -trace no   -default "nothing"
+    setdef options -name                    -minversion 6  -validvalue {}                 -type str                   -trace no   -default "chordseries_${index}"
+    setdef options -zlevel                  -minversion 6  -validvalue {}                 -type num|null              -trace no   -default "nothing"
+    setdef options -z                       -minversion 6  -validvalue {}                 -type num                   -trace no   -default 2
+    setdef options -center                  -minversion 6  -validvalue {}                 -type list.d                -trace no   -default [list {"50%" "50%"}]
+    setdef options -radius                  -minversion 6  -validvalue {}                 -type list.d|num|str        -trace no   -default [list {"70%" "75%"}]
+    setdef options -clockwise               -minversion 6  -validvalue {}                 -type bool                  -trace no   -default "True"
+    setdef options -startAngle              -minversion 6  -validvalue formatStartangle   -type num                   -trace no   -default 90
+    setdef options -minAngle                -minversion 6  -validvalue {}                 -type num                   -trace no   -default 0
+    setdef options -padAngle                -minversion 6  -validvalue formatPadangle     -type num|null              -trace no   -default "nothing"
+    setdef options -coordinateSystem        -minversion 6  -validvalue formatCSYS         -type str                   -trace no   -default "none"
+    setdef options -coordinateSystemUsage   -minversion 6  -validvalue formatCSYSU        -type str                   -trace no   -default "data"
+    setdef options -coord                   -minversion 6  -validvalue {}                 -type list.d|num|str|null   -trace no   -default "nothing"
+    setdef options -calendarIndex           -minversion 6  -validvalue {}                 -type num|null              -trace no   -default "nothing"
+    setdef options -calendarId              -minversion 6  -validvalue {}                 -type num|null              -trace no   -default "null"
+    setdef options -matrixIndex             -minversion 6  -validvalue {}                 -type num|null              -trace no   -default "nothing"
+    setdef options -matrixId                -minversion 6  -validvalue {}                 -type num|null              -trace no   -default "null"
+    setdef options -itemStyle               -minversion 6  -validvalue {}                 -type dict|null             -trace no   -default [ticklecharts::itemStyle $value]
+    setdef options -lineStyle               -minversion 6  -validvalue {}                 -type dict|null             -trace no   -default [ticklecharts::lineStyle $value]
+    setdef options -label                   -minversion 6  -validvalue {}                 -type dict|null             -trace no   -default [ticklecharts::label $value]
+    setdef options -links                   -minversion 6  -validvalue {}                 -type list.o|null           -trace no   -default [ticklecharts::linksItem $value -links]
+    setdef options -emphasis                -minversion 6  -validvalue {}                 -type dict|null             -trace no   -default [ticklecharts::emphasis $value]
+
+    # Both properties item are accepted.
+    #   -dataChordItem
+    #   -dataItem
+    #   -nodes
+    set itemKey [ticklecharts::itemKey {-dataChordItem -dataItem -nodes} $value]
+
+    # set item options when dataset class doesn't exist...
+    if {![dict exists $value $itemKey]} {
+        error "'-dataChordItem', '-dataItem' or '-nodes' properties should be defined\
+                for '[ticklecharts::getLevelProperties [info level]]'."
+    }
+
+    setdef options -data -minversion 6 -validvalue {} -type list.o -default [ticklecharts::chordItem $value $itemKey]
+
+    # remove key(s)...
+    set value [dict remove $value $itemKey -itemStyle -lineStyle -links -emphasis -label]
+
+    set options [merge $options $value]
+
+    return $options
+}
