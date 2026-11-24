@@ -44,6 +44,7 @@ set charts {
     surface
     scatter3D
     globe
+    chord
 }
 
 set dir [file dirname [info script]]
