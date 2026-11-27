@@ -115,35 +115,42 @@ proc ticklecharts::title {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-title"]
 
-    setdef options id                -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-    setdef options show              -minversion 5  -validvalue {}                      -type bool        -default "True"
-    setdef options text              -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-    setdef options link              -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-    setdef options target            -minversion 5  -validvalue formatTarget            -type str         -default "blank"
-    setdef options textStyle         -minversion 5  -validvalue {}                      -type dict|null   -default [ticklecharts::textStyle $d textStyle]
-    setdef options subtext           -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-    setdef options sublink           -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-    setdef options subtarget         -minversion 5  -validvalue formatTarget            -type str         -default "blank"
-    setdef options subtextStyle      -minversion 5  -validvalue {}                      -type dict|null   -default [ticklecharts::textStyle $d subtextStyle]
-    setdef options textAlign         -minversion 5  -validvalue formatTextAlign         -type str|null    -default "null"
-    setdef options textVerticalAlign -minversion 5  -validvalue formatVerticalTextAlign -type str         -default "auto"
-    setdef options triggerEvent      -minversion 5  -validvalue {}                      -type bool|null   -default "nothing"
-    setdef options padding           -minversion 5  -validvalue {}                      -type num|list.n  -default 5
-    setdef options itemGap           -minversion 5  -validvalue {}                      -type num         -default 10
-    setdef options zlevel            -minversion 5  -validvalue {}                      -type num|null    -default "nothing"
-    setdef options z                 -minversion 5  -validvalue {}                      -type num         -default 2
-    setdef options left              -minversion 5  -validvalue formatLeft              -type str|num     -default "auto"
-    setdef options top               -minversion 5  -validvalue formatTop               -type str|num     -default "auto"
-    setdef options right             -minversion 5  -validvalue formatRight             -type str|num     -default "auto"
-    setdef options bottom            -minversion 5  -validvalue formatBottom            -type str|num     -default "auto"
-    setdef options backgroundColor   -minversion 5  -validvalue formatColor             -type e.color|str -default "transparent"
-    setdef options borderColor       -minversion 5  -validvalue formatColor             -type str         -default "transparent"
-    setdef options borderWidth       -minversion 5  -validvalue {}                      -type num         -default 1
-    setdef options borderRadius      -minversion 5  -validvalue {}                      -type num|list.n  -default 0
-    setdef options shadowBlur        -minversion 5  -validvalue {}                      -type num|null    -default "nothing"
-    setdef options shadowColor       -minversion 5  -validvalue formatColor             -type str|null    -default "nothing"
-    setdef options shadowOffsetX     -minversion 5  -validvalue {}                      -type num|null    -default "nothing"
-    setdef options shadowOffsetY     -minversion 5  -validvalue {}                      -type num|null    -default "nothing"
+    setdef options id                     -minversion 5  -validvalue {}                      -type str|null         -default "nothing"
+    setdef options show                   -minversion 5  -validvalue {}                      -type bool             -default "True"
+    setdef options text                   -minversion 5  -validvalue {}                      -type str|null         -default "nothing"
+    setdef options link                   -minversion 5  -validvalue {}                      -type str|null         -default "nothing"
+    setdef options target                 -minversion 5  -validvalue formatTarget            -type str              -default "blank"
+    setdef options textStyle              -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::textStyle $d textStyle]
+    setdef options subtext                -minversion 5  -validvalue {}                      -type str|null         -default "nothing"
+    setdef options sublink                -minversion 5  -validvalue {}                      -type str|null         -default "nothing"
+    setdef options subtarget              -minversion 5  -validvalue formatTarget            -type str              -default "blank"
+    setdef options subtextStyle           -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::textStyle $d subtextStyle]
+    setdef options textAlign              -minversion 5  -validvalue formatTextAlign         -type str|null         -default "null"
+    setdef options textVerticalAlign      -minversion 5  -validvalue formatVerticalTextAlign -type str              -default "auto"
+    setdef options triggerEvent           -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
+    setdef options padding                -minversion 5  -validvalue {}                      -type num|list.n       -default 5
+    setdef options itemGap                -minversion 5  -validvalue {}                      -type num              -default 10
+    setdef options zlevel                 -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options z                      -minversion 5  -validvalue {}                      -type num              -default 2
+    setdef options left                   -minversion 5  -validvalue formatLeft              -type str|num          -default "auto"
+    setdef options top                    -minversion 5  -validvalue formatTop               -type str|num          -default "auto"
+    setdef options right                  -minversion 5  -validvalue formatRight             -type str|num          -default "auto"
+    setdef options bottom                 -minversion 5  -validvalue formatBottom            -type str|num          -default "auto"
+    setdef options backgroundColor        -minversion 5  -validvalue formatColor             -type e.color|str      -default "transparent"
+    setdef options borderColor            -minversion 5  -validvalue formatColor             -type str              -default "transparent"
+    setdef options borderWidth            -minversion 5  -validvalue {}                      -type num              -default 1
+    setdef options borderRadius           -minversion 5  -validvalue {}                      -type num|list.n       -default 0
+    setdef options shadowBlur             -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options shadowColor            -minversion 5  -validvalue formatColor             -type str|null         -default "nothing"
+    setdef options shadowOffsetX          -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options shadowOffsetY          -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options coordinateSystem       -minversion 6  -validvalue formatCSYS              -type str|null         -default "none"
+    setdef options coordinateSystemUsage  -minversion 6  -validvalue formatCSYSU             -type str|null         -default "box"
+    setdef options coord                  -minversion 6  -validvalue {}                      -type num|list.d|null  -default "nothing"
+    setdef options calendarIndex          -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options calendarId             -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options matrixIndex            -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options matrixId               -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
     #...
 
     # Force string representation for 'text' and 'subtext' keys if exists.
@@ -174,29 +181,39 @@ proc ticklecharts::grid {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-grid"]
 
-    setdef options id              -minversion 5  -validvalue {}           -type str|null         -default "nothing"
-    setdef options show            -minversion 5  -validvalue {}           -type bool|null        -default "nothing"
-    setdef options zlevel          -minversion 5  -validvalue {}           -type num|null         -default "nothing"
-    setdef options z               -minversion 5  -validvalue {}           -type num|null         -default "nothing"
-    setdef options left            -minversion 5  -validvalue formatLeft   -type str|num|null     -default "nothing"
-    setdef options top             -minversion 5  -validvalue formatTop    -type str|num|null     -default "nothing"
-    setdef options right           -minversion 5  -validvalue formatRight  -type str|num|null     -default "nothing"
-    setdef options bottom          -minversion 5  -validvalue formatBottom -type str|num|null     -default "nothing"
-    setdef options width           -minversion 5  -validvalue {}           -type str|num|null     -default "nothing"
-    setdef options height          -minversion 5  -validvalue {}           -type str|num|null     -default "nothing"
-    setdef options containLabel    -minversion 5  -validvalue {}           -type bool|null        -default "nothing"
-    setdef options backgroundColor -minversion 5  -validvalue formatColor  -type e.color|str|null -default "nothing"
-    setdef options borderColor     -minversion 5  -validvalue formatColor  -type str|null         -default "nothing"
-    setdef options borderWidth     -minversion 5  -validvalue {}           -type num|null         -default "nothing"
-    setdef options shadowBlur      -minversion 5  -validvalue {}           -type num|null         -default "nothing"
-    setdef options shadowColor     -minversion 5  -validvalue formatColor  -type str|null         -default "nothing"
-    setdef options shadowOffsetX   -minversion 5  -validvalue {}           -type num|null         -default "nothing"
-    setdef options shadowOffsetY   -minversion 5  -validvalue {}           -type num|null         -default "nothing"
-    setdef options tooltip         -minversion 5  -validvalue {}           -type dict|null        -default [ticklecharts::tooltip $d]
+    setdef options id                     -minversion 5  -validvalue {}                 -type str|null         -default "nothing"
+    setdef options show                   -minversion 5  -validvalue {}                 -type bool|null        -default "nothing"
+    setdef options zlevel                 -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options z                      -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options left                   -minversion 5  -validvalue formatLeft         -type str|num|null     -default "nothing"
+    setdef options top                    -minversion 5  -validvalue formatTop          -type str|num|null     -default "nothing"
+    setdef options right                  -minversion 5  -validvalue formatRight        -type str|num|null     -default "nothing"
+    setdef options bottom                 -minversion 5  -validvalue formatBottom       -type str|num|null     -default "nothing"
+    setdef options width                  -minversion 5  -validvalue {}                 -type str|num|null     -default "nothing"
+    setdef options height                 -minversion 5  -validvalue {}                 -type str|num|null     -default "nothing"
+    setdef options containLabel           -minversion 5  -validvalue {}                 -type bool|null        -default "nothing"
+    setdef options backgroundColor        -minversion 5  -validvalue formatColor        -type e.color|str|null -default "nothing"
+    setdef options borderColor            -minversion 5  -validvalue formatColor        -type str|null         -default "nothing"
+    setdef options borderWidth            -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options shadowBlur             -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options shadowColor            -minversion 5  -validvalue formatColor        -type str|null         -default "nothing"
+    setdef options shadowOffsetX          -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options shadowOffsetY          -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options tooltip                -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::tooltip $d]
+    setdef options outerBoundsMode        -minversion 6  -validvalue formatOBM          -type str|null         -default "nothing"
+    setdef options outerBounds            -minversion 6  -validvalue {}                 -type dict|null        -default [ticklecharts::outerBounds $d]
+    setdef options outerBoundsContain     -minversion 6  -validvalue formatOBC          -type str|null         -default "nothing"
+    setdef options coordinateSystem       -minversion 6  -validvalue formatCSYS         -type str|null         -default "none"
+    setdef options coordinateSystemUsage  -minversion 6  -validvalue formatCSYSU        -type str|null         -default "box"
+    setdef options coord                  -minversion 6  -validvalue {}                 -type num|list.d|null  -default "nothing"
+    setdef options calendarIndex          -minversion 6  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options calendarId             -minversion 6  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options matrixIndex            -minversion 6  -validvalue {}                 -type num|null         -default "nothing"
+    setdef options matrixId               -minversion 6  -validvalue {}                 -type num|null         -default "nothing"
     #...
 
     # remove key(s)...
-    set d [dict remove $d tooltip]
+    set d [dict remove $d tooltip outerBounds]
 
     set options [merge $options $d]
 
@@ -242,6 +259,7 @@ proc ticklecharts::tooltip {value} {
     setdef options textStyle          -minversion 5       -validvalue {}               -type dict|null              -default [ticklecharts::textStyle $d textStyle]
     setdef options extraCssText       -minversion 5       -validvalue {}               -type str|null               -default "nothing"
     setdef options order              -minversion 5       -validvalue formatOrder      -type str|null               -default "seriesAsc"
+    setdef options displayTransition  -minversion 6       -validvalue {}               -type bool|null              -default "nothing"
     #...
 
     # remove key(s)...
@@ -317,6 +335,14 @@ proc ticklecharts::legend {value} {
     setdef options selectorItemGap         -minversion 5  -validvalue {}                    -type num|null            -trace no  -default "nothing"
     setdef options selectorButtonGap       -minversion 5  -validvalue {}                    -type num|null            -trace no  -default "nothing"
     setdef options data                    -minversion 5  -validvalue {}                    -type list.d|null         -trace no  -default "nothing"
+    setdef options coordinateSystem        -minversion 6  -validvalue formatCSYS            -type str|null            -trace no  -default "none"
+    setdef options coordinateSystemUsage   -minversion 6  -validvalue formatCSYSU           -type str|null            -trace no  -default "box"
+    setdef options coord                   -minversion 6  -validvalue {}                    -type num|list.d|null     -trace no  -default "nothing"
+    setdef options calendarIndex           -minversion 6  -validvalue {}                    -type num|null            -trace no  -default "nothing"
+    setdef options calendarId              -minversion 6  -validvalue {}                    -type num|null            -trace no  -default "nothing"
+    setdef options matrixIndex             -minversion 6  -validvalue {}                    -type num|null            -trace no  -default "nothing"
+    setdef options matrixId                -minversion 6  -validvalue {}                    -type num|null            -trace no  -default "nothing"
+    setdef options triggerEvent            -minversion 6  -validvalue {}                    -type bool|null           -trace no  -default "nothing"
     #...
 
     if {[dict exists $d dataLegendItem]} {
@@ -343,11 +369,20 @@ proc ticklecharts::polar {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-polar"]
 
-    setdef options id     -minversion 5  -validvalue {} -type str|null            -default "nothing"
-    setdef options zlevel -minversion 5  -validvalue {} -type num|null            -default "nothing"
-    setdef options z      -minversion 5  -validvalue {} -type num                 -default 2
-    setdef options center -minversion 5  -validvalue {} -type list.d|null         -default "nothing"
-    setdef options radius -minversion 5  -validvalue {} -type str|num|list.d|null -default "nothing"
+    setdef options id                     -minversion 5  -validvalue {}          -type str|null            -default "nothing"
+    setdef options zlevel                 -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options z                      -minversion 5  -validvalue {}          -type num                 -default 2
+    setdef options center                 -minversion 5  -validvalue {}          -type list.d|null         -default "nothing"
+    setdef options radius                 -minversion 5  -validvalue {}          -type str|num|list.d|null -default "nothing"
+    setdef options coordinateSystem       -minversion 6  -validvalue formatCSYS  -type str                 -default "none"
+    setdef options coordinateSystemUsage  -minversion 6  -validvalue formatCSYSU -type str                 -default "box"
+    setdef options coord                  -minversion 6  -validvalue {}          -type num|list.d|null     -default "nothing"
+    setdef options calendarIndex          -minversion 6  -validvalue {}          -type num|null            -default "nothing"
+    setdef options calendarId             -minversion 6  -validvalue {}          -type num|null            -default "nothing"
+    setdef options matrixIndex            -minversion 6  -validvalue {}          -type num|null            -default "nothing"
+    setdef options matrixId               -minversion 6  -validvalue {}          -type num|null            -default "nothing"
+    setdef options tooltip                -minversion 5  -validvalue {}          -type dict|null           -default [ticklecharts::tooltip $d]
+    
     #...
 
     set options [merge $options $d]
@@ -371,92 +406,111 @@ proc ticklecharts::visualMap {value} {
 
     switch -exact -- [dict get $d type] {
         continuous {
-            setdef options type            -minversion 5  -validvalue {}                   -type str                 -default "continuous"
-            setdef options id              -minversion 5  -validvalue {}                   -type str|null            -default "nothing"
-            setdef options min             -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-            setdef options max             -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-            setdef options range           -minversion 5  -validvalue {}                   -type list.n|null         -default "nothing"
-            setdef options calculable      -minversion 5  -validvalue {}                   -type bool|null           -default "False"
-            setdef options realtime        -minversion 5  -validvalue {}                   -type bool|null           -default "True"
-            setdef options inverse         -minversion 5  -validvalue {}                   -type bool|null           -default "False"
-            setdef options precision       -minversion 5  -validvalue {}                   -type num|null            -default 0
-            setdef options itemWidth       -minversion 5  -validvalue {}                   -type num|null            -default 20
-            setdef options itemHeight      -minversion 5  -validvalue {}                   -type num|null            -default 140
-            setdef options align           -minversion 5  -validvalue formatVisualMapAlign -type str|null            -default "auto"
-            setdef options text            -minversion 5  -validvalue {}                   -type list.s|null         -default "nothing"
-            setdef options textGap         -minversion 5  -validvalue {}                   -type num|null            -default 10
-            setdef options show            -minversion 5  -validvalue {}                   -type bool                -default "True"
-            setdef options dimension       -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-            setdef options seriesIndex     -minversion 5  -validvalue {}                   -type num|list.d|null     -default "nothing"
-            setdef options hoverLink       -minversion 5  -validvalue {}                   -type bool                -default "True"
-            setdef options inRange         -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::inRange $d]
-            setdef options outOfRange      -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::outOfRange $d]
-            setdef options controller      -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::controller $d]
-            setdef options zlevel          -minversion 5  -validvalue {}                   -type num                 -default 0
-            setdef options z               -minversion 5  -validvalue {}                   -type num                 -default 4
-            setdef options left            -minversion 5  -validvalue formatLeft           -type num|str|null        -default "auto"
-            setdef options top             -minversion 5  -validvalue formatTop            -type num|str|null        -default "auto"
-            setdef options right           -minversion 5  -validvalue formatRight          -type num|str|null        -default "auto"
-            setdef options bottom          -minversion 5  -validvalue formatBottom         -type num|str|null        -default "auto"
-            setdef options orient          -minversion 5  -validvalue formatOrient         -type str                 -default "vertical"
-            setdef options padding         -minversion 5  -validvalue {}                   -type list.n|num          -default 5
-            setdef options backgroundColor -minversion 5  -validvalue formatColor          -type e.color|str         -default "rgba(0,0,0,0)"
-            setdef options borderColor     -minversion 5  -validvalue formatColor          -type str                 -default "#ccc"
-            setdef options borderWidth     -minversion 5  -validvalue {}                   -type num                 -default 0
-            setdef options color           -minversion 5  -validvalue formatColor          -type e.color|list.s|null -default "nothing"
-            setdef options textStyle       -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::textStyle $d textStyle]
-            setdef options formatter       -minversion 5  -validvalue {}                   -type str|jsfunc|null     -default "nothing"
-            setdef options handleIcon      -minversion 5  -validvalue {}                   -type str|null            -default "nothing"
-            setdef options handleSize      -minversion 5  -validvalue {}                   -type str|num|null        -default "120%"
-            setdef options handleStyle     -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::handleStyle $d]
-            setdef options indicatorIcon   -minversion 5  -validvalue {}                   -type str|null            -default "circle"
-            setdef options indicatorSize   -minversion 5  -validvalue {}                   -type str|num|null        -default "50%"
-            setdef options indicatorStyle  -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::indicatorStyle $d]
+            setdef options type                    -minversion 5        -validvalue {}                   -type str                 -default "continuous"
+            setdef options id                      -minversion 5        -validvalue {}                   -type str|null            -default "nothing"
+            setdef options min                     -minversion 5        -validvalue {}                   -type num|null            -default "nothing"
+            setdef options max                     -minversion 5        -validvalue {}                   -type num|null            -default "nothing"
+            setdef options range                   -minversion 5        -validvalue {}                   -type list.n|null         -default "nothing"
+            setdef options calculable              -minversion 5        -validvalue {}                   -type bool|null           -default "False"
+            setdef options realtime                -minversion 5        -validvalue {}                   -type bool|null           -default "True"
+            setdef options inverse                 -minversion 5        -validvalue {}                   -type bool|null           -default "False"
+            setdef options precision               -minversion 5        -validvalue {}                   -type num|null            -default 0
+            setdef options itemWidth               -minversion 5        -validvalue {}                   -type num|null            -default 20
+            setdef options itemHeight              -minversion 5        -validvalue {}                   -type num|null            -default 140
+            setdef options align                   -minversion 5        -validvalue formatVisualMapAlign -type str|null            -default "auto"
+            setdef options text                    -minversion 5        -validvalue {}                   -type list.s|null         -default "nothing"
+            setdef options textGap                 -minversion 5        -validvalue {}                   -type num|null            -default 10
+            setdef options show                    -minversion 5        -validvalue {}                   -type bool                -default "True"
+            setdef options dimension               -minversion 5        -validvalue {}                   -type num|null            -default "nothing"
+            setdef options seriesIndex             -minversion 5        -validvalue {}                   -type num|list.d|null     -default "nothing"
+            setdef options hoverLink               -minversion 5        -validvalue {}                   -type bool                -default "True"
+            setdef options inRange                 -minversion 5        -validvalue {}                   -type dict|null           -default [ticklecharts::inRange $d]
+            setdef options outOfRange              -minversion 5        -validvalue {}                   -type dict|null           -default [ticklecharts::outOfRange $d]
+            setdef options controller              -minversion 5        -validvalue {}                   -type dict|null           -default [ticklecharts::controller $d]
+            setdef options zlevel                  -minversion 5        -validvalue {}                   -type num                 -default 0
+            setdef options z                       -minversion 5        -validvalue {}                   -type num                 -default 4
+            setdef options left                    -minversion 5        -validvalue formatLeft           -type num|str|null        -default "auto"
+            setdef options top                     -minversion 5        -validvalue formatTop            -type num|str|null        -default "auto"
+            setdef options right                   -minversion 5        -validvalue formatRight          -type num|str|null        -default "auto"
+            setdef options bottom                  -minversion 5        -validvalue formatBottom         -type num|str|null        -default "auto"
+            setdef options orient                  -minversion 5        -validvalue formatOrient         -type str                 -default "vertical"
+            setdef options padding                 -minversion 5        -validvalue {}                   -type list.n|num          -default 5
+            setdef options backgroundColor         -minversion 5        -validvalue formatColor          -type e.color|str         -default "rgba(0,0,0,0)"
+            setdef options borderColor             -minversion 5        -validvalue formatColor          -type str                 -default "#ccc"
+            setdef options borderWidth             -minversion 5        -validvalue {}                   -type num                 -default 0
+            setdef options color                   -minversion 5        -validvalue formatColor          -type e.color|list.s|null -default "nothing"
+            setdef options textStyle               -minversion 5        -validvalue {}                   -type dict|null           -default [ticklecharts::textStyle $d textStyle]
+            setdef options formatter               -minversion 5        -validvalue {}                   -type str|jsfunc|null     -default "nothing"
+            setdef options handleIcon              -minversion 5        -validvalue {}                   -type str|null            -default "nothing"
+            setdef options handleSize              -minversion 5        -validvalue {}                   -type str|num|null        -default "120%"
+            setdef options handleStyle             -minversion 5        -validvalue {}                   -type dict|null           -default [ticklecharts::handleStyle $d]
+            setdef options indicatorIcon           -minversion 5        -validvalue {}                   -type str|null            -default "circle"
+            setdef options indicatorSize           -minversion 5        -validvalue {}                   -type str|num|null        -default "50%"
+            setdef options indicatorStyle          -minversion 5        -validvalue {}                   -type dict|null           -default [ticklecharts::indicatorStyle $d]
+            setdef options unboundedRange          -minversion 6        -validvalue {}                   -type bool|null           -default "nothing"
+            setdef options seriesId                -minversion 6        -validvalue {}                   -type num|str|list.d|null -default "nothing"
+            setdef options seriesTargets           -minversion "6.1.0"  -validvalue {}                   -type list.d|null         -default "nothing"
+            setdef options coordinateSystem        -minversion 6        -validvalue formatCSYS           -type str|null            -default "none"
+            setdef options coordinateSystemUsage   -minversion 6        -validvalue formatCSYSU          -type str|null            -default "box"
+            setdef options coord                   -minversion 6        -validvalue {}                   -type num|list.d|null     -default "nothing"
+            setdef options calendarIndex           -minversion 6        -validvalue {}                   -type num|null            -default "nothing"
+            setdef options calendarId              -minversion 6        -validvalue {}                   -type num|null            -default "nothing"
+            setdef options matrixIndex             -minversion 6        -validvalue {}                   -type num|null            -default "nothing"
+            setdef options matrixId                -minversion 6        -validvalue {}                   -type num|null            -default "nothing"
             #...
         }
         piecewise {
-            setdef options type            -minversion 5             -validvalue {}                   -type str                    -default "piecewise"
-            setdef options id              -minversion 5             -validvalue {}                   -type str|null               -default "nothing"
-            setdef options splitNumber     -minversion 5             -validvalue {}                   -type num|null               -default 5
-            setdef options pieces          -minversion 5             -validvalue {}                   -type list.o|null            -default [ticklecharts::piecesItem $d]
-            setdef options categories      -minversion 5             -validvalue {}                   -type list.s|null            -default "nothing"
-            setdef options realtime        -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
-            setdef options orient          -minversion 5             -validvalue formatOrient         -type str|null               -default "nothing"
-            setdef options min             -minversion 5             -validvalue {}                   -type num|null               -default "nothing"
-            setdef options max             -minversion 5             -validvalue {}                   -type num|null               -default "nothing"
-            setdef options minOpen         -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
-            setdef options maxOpen         -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
-            setdef options selectedMode    -minversion "5.0.0:5.3.3" -validvalue formatSelectedMode   -type str|null:str|bool|null -default "multiple"
-            setdef options inverse         -minversion 5             -validvalue {}                   -type bool|null              -default "False"
-            setdef options precision       -minversion 5             -validvalue {}                   -type num|null               -default 0
-            setdef options itemWidth       -minversion 5             -validvalue {}                   -type num|null               -default 20
-            setdef options itemHeight      -minversion 5             -validvalue {}                   -type num|null               -default 14
-            setdef options align           -minversion 5             -validvalue formatVisualMapAlign -type str|null               -default "auto"
-            setdef options text            -minversion 5             -validvalue {}                   -type list.s|null            -default "nothing"
-            setdef options textGap         -minversion 5             -validvalue {}                   -type num|null               -default 10
-            setdef options showLabel       -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
-            setdef options itemGap         -minversion 5             -validvalue {}                   -type num|null               -default 10
-            setdef options itemSymbol      -minversion 5             -validvalue formatItemSymbol     -type str|null               -default "roundRect"
-            setdef options show            -minversion 5             -validvalue {}                   -type bool                   -default "True"
-            setdef options dimension       -minversion 5             -validvalue {}                   -type num|null               -default "nothing"
-            setdef options seriesIndex     -minversion 5             -validvalue {}                   -type num|list.d|null        -default "nothing"
-            setdef options hoverLink       -minversion 5             -validvalue {}                   -type bool                   -default "True"
-            setdef options inRange         -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::inRange $d]
-            setdef options outOfRange      -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::outOfRange $d]
-            setdef options controller      -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::controller $d]
-            setdef options zlevel          -minversion 5             -validvalue {}                   -type num                    -default 0
-            setdef options z               -minversion 5             -validvalue {}                   -type num                    -default 4
-            setdef options left            -minversion 5             -validvalue formatLeft           -type num|str|null           -default "auto"
-            setdef options top             -minversion 5             -validvalue formatTop            -type num|str|null           -default "auto"
-            setdef options right           -minversion 5             -validvalue formatRight          -type num|str|null           -default "auto"
-            setdef options bottom          -minversion 5             -validvalue formatBottom         -type num|str|null           -default "auto"
-            setdef options padding         -minversion 5             -validvalue {}                   -type list.n|num             -default 5
-            setdef options backgroundColor -minversion 5             -validvalue formatColor          -type e.color|str            -default "rgba(0,0,0,0)"
-            setdef options borderColor     -minversion 5             -validvalue formatColor          -type str                    -default "#ccc"
-            setdef options borderWidth     -minversion 5             -validvalue {}                   -type num                    -default 0
-            setdef options color           -minversion 5             -validvalue formatColor          -type e.color|list.s|null    -default "nothing"
-            setdef options textStyle       -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::textStyle $d textStyle]
-            setdef options formatter       -minversion 5             -validvalue {}                   -type str|jsfunc|null        -default "nothing"
+            setdef options type                    -minversion 5             -validvalue {}                   -type str                    -default "piecewise"
+            setdef options id                      -minversion 5             -validvalue {}                   -type str|null               -default "nothing"
+            setdef options splitNumber             -minversion 5             -validvalue {}                   -type num|null               -default 5
+            setdef options pieces                  -minversion 5             -validvalue {}                   -type list.o|null            -default [ticklecharts::piecesItem $d]
+            setdef options categories              -minversion 5             -validvalue {}                   -type list.s|null            -default "nothing"
+            setdef options realtime                -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
+            setdef options orient                  -minversion 5             -validvalue formatOrient         -type str|null               -default "nothing"
+            setdef options min                     -minversion 5             -validvalue {}                   -type num|null               -default "nothing"
+            setdef options max                     -minversion 5             -validvalue {}                   -type num|null               -default "nothing"
+            setdef options minOpen                 -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
+            setdef options maxOpen                 -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
+            setdef options selectedMode            -minversion "5.0.0:5.3.3" -validvalue formatSelectedMode   -type str|null:str|bool|null -default "multiple"
+            setdef options inverse                 -minversion 5             -validvalue {}                   -type bool|null              -default "False"
+            setdef options precision               -minversion 5             -validvalue {}                   -type num|null               -default 0
+            setdef options itemWidth               -minversion 5             -validvalue {}                   -type num|null               -default 20
+            setdef options itemHeight              -minversion 5             -validvalue {}                   -type num|null               -default 14
+            setdef options align                   -minversion 5             -validvalue formatVisualMapAlign -type str|null               -default "auto"
+            setdef options text                    -minversion 5             -validvalue {}                   -type list.s|null            -default "nothing"
+            setdef options textGap                 -minversion 5             -validvalue {}                   -type num|null               -default 10
+            setdef options showLabel               -minversion 5             -validvalue {}                   -type bool|null              -default "nothing"
+            setdef options itemGap                 -minversion 5             -validvalue {}                   -type num|null               -default 10
+            setdef options itemSymbol              -minversion 5             -validvalue formatItemSymbol     -type str|null               -default "roundRect"
+            setdef options show                    -minversion 5             -validvalue {}                   -type bool                   -default "True"
+            setdef options dimension               -minversion 5             -validvalue {}                   -type num|null               -default "nothing"
+            setdef options seriesIndex             -minversion 5             -validvalue {}                   -type num|list.d|null        -default "nothing"
+            setdef options hoverLink               -minversion 5             -validvalue {}                   -type bool                   -default "True"
+            setdef options inRange                 -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::inRange $d]
+            setdef options outOfRange              -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::outOfRange $d]
+            setdef options controller              -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::controller $d]
+            setdef options zlevel                  -minversion 5             -validvalue {}                   -type num                    -default 0
+            setdef options z                       -minversion 5             -validvalue {}                   -type num                    -default 4
+            setdef options left                    -minversion 5             -validvalue formatLeft           -type num|str|null           -default "auto"
+            setdef options top                     -minversion 5             -validvalue formatTop            -type num|str|null           -default "auto"
+            setdef options right                   -minversion 5             -validvalue formatRight          -type num|str|null           -default "auto"
+            setdef options bottom                  -minversion 5             -validvalue formatBottom         -type num|str|null           -default "auto"
+            setdef options padding                 -minversion 5             -validvalue {}                   -type list.n|num             -default 5
+            setdef options backgroundColor         -minversion 5             -validvalue formatColor          -type e.color|str            -default "rgba(0,0,0,0)"
+            setdef options borderColor             -minversion 5             -validvalue formatColor          -type str                    -default "#ccc"
+            setdef options borderWidth             -minversion 5             -validvalue {}                   -type num                    -default 0
+            setdef options color                   -minversion 5             -validvalue formatColor          -type e.color|list.s|null    -default "nothing"
+            setdef options textStyle               -minversion 5             -validvalue {}                   -type dict|null              -default [ticklecharts::textStyle $d textStyle]
+            setdef options formatter               -minversion 5             -validvalue {}                   -type str|jsfunc|null        -default "nothing"
+            setdef options seriesId                -minversion 6             -validvalue {}                   -type num|str|list.d|null    -default "nothing"
+            setdef options seriesTargets           -minversion "6.1.0"       -validvalue {}                   -type list.d|null            -default "nothing"
+            setdef options coordinateSystem        -minversion 6             -validvalue formatCSYS           -type str|null               -default "none"
+            setdef options coordinateSystemUsage   -minversion 6             -validvalue formatCSYSU          -type str|null               -default "box"
+            setdef options coord                   -minversion 6             -validvalue {}                   -type num|list.d|null        -default "nothing"
+            setdef options calendarIndex           -minversion 6             -validvalue {}                   -type num|null               -default "nothing"
+            setdef options calendarId              -minversion 6             -validvalue {}                   -type num|null               -default "nothing"
+            setdef options matrixIndex             -minversion 6             -validvalue {}                   -type num|null               -default "nothing"
+            setdef options matrixId                -minversion 6             -validvalue {}                   -type num|null               -default "nothing"
             #...
         }
         default {
@@ -483,23 +537,30 @@ proc ticklecharts::toolbox {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-toolbox"]
 
-    setdef options id         -minversion 5  -validvalue {}           -type str|null      -default "nothing"
-    setdef options show       -minversion 5  -validvalue {}           -type bool          -default "True"
-    setdef options orient     -minversion 5  -validvalue formatOrient -type str           -default "horizontal"
-    setdef options itemSize   -minversion 5  -validvalue {}           -type num           -default 15
-    setdef options itemGap    -minversion 5  -validvalue {}           -type num           -default 10
-    setdef options showTitle  -minversion 5  -validvalue {}           -type bool          -default "True"
-    setdef options feature    -minversion 5  -validvalue {}           -type dict|null     -default [ticklecharts::feature $d]
-    setdef options iconStyle  -minversion 5  -validvalue {}           -type dict|null     -default [ticklecharts::iconStyle $d "toolbox"]
-    setdef options emphasis   -minversion 5  -validvalue {}           -type dict|null     -default [ticklecharts::iconEmphasis $d]
-    setdef options zlevel     -minversion 5  -validvalue {}           -type num|null      -default "nothing"
-    setdef options z          -minversion 5  -validvalue {}           -type num           -default 2
-    setdef options left       -minversion 5  -validvalue formatLeft   -type str|num|null  -default "nothing"
-    setdef options top        -minversion 5  -validvalue formatTop    -type str|num|null  -default "auto"
-    setdef options right      -minversion 5  -validvalue formatRight  -type str|num|null  -default "auto"
-    setdef options bottom     -minversion 5  -validvalue formatBottom -type str|num|null  -default "nothing"
-    setdef options width      -minversion 5  -validvalue {}           -type str|num|null  -default "auto"
-    setdef options height     -minversion 5  -validvalue {}           -type str|num|null  -default "auto"
+    setdef options id                     -minversion 5  -validvalue {}           -type str|null      -default "nothing"
+    setdef options show                   -minversion 5  -validvalue {}           -type bool          -default "True"
+    setdef options orient                 -minversion 5  -validvalue formatOrient -type str           -default "horizontal"
+    setdef options itemSize               -minversion 5  -validvalue {}           -type num           -default 15
+    setdef options itemGap                -minversion 5  -validvalue {}           -type num           -default 10
+    setdef options showTitle              -minversion 5  -validvalue {}           -type bool          -default "True"
+    setdef options feature                -minversion 5  -validvalue {}           -type dict|null     -default [ticklecharts::feature $d]
+    setdef options iconStyle              -minversion 5  -validvalue {}           -type dict|null     -default [ticklecharts::iconStyle $d "toolbox"]
+    setdef options emphasis               -minversion 5  -validvalue {}           -type dict|null     -default [ticklecharts::iconEmphasis $d]
+    setdef options zlevel                 -minversion 5  -validvalue {}           -type num|null      -default "nothing"
+    setdef options z                      -minversion 5  -validvalue {}           -type num           -default 2
+    setdef options left                   -minversion 5  -validvalue formatLeft   -type str|num|null  -default "nothing"
+    setdef options top                    -minversion 5  -validvalue formatTop    -type str|num|null  -default "auto"
+    setdef options right                  -minversion 5  -validvalue formatRight  -type str|num|null  -default "auto"
+    setdef options bottom                 -minversion 5  -validvalue formatBottom -type str|num|null  -default "nothing"
+    setdef options width                  -minversion 5  -validvalue {}           -type str|num|null  -default "auto"
+    setdef options height                 -minversion 5  -validvalue {}           -type str|num|null  -default "auto"
+    setdef options coordinateSystem       -minversion 6  -validvalue formatCSYS   -type str             -trace no   -default "none"
+    setdef options coordinateSystemUsage  -minversion 6  -validvalue formatCSYSU  -type str             -trace no   -default "box"
+    setdef options coord                  -minversion 6  -validvalue {}           -type num|list.d|null -trace no   -default "nothing"
+    setdef options calendarIndex          -minversion 6  -validvalue {}           -type num|null        -trace no   -default "nothing"
+    setdef options calendarId             -minversion 6  -validvalue {}           -type num|null        -trace no   -default "nothing"
+    setdef options matrixIndex            -minversion 6  -validvalue {}           -type num|null        -trace no   -default "nothing"
+    setdef options matrixId               -minversion 6  -validvalue {}           -type num|null        -trace no   -default "nothing"
     # not supported yet...
     # setdef options tooltip  -minversion 5  -validvalue {} -type dict|null     -default "nothing"
 
@@ -528,89 +589,98 @@ proc ticklecharts::dataZoom {value} {
 
     switch -exact -- [dict get $d type] {
         inside {
-            setdef options type                    -minversion 5       -validvalue {}               -type str             -default "inside"
-            setdef options id                      -minversion 5       -validvalue {}               -type str|null        -default "nothing"
-            setdef options disabled                -minversion 5       -validvalue {}               -type bool            -default "False"
-            setdef options xAxisIndex              -minversion 5       -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options yAxisIndex              -minversion 5       -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options radiusAxisIndex         -minversion 5       -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options angleAxisIndex          -minversion 5       -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options filterMode              -minversion 5       -validvalue formatFilterMode -type str             -default "filter"
-            setdef options start                   -minversion 5       -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options end                     -minversion 5       -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options startValue              -minversion 5       -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options endValue                -minversion 5       -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options minSpan                 -minversion 5       -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options maxSpan                 -minversion 5       -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options minValueSpan            -minversion 5       -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options maxValueSpan            -minversion 5       -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options orient                  -minversion 5       -validvalue formatOrient     -type str             -default "horizontal"
-            setdef options zoomLock                -minversion 5       -validvalue {}               -type bool|null       -default "nothing"
-            setdef options throttle                -minversion 5       -validvalue {}               -type num             -default 100
-            setdef options rangeMode               -minversion 5       -validvalue {}               -type list.d|null     -default "nothing"
-            setdef options zoomOnMouseWheel        -minversion 5       -validvalue formatZoomMW     -type bool|str        -default "True"
-            setdef options moveOnMouseMove         -minversion 5       -validvalue formatZoomMW     -type bool|str        -default "True"
-            setdef options moveOnMouseWheel        -minversion 5       -validvalue formatZoomMW     -type bool|str        -default "False"
-            setdef options preventDefaultMouseMove -minversion 5       -validvalue {}               -type bool            -default "True"
+            setdef options type                    -minversion 5       -validvalue {}               -type str                 -default "inside"
+            setdef options id                      -minversion 5       -validvalue {}               -type str|null            -default "nothing"
+            setdef options disabled                -minversion 5       -validvalue {}               -type bool                -default "False"
+            setdef options xAxisIndex              -minversion 5       -validvalue {}               -type list.d|str|num|null -default "nothing"
+            setdef options yAxisIndex              -minversion 5       -validvalue {}               -type list.d|str|num|null -default "nothing"
+            setdef options radiusAxisIndex         -minversion 5       -validvalue {}               -type list.d|str|num|null -default "nothing"
+            setdef options angleAxisIndex          -minversion 5       -validvalue {}               -type list.d|str|num|null -default "nothing"
+            setdef options filterMode              -minversion 5       -validvalue formatFilterMode -type str                 -default "filter"
+            setdef options start                   -minversion 5       -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options end                     -minversion 5       -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options startValue              -minversion 5       -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options endValue                -minversion 5       -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options minSpan                 -minversion 5       -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options maxSpan                 -minversion 5       -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options minValueSpan            -minversion 5       -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options maxValueSpan            -minversion 5       -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options orient                  -minversion 5       -validvalue formatOrient     -type str                 -default "horizontal"
+            setdef options zoomLock                -minversion 5       -validvalue {}               -type bool|null           -default "nothing"
+            setdef options throttle                -minversion 5       -validvalue {}               -type num                 -default 100
+            setdef options rangeMode               -minversion 5       -validvalue {}               -type list.d|null         -default "nothing"
+            setdef options zoomOnMouseWheel        -minversion 5       -validvalue formatZoomMW     -type bool|str            -default "True"
+            setdef options moveOnMouseMove         -minversion 5       -validvalue formatZoomMW     -type bool|str            -default "True"
+            setdef options moveOnMouseWheel        -minversion 5       -validvalue formatZoomMW     -type bool|str            -default "False"
+            setdef options preventDefaultMouseMove -minversion 5       -validvalue {}               -type bool                -default "True"
+            setdef options cursorGrab              -minversion 6       -validvalue {}               -type str                 -default "grab"
+            setdef options cursorGrabbing          -minversion 6       -validvalue {}               -type str                 -default "grabbing"
             #...
         }
         slider {
-            setdef options type                   -minversion 5        -validvalue {}               -type str             -default "slider"
-            setdef options id                     -minversion 5        -validvalue {}               -type str|null        -default "nothing"
-            setdef options show                   -minversion 5        -validvalue {}               -type bool            -default "False"
-            setdef options backgroundColor        -minversion 5        -validvalue formatColor      -type e.color|str.t   -default [echartsOptsTheme dataZoom.backgroundColor]
-            setdef options dataBackground         -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::dataBackground $d]
-            setdef options selectedDataBackground -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::selectedDataBackground $d]
-            setdef options fillerColor            -minversion 5        -validvalue formatColor      -type str.t|null      -default [echartsOptsTheme dataZoom.fillerColor]
-            setdef options borderColor            -minversion 5        -validvalue formatColor      -type str.t|null      -default [echartsOptsTheme dataZoom.borderColor]
-            setdef options handleIcon             -minversion 5        -validvalue {}               -type str             -default "M8.2,13.6V3.9H6.3v9.7H3.1v14.9h3.3v9.7h1.8v-9.7h3.3V13.6H8.2z\
-                                                                                                                                    M9.7,24.4H4.8v-1.4h4.9V24.4z M9.7,19.1H4.8v-1.4h4.9V19.1z"
-            setdef options handleSize             -minversion 5        -validvalue {}               -type str|num         -default "100%"
-            setdef options handleStyle            -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::handleStyle $d]
-            setdef options moveHandleIcon         -minversion 5        -validvalue {}               -type str             -default "M-320.9-50L-320.9-50c18.1,0,27.1,9,27.1,27.1V85.7c0,18.1-9,27.1-27.1,27.1l0,\
+            setdef options type                   -minversion 5        -validvalue {}               -type str                 -default "slider"
+            setdef options id                     -minversion 5        -validvalue {}               -type str|null            -default "nothing"
+            setdef options show                   -minversion 5        -validvalue {}               -type bool                -default "False"
+            setdef options backgroundColor        -minversion 5        -validvalue formatColor      -type e.color|str.t       -default [echartsOptsTheme dataZoom.backgroundColor]
+            setdef options dataBackground         -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::dataBackground $d]
+            setdef options selectedDataBackground -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::selectedDataBackground $d]
+            setdef options fillerColor            -minversion 5        -validvalue formatColor      -type str.t|null          -default [echartsOptsTheme dataZoom.fillerColor]
+            setdef options borderColor            -minversion 5        -validvalue formatColor      -type str.t|null          -default [echartsOptsTheme dataZoom.borderColor]
+            setdef options handleIcon             -minversion 5        -validvalue {}               -type str                 -default "M8.2,13.6V3.9H6.3v9.7H3.1v14.9h3.3v9.7h1.8v-9.7h3.3V13.6H8.2z\
+                                                                                                                                        M9.7,24.4H4.8v-1.4h4.9V24.4z M9.7,19.1H4.8v-1.4h4.9V19.1z"
+            setdef options handleSize             -minversion 5        -validvalue {}               -type str|num             -default "100%"
+            setdef options handleStyle            -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::handleStyle $d]
+            setdef options moveHandleIcon         -minversion 5        -validvalue {}               -type str                 -default "M-320.9-50L-320.9-50c18.1,0,27.1,9,27.1,27.1V85.7c0,18.1-9,27.1-27.1,27.1l0,\
                                                                                                                                     0c-18.1,0-27.1-9-27.1-27.1V-22.9C-348-41-339-50-320.9-50z M-212.3-50L-212.3-50c18.1,\
                                                                                                                                     0,27.1,9,27.1,27.1V85.7c0,18.1-9,27.1-27.1,27.1l0,0c-18.1,\
                                                                                                                                     0-27.1-9-27.1-27.1V-22.9C-239.4-41-230.4-50-212.3-50z M-103.7-50L-103.7-50c18.1,\
                                                                                                                                     0,27.1,9,27.1,27.1V85.7c0,18.1-9,27.1-27.1,27.1l0,\
                                                                                                                                     0c-18.1,0-27.1-9-27.1-27.1V-22.9C-130.9-41-121.8-50-103.7-50z"
-            setdef options moveHandleSize         -minversion 5        -validvalue {}               -type num             -default 3
-            setdef options moveHandleStyle        -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::moveHandleStyle $d]
-            setdef options labelPrecision         -minversion 5        -validvalue {}               -type str|num         -default "auto"
-            setdef options labelFormatter         -minversion 5        -validvalue {}               -type str|jsfunc|null -default "nothing"
-            setdef options showDetail             -minversion 5        -validvalue {}               -type bool            -default "True"
-            setdef options showDataShadow         -minversion 5        -validvalue {}               -type str             -default "auto"
-            setdef options realtime               -minversion 5        -validvalue {}               -type bool            -default "True"
-            setdef options textStyle              -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::textStyle $d "textStyle"]
-            setdef options xAxisIndex             -minversion 5        -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options yAxisIndex             -minversion 5        -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options radiusAxisIndex        -minversion 5        -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options angleAxisIndex         -minversion 5        -validvalue {}               -type list.d|num|null -default "nothing"
-            setdef options filterMode             -minversion 5        -validvalue formatFilterMode -type str             -default "filter"
-            setdef options start                  -minversion 5        -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options end                    -minversion 5        -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options startValue             -minversion 5        -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options endValue               -minversion 5        -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options minSpan                -minversion 5        -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options maxSpan                -minversion 5        -validvalue formatMaxMin     -type num|null        -default "nothing"
-            setdef options minValueSpan           -minversion 5        -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options maxValueSpan           -minversion 5        -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options orient                 -minversion 5        -validvalue formatOrient     -type str|null        -default "nothing"
-            setdef options zoomLock               -minversion 5        -validvalue {}               -type bool|null       -default "nothing"
-            setdef options throttle               -minversion 5        -validvalue {}               -type num             -default 100
-            setdef options rangeMode              -minversion 5        -validvalue {}               -type list.d|null     -default "nothing"
-            setdef options zlevel                 -minversion 5        -validvalue {}               -type num|null        -default "nothing"
-            setdef options z                      -minversion 5        -validvalue {}               -type num             -default 2
-            setdef options left                   -minversion 5        -validvalue formatLeft       -type str|num|null    -default "nothing"
-            setdef options top                    -minversion 5        -validvalue formatTop        -type str|num|null    -default "nothing"
-            setdef options right                  -minversion 5        -validvalue formatRight      -type str|num|null    -default "nothing"
-            setdef options bottom                 -minversion 5        -validvalue formatBottom     -type str|num|null    -default "nothing"
-            setdef options width                  -minversion 5        -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options height                 -minversion 5        -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options brushSelect            -minversion 5        -validvalue {}               -type bool            -default "True"
-            setdef options brushStyle             -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::brushStyle $d]
-            setdef options handleLabel            -minversion "5.6.0"  -validvalue {}               -type dict|null       -default [ticklecharts::handleLabel $d]
+            setdef options moveHandleSize         -minversion 5        -validvalue {}               -type num                 -default 3
+            setdef options moveHandleStyle        -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::moveHandleStyle $d]
+            setdef options labelPrecision         -minversion 5        -validvalue {}               -type str|num             -default "auto"
+            setdef options labelFormatter         -minversion 5        -validvalue {}               -type str|jsfunc|null     -default "nothing"
+            setdef options showDetail             -minversion 5        -validvalue {}               -type bool                -default "True"
+            setdef options showDataShadow         -minversion 5        -validvalue {}               -type str                 -default "auto"
+            setdef options realtime               -minversion 5        -validvalue {}               -type bool                -default "True"
+            setdef options textStyle              -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::textStyle $d "textStyle"]
+            setdef options xAxisIndex             -minversion 5        -validvalue {}               -type list.d|num|str|null -default "nothing"
+            setdef options yAxisIndex             -minversion 5        -validvalue {}               -type list.d|num|str|null -default "nothing"
+            setdef options radiusAxisIndex        -minversion 5        -validvalue {}               -type list.d|num|null     -default "nothing"
+            setdef options angleAxisIndex         -minversion 5        -validvalue {}               -type list.d|num|null     -default "nothing"
+            setdef options filterMode             -minversion 5        -validvalue formatFilterMode -type str                 -default "filter"
+            setdef options start                  -minversion 5        -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options end                    -minversion 5        -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options startValue             -minversion 5        -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options endValue               -minversion 5        -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options minSpan                -minversion 5        -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options maxSpan                -minversion 5        -validvalue formatMaxMin     -type num|null            -default "nothing"
+            setdef options minValueSpan           -minversion 5        -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options maxValueSpan           -minversion 5        -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options orient                 -minversion 5        -validvalue formatOrient     -type str|null            -default "nothing"
+            setdef options zoomLock               -minversion 5        -validvalue {}               -type bool|null           -default "nothing"
+            setdef options throttle               -minversion 5        -validvalue {}               -type num                 -default 100
+            setdef options rangeMode              -minversion 5        -validvalue {}               -type list.d|null         -default "nothing"
+            setdef options zlevel                 -minversion 5        -validvalue {}               -type num|null            -default "nothing"
+            setdef options z                      -minversion 5        -validvalue {}               -type num                 -default 2
+            setdef options left                   -minversion 5        -validvalue formatLeft       -type str|num|null        -default "nothing"
+            setdef options top                    -minversion 5        -validvalue formatTop        -type str|num|null        -default "nothing"
+            setdef options right                  -minversion 5        -validvalue formatRight      -type str|num|null        -default "nothing"
+            setdef options bottom                 -minversion 5        -validvalue formatBottom     -type str|num|null        -default "nothing"
+            setdef options width                  -minversion 5        -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options height                 -minversion 5        -validvalue {}               -type str|num|null        -default "nothing"
+            setdef options brushSelect            -minversion 5        -validvalue {}               -type bool                -default "True"
+            setdef options brushStyle             -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::brushStyle $d]
+            setdef options handleLabel            -minversion "5.6.0"  -validvalue {}               -type dict|null           -default [ticklecharts::handleLabel $d]
+            setdef options coordinateSystem       -minversion 6        -validvalue formatCSYS       -type str|null            -default "none"
+            setdef options coordinateSystemUsage  -minversion 6        -validvalue formatCSYSU      -type str|null            -default "box"
+            setdef options coord                  -minversion 6        -validvalue {}               -type num|list.d|null     -default "nothing"
+            setdef options calendarIndex          -minversion 6        -validvalue {}               -type num|null            -default "nothing"
+            setdef options calendarId             -minversion 6        -validvalue {}               -type num|null            -default "nothing"
+            setdef options matrixIndex            -minversion 6        -validvalue {}               -type num|null            -default "nothing"
+            setdef options matrixId               -minversion 6        -validvalue {}               -type num|null            -default "nothing"
             # not supported yet...
-            # setdef options emphasis             -minversion 5        -validvalue {}               -type dict|null       -default [ticklecharts::emphasis $d]
+            # setdef options emphasis             -minversion 5        -validvalue {}               -type dict|null           -default [ticklecharts::emphasis $d]
             #...
         }
         default {
@@ -637,22 +707,29 @@ proc ticklecharts::parallel {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-parallel"]
 
-    setdef options id                  -minversion 5  -validvalue {}                    -type str|null      -default "nothing"
-    setdef options zlevel              -minversion 5  -validvalue {}                    -type num|null      -default "nothing"
-    setdef options z                   -minversion 5  -validvalue {}                    -type num           -default 2
-    setdef options left                -minversion 5  -validvalue formatLeft            -type str|num|null  -default "nothing"
-    setdef options top                 -minversion 5  -validvalue formatTop             -type str|num|null  -default "nothing"
-    setdef options right               -minversion 5  -validvalue formatRight           -type str|num|null  -default "auto"
-    setdef options bottom              -minversion 5  -validvalue formatBottom          -type str|num|null  -default "nothing"
-    setdef options width               -minversion 5  -validvalue {}                    -type str|num|null  -default "auto"
-    setdef options height              -minversion 5  -validvalue {}                    -type str|num|null  -default "auto"
-    setdef options layout              -minversion 5  -validvalue formatOrient          -type str           -default "horizontal"
-    setdef options axisExpandable      -minversion 5  -validvalue {}                    -type bool          -default "False"
-    setdef options axisExpandCenter    -minversion 5  -validvalue {}                    -type num|null      -default "nothing"
-    setdef options axisExpandCount     -minversion 5  -validvalue {}                    -type num|null      -default "nothing"
-    setdef options axisExpandWidth     -minversion 5  -validvalue {}                    -type num|null      -default 50
-    setdef options axisExpandTriggerOn -minversion 5  -validvalue formatExpandTriggerOn -type str           -default "click"
-    setdef options parallelAxisDefault -minversion 5  -validvalue {}                    -type dict|null     -default [ticklecharts::parallelAxisDefault $d]
+    setdef options id                     -minversion 5  -validvalue {}                    -type str|null        -default "nothing"
+    setdef options zlevel                 -minversion 5  -validvalue {}                    -type num|null        -default "nothing"
+    setdef options z                      -minversion 5  -validvalue {}                    -type num             -default 2
+    setdef options left                   -minversion 5  -validvalue formatLeft            -type str|num|null    -default "nothing"
+    setdef options top                    -minversion 5  -validvalue formatTop             -type str|num|null    -default "nothing"
+    setdef options right                  -minversion 5  -validvalue formatRight           -type str|num|null    -default "auto"
+    setdef options bottom                 -minversion 5  -validvalue formatBottom          -type str|num|null    -default "nothing"
+    setdef options width                  -minversion 5  -validvalue {}                    -type str|num|null    -default "auto"
+    setdef options height                 -minversion 5  -validvalue {}                    -type str|num|null    -default "auto"
+    setdef options layout                 -minversion 5  -validvalue formatOrient          -type str             -default "horizontal"
+    setdef options axisExpandable         -minversion 5  -validvalue {}                    -type bool            -default "False"
+    setdef options axisExpandCenter       -minversion 5  -validvalue {}                    -type num|null        -default "nothing"
+    setdef options axisExpandCount        -minversion 5  -validvalue {}                    -type num|null        -default "nothing"
+    setdef options axisExpandWidth        -minversion 5  -validvalue {}                    -type num|null        -default 50
+    setdef options axisExpandTriggerOn    -minversion 5  -validvalue formatExpandTriggerOn -type str             -default "click"
+    setdef options parallelAxisDefault    -minversion 5  -validvalue {}                    -type dict|null       -default [ticklecharts::parallelAxisDefault $d]
+    setdef options coordinateSystem       -minversion 6  -validvalue formatCSYS            -type str|null        -default "none"
+    setdef options coordinateSystemUsage  -minversion 6  -validvalue formatCSYSU           -type str|null        -default "box"
+    setdef options coord                  -minversion 6  -validvalue {}                    -type num|list.d|null -default "nothing"
+    setdef options calendarIndex          -minversion 6  -validvalue {}                    -type num|null        -default "nothing"
+    setdef options calendarId             -minversion 6  -validvalue {}                    -type num|null        -default "nothing"
+    setdef options matrixIndex            -minversion 6  -validvalue {}                    -type num|null        -default "nothing"
+    setdef options matrixId               -minversion 6  -validvalue {}                    -type num|null        -default "nothing"
     #...
 
     # remove key(s)...
@@ -744,35 +821,47 @@ proc ticklecharts::geo {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-geo"]
 
-    setdef options id              -minversion 5        -validvalue {}                  -type str|null       -default "nothing"
-    setdef options show            -minversion 5        -validvalue {}                  -type bool           -default "True"
-    setdef options map             -minversion 5        -validvalue {}                  -type str|null       -default "nothing"
-    setdef options roam            -minversion 5        -validvalue formatRoam          -type str|bool       -default "True"
-    setdef options projection      -minversion "5.3.0"  -validvalue {}                  -type dict|null      -default [ticklecharts::projection $d]
-    setdef options center          -minversion 5        -validvalue {}                  -type list.n|null    -default "nothing"
-    setdef options aspectScale     -minversion 5        -validvalue {}                  -type num|null       -default "nothing"
-    setdef options boundingCoords  -minversion 5        -validvalue {}                  -type list.n|null    -default "nothing"
-    setdef options zoom            -minversion 5        -validvalue {}                  -type num            -default 1
-    setdef options scaleLimit      -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::scaleLimit $d]
-    setdef options nameMap         -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::nameMap $d]
-    setdef options nameProperty    -minversion 5        -validvalue {}                  -type str|null       -default "nothing"
-    setdef options selectedMode    -minversion 5        -validvalue formatSelectedMode  -type bool|str|null  -default "False"
-    setdef options label           -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::label $d]
-    setdef options itemStyle       -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::itemStyle $d]
-    setdef options emphasis        -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::emphasis $d]
-    setdef options select          -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::select $d]
-    setdef options blur            -minversion "5.1.0"  -validvalue {}                  -type dict|null      -default [ticklecharts::blur $d]
-    setdef options zlevel          -minversion 5        -validvalue {}                  -type num            -default 0
-    setdef options z               -minversion 5        -validvalue {}                  -type num            -default 2
-    setdef options left            -minversion 5        -validvalue formatLeft          -type num|str        -default "auto"
-    setdef options top             -minversion 5        -validvalue formatTop           -type num|str        -default "auto"
-    setdef options right           -minversion 5        -validvalue formatRight         -type num|str        -default "auto"
-    setdef options bottom          -minversion 5        -validvalue formatBottom        -type num|str        -default "auto"
-    setdef options layoutCenter    -minversion 5        -validvalue {}                  -type list.d|null    -default "nothing"
-    setdef options layoutSize      -minversion 5        -validvalue {}                  -type num|str|null   -default "nothing"
-    setdef options regions         -minversion 5        -validvalue {}                  -type list.o|null    -default [ticklecharts::regionsItem $d]
-    setdef options silent          -minversion 5        -validvalue {}                  -type bool           -default "False"
-    setdef options tooltip         -minversion 5        -validvalue {}                  -type dict|null      -default [ticklecharts::tooltip $d]
+    setdef options id                           -minversion 5        -validvalue {}                     -type str|null       -default "nothing"
+    setdef options show                         -minversion 5        -validvalue {}                     -type bool           -default "True"
+    setdef options map                          -minversion 5        -validvalue {}                     -type str|null       -default "nothing"
+    setdef options roam                         -minversion 5        -validvalue formatRoam             -type str|bool       -default "True"
+    setdef options projection                   -minversion "5.3.0"  -validvalue {}                     -type dict|null      -default [ticklecharts::projection $d]
+    setdef options center                       -minversion 5        -validvalue {}                     -type list.n|null    -default "nothing"
+    setdef options aspectScale                  -minversion 5        -validvalue {}                     -type num|null       -default "nothing"
+    setdef options boundingCoords               -minversion 5        -validvalue {}                     -type list.n|null    -default "nothing"
+    setdef options zoom                         -minversion 5        -validvalue {}                     -type num            -default 1
+    setdef options scaleLimit                   -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::scaleLimit $d]
+    setdef options nameMap                      -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::nameMap $d]
+    setdef options nameProperty                 -minversion 5        -validvalue {}                     -type str|null       -default "nothing"
+    setdef options selectedMode                 -minversion 5        -validvalue formatSelectedMode     -type bool|str|null  -default "False"
+    setdef options label                        -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::label $d]
+    setdef options itemStyle                    -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::itemStyle $d]
+    setdef options emphasis                     -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::emphasis $d]
+    setdef options select                       -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::select $d]
+    setdef options blur                         -minversion "5.1.0"  -validvalue {}                     -type dict|null      -default [ticklecharts::blur $d]
+    setdef options zlevel                       -minversion 5        -validvalue {}                     -type num            -default 0
+    setdef options z                            -minversion 5        -validvalue {}                     -type num            -default 2
+    setdef options left                         -minversion 5        -validvalue formatLeft             -type num|str        -default "auto"
+    setdef options top                          -minversion 5        -validvalue formatTop              -type num|str        -default "auto"
+    setdef options right                        -minversion 5        -validvalue formatRight            -type num|str        -default "auto"
+    setdef options bottom                       -minversion 5        -validvalue formatBottom           -type num|str        -default "auto"
+    setdef options layoutCenter                 -minversion 5        -validvalue {}                     -type list.d|null    -default "nothing"
+    setdef options layoutSize                   -minversion 5        -validvalue {}                     -type num|str|null   -default "nothing"
+    setdef options regions                      -minversion 5        -validvalue {}                     -type list.o|null    -default [ticklecharts::regionsItem $d]
+    setdef options silent                       -minversion 5        -validvalue {}                     -type bool           -default "False"
+    setdef options tooltip                      -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::tooltip $d]
+    setdef options roamTrigger                  -minversion 6        -validvalue formatRoamTrigger      -type str            -default "selfRect"
+    setdef options preserveAspect               -minversion 6        -validvalue formatPreserveAspect   -type bool|str       -default "False"
+    setdef options preserveAspectAlign          -minversion 6        -validvalue formatPreserveAAlign   -type str            -default "center"
+    setdef options preserveAspectVerticalAlign  -minversion 6        -validvalue formatPreserveAVAlign  -type str            -default "middle"
+    setdef options clip                         -minversion 6        -validvalue {}                     -type bool           -default "False"
+    setdef options coordinateSystem             -minversion 6        -validvalue formatCSYS       -type str|null        -default "none"
+    setdef options coordinateSystemUsage        -minversion 6        -validvalue formatCSYSU      -type str|null        -default "box"
+    setdef options coord                        -minversion 6        -validvalue {}               -type num|list.d|null -default "nothing"
+    setdef options calendarIndex                -minversion 6        -validvalue {}               -type num|null        -default "nothing"
+    setdef options calendarId                   -minversion 6        -validvalue {}               -type num|null        -default "nothing"
+    setdef options matrixIndex                  -minversion 6        -validvalue {}               -type num|null        -default "nothing"
+    setdef options matrixId                     -minversion 6        -validvalue {}               -type num|null        -default "nothing"
     #...
 
     # remove key(s)...
@@ -876,6 +965,43 @@ proc ticklecharts::gmap {value} {
 
     # remove key(s)...
     set d [dict remove $d styles]
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::matrix {value} {
+    # options : https://echarts.apache.org/en/option.html#matrix
+    #
+    # value - Options described in proc ticklecharts::matrix below.
+    #
+    # Returns dict matrix options
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value "-matrix"]
+
+    setdef options id                     -minversion 6        -validvalue {}            -type str|null        -default "nothing"
+    setdef options zlevel                 -minversion 6        -validvalue {}            -type num|null        -default 0
+    setdef options z                      -minversion 6        -validvalue {}            -type num|null        -default "nothing"
+    setdef options left                   -minversion 6        -validvalue formatLeft    -type str|num|null    -default "nothing"
+    setdef options top                    -minversion 6        -validvalue formatTop     -type str|num|null    -default "nothing"
+    setdef options right                  -minversion 6        -validvalue formatRight   -type str|num|null    -default "nothing"
+    setdef options bottom                 -minversion 6        -validvalue formatBottom  -type str|num|null    -default "nothing"
+    setdef options width                  -minversion 6        -validvalue {}            -type str|num|null    -default "auto"
+    setdef options height                 -minversion 6        -validvalue {}            -type str|num|null    -default "auto"
+    setdef options x                      -minversion 6        -validvalue {}            -type dict|null       -default [ticklecharts::matrixDict $d "x"]
+    setdef options y                      -minversion 6        -validvalue {}            -type dict|null       -default [ticklecharts::matrixDict $d "y"]
+    setdef options body                   -minversion 6        -validvalue {}            -type dict|null       -default [ticklecharts::matrixBody $d]
+    setdef options corner                 -minversion 6        -validvalue {}            -type dict|null       -default [ticklecharts::matrixCorner $d]
+    setdef options backgroundStyle        -minversion 6        -validvalue {}            -type dict|null       -default [ticklecharts::backgroundStyle $d]
+    setdef options borderZ2               -minversion 6        -validvalue {}            -type num|null        -default "nothing"
+    setdef options tooltip                -minversion 6        -validvalue {}            -type dict|null       -default [ticklecharts::tooltip $d]
+    setdef options triggerEvent           -minversion "6.1.0"  -validvalue {}            -type bool|null       -default "nothing"
+    #...
+
+    # remove key(s)...
+    set d [dict remove $d x y body corner backgroundStyle tooltip]
 
     set options [merge $options $d]
 
