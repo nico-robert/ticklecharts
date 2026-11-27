@@ -229,6 +229,10 @@ oo::define ticklecharts::chart {
                 $_h append $key $value
             } elseif {[string match {*dataZoom} $key]} {
                 $_h append $key $value
+            } elseif {[string match {*grid} $key]} {
+                $_h append $key $value
+            } elseif {[string match {*title} $key]} {
+                $_h append $key $value
             } elseif {[string match {*calendar} $key]} {
                 $_h append $key $value
             } elseif {[string match {*visualMap} $key]} {
@@ -1153,7 +1157,16 @@ oo::define ticklecharts::chart {
         }
 
         if {[dict exists $args -title]} {
-            lappend opts "@D=title" [ticklecharts::title $args]
+            # v4.0.0+
+            # Keep compatibility with previous versions.
+            # 'title' now accepts 'multiple' lists or 'one' like before.
+            set key "-title"
+            if {![ticklecharts::keyValueIsListOfList $args $key]} {
+                dict set args $key [list [dict get $args $key]]
+            }
+            foreach titleValue [dict get $args $key] {
+                lappend opts "@D=title" [ticklecharts::title [list $key $titleValue]]
+            }
         }
 
         if {[dict exists $args -polar]} {
@@ -1169,7 +1182,16 @@ oo::define ticklecharts::chart {
         }
 
         if {[dict exists $args -grid]} {
-            lappend opts "@D=grid" [ticklecharts::grid $args]
+            # v4.0.0+
+            # Keep compatibility with previous versions.
+            # 'grid' now accepts 'multiple' lists or 'one' like before.
+            set key "-grid"
+            if {![ticklecharts::keyValueIsListOfList $args $key]} {
+                dict set args $key [list [dict get $args $key]]
+            }
+            foreach gridValue [dict get $args $key] {
+                lappend opts "@D=grid" [ticklecharts::grid [list $key $gridValue]]
+            }
         }
 
         if {[dict exists $args -visualMap]} {
