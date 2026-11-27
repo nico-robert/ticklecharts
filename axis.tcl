@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -41,6 +41,9 @@ proc ticklecharts::radiusAxis {value} {
     setdef options -zlevel         -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
     setdef options -z              -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
     setdef options -tooltip        -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $value]
+    setdef options -containShape   -minversion "6.1.0" -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+    setdef options -dataMin        -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -dataMax        -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
     #...
 
     # Both properties item are accepted.
@@ -70,24 +73,32 @@ proc ticklecharts::radarCoordinate {index value} {
 
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -id           -minversion 5  -validvalue {}               -type str|null       -trace yes  -default "nothing"
-    setdef options -zlevel       -minversion 5  -validvalue {}               -type num|null       -trace no   -default "nothing"
-    setdef options -z            -minversion 5  -validvalue {}               -type num|null       -trace no   -default "nothing"
-    setdef options -center       -minversion 5  -validvalue {}               -type list.d         -trace no   -default [list {"50%" "50%"}]
-    setdef options -radius       -minversion 5  -validvalue {}               -type list.d|num|str -trace no   -default "75%"
-    setdef options -startAngle   -minversion 5  -validvalue formatStartangle -type num            -trace no   -default 90
-    setdef options -axisName     -minversion 5  -validvalue {}               -type dict|null      -trace no   -default [ticklecharts::axisName $value]
-    setdef options -nameGap      -minversion 5  -validvalue {}               -type num|null       -trace no   -default 15
-    setdef options -splitNumber  -minversion 5  -validvalue {}               -type num|null       -trace no   -default 5
-    setdef options -shape        -minversion 5  -validvalue formatShape      -type str            -trace no   -default "polygon"
-    setdef options -scale        -minversion 5  -validvalue {}               -type bool|null      -trace no   -default "nothing"
-    setdef options -triggerEvent -minversion 5  -validvalue {}               -type bool|null      -trace no   -default "nothing"
-    setdef options -axisLine     -minversion 5  -validvalue {}               -type dict|null      -trace no   -default [ticklecharts::axisLine $value]
-    setdef options -axisTick     -minversion 5  -validvalue {}               -type dict|null      -trace no   -default [ticklecharts::axisTick $value]
-    setdef options -axisLabel    -minversion 5  -validvalue {}               -type dict|null      -trace no   -default [ticklecharts::axisLabel $value]
-    setdef options -splitLine    -minversion 5  -validvalue {}               -type dict|null      -trace no   -default [ticklecharts::splitLine $value]
-    setdef options -splitArea    -minversion 5  -validvalue {}               -type dict|null      -trace no   -default [ticklecharts::splitArea $value]
-    setdef options -indicator    -minversion 5  -validvalue {}               -type list.o         -trace no   -default [ticklecharts::indicatorItem $value]
+    setdef options -id                     -minversion 5        -validvalue {}               -type str|null        -trace yes  -default "nothing"
+    setdef options -zlevel                 -minversion 5        -validvalue {}               -type num|null        -trace no   -default "nothing"
+    setdef options -z                      -minversion 5        -validvalue {}               -type num|null        -trace no   -default "nothing"
+    setdef options -center                 -minversion 5        -validvalue {}               -type list.d          -trace no   -default [list {"50%" "50%"}]
+    setdef options -radius                 -minversion 5        -validvalue {}               -type list.d|num|str  -trace no   -default "75%"
+    setdef options -startAngle             -minversion 5        -validvalue formatStartangle -type num             -trace no   -default 90
+    setdef options -axisName               -minversion 5        -validvalue {}               -type dict|null       -trace no   -default [ticklecharts::axisName $value]
+    setdef options -nameGap                -minversion 5        -validvalue {}               -type num|null        -trace no   -default 15
+    setdef options -splitNumber            -minversion 5        -validvalue {}               -type num|null        -trace no   -default 5
+    setdef options -shape                  -minversion 5        -validvalue formatShape      -type str             -trace no   -default "polygon"
+    setdef options -scale                  -minversion 5        -validvalue {}               -type bool|null       -trace no   -default "nothing"
+    setdef options -triggerEvent           -minversion 5        -validvalue {}               -type bool|null       -trace no   -default "nothing"
+    setdef options -axisLine               -minversion 5        -validvalue {}               -type dict|null       -trace no   -default [ticklecharts::axisLine $value]
+    setdef options -axisTick               -minversion 5        -validvalue {}               -type dict|null       -trace no   -default [ticklecharts::axisTick $value]
+    setdef options -axisLabel              -minversion 5        -validvalue {}               -type dict|null       -trace no   -default [ticklecharts::axisLabel $value]
+    setdef options -splitLine              -minversion 5        -validvalue {}               -type dict|null       -trace no   -default [ticklecharts::splitLine $value]
+    setdef options -splitArea              -minversion 5        -validvalue {}               -type dict|null       -trace no   -default [ticklecharts::splitArea $value]
+    setdef options -indicator              -minversion 5        -validvalue {}               -type list.o          -trace no   -default [ticklecharts::indicatorItem $value]
+    setdef options -coordinateSystem       -minversion 6        -validvalue formatCSYS       -type str             -trace no   -default "none"
+    setdef options -coordinateSystemUsage  -minversion 6        -validvalue formatCSYSU      -type str             -trace no   -default "box"
+    setdef options -coord                  -minversion 6        -validvalue {}               -type num|list.d|null -trace no   -default "nothing"
+    setdef options -calendarIndex          -minversion 6        -validvalue {}               -type num|null        -trace no   -default "nothing"
+    setdef options -calendarId             -minversion 6        -validvalue {}               -type num|null        -trace no   -default "nothing"
+    setdef options -matrixIndex            -minversion 6        -validvalue {}               -type num|null        -trace no   -default "nothing"
+    setdef options -matrixId               -minversion 6        -validvalue {}               -type num|null        -trace no   -default "nothing"
+    setdef options -clockwise              -minversion "6.1.0"  -validvalue {}               -type bool|null       -trace no   -default "nothing"
     #...
 
     # remove key(s)...
@@ -134,6 +145,9 @@ proc ticklecharts::angleAxis {value} {
     setdef options -zlevel         -minversion 5        -validvalue {}               -type num|null            -trace no   -default "nothing"
     setdef options -z              -minversion 5        -validvalue {}               -type num|null            -trace no   -default "nothing"
     setdef options -tooltip        -minversion "5.6.0"  -validvalue {}               -type dict|null           -trace yes  -default [ticklecharts::tooltip $value]
+    setdef options -containShape   -minversion "6.1.0" -validvalue {}                -type bool|null           -trace no   -default "nothing"
+    setdef options -dataMin        -minversion "6.1.0" -validvalue {}                -type num|null            -trace no   -default "nothing"
+    setdef options -dataMax        -minversion "6.1.0" -validvalue {}                -type num|null            -trace no   -default "nothing"
     #...
 
     # Both properties item are accepted.
@@ -163,44 +177,54 @@ proc ticklecharts::xAxis {index chart value} {
 
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -id             -minversion 5       -validvalue {}                  -type str|null            -trace yes  -default "nothing"
-    setdef options -show           -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
-    setdef options -type           -minversion 5       -validvalue formatType          -type str|null            -trace yes  -default "category"
-    setdef options -data           -minversion 5       -validvalue {}                  -type list.d|null         -trace yes  -default "nothing"
-    setdef options -gridIndex      -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -alignTicks     -minversion "5.3.0" -validvalue {}                  -type bool|null           -trace yes  -default "nothing"
-    setdef options -position       -minversion 5       -validvalue formatXAxisPosition -type str                 -trace no   -default "bottom"
-    setdef options -offset         -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -name           -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
-    setdef options -nameLocation   -minversion 5       -validvalue formatNameLocation  -type str                 -trace no   -default "end"
-    setdef options -nameTextStyle  -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTextStyle $value]
-    setdef options -nameGap        -minversion 5       -validvalue {}                  -type num                 -trace no   -default 15
-    setdef options -nameRotate     -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -nameTruncate   -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTruncate $value]
-    setdef options -inverse        -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
-    setdef options -boundaryGap    -minversion 5       -validvalue {}                  -type bool|list.d         -trace no   -default "True"
-    setdef options -min            -minversion 5       -validvalue formatMin           -type num|str|jsfunc|null -trace yes  -default "nothing"
-    setdef options -max            -minversion 5       -validvalue formatMax           -type num|str|jsfunc|null -trace yes  -default "nothing"
-    setdef options -scale          -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
-    setdef options -splitNumber    -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -minInterval    -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -maxInterval    -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -interval       -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -logBase        -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -startValue     -minversion "5.5.1" -validvalue {}                  -type num|null            -trace no   -default "nothing"
-    setdef options -silent         -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
-    setdef options -triggerEvent   -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
-    setdef options -axisLine       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLine $value]
-    setdef options -axisTick       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisTick $value]
-    setdef options -minorTick      -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorTick $value]
-    setdef options -axisLabel      -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLabel $value]
-    setdef options -splitLine      -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitLine $value]
-    setdef options -minorSplitLine -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorSplitLine $value]
-    setdef options -splitArea      -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitArea $value]
-    setdef options -axisPointer    -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisPointer $value]
-    setdef options -zlevel         -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -z              -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -tooltip        -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $value]
+    setdef options -id               -minversion 5       -validvalue {}                  -type str|null            -trace yes  -default "nothing"
+    setdef options -show             -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
+    setdef options -type             -minversion 5       -validvalue formatType          -type str|null            -trace yes  -default "category"
+    setdef options -data             -minversion 5       -validvalue {}                  -type list.d|null         -trace yes  -default "nothing"
+    setdef options -gridIndex        -minversion 5       -validvalue {}                  -type num|null            -trace no   -default 0
+    setdef options -gridId           -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
+    setdef options -alignTicks       -minversion "5.3.0" -validvalue {}                  -type bool|null           -trace yes  -default "nothing"
+    setdef options -position         -minversion 5       -validvalue formatXAxisPosition -type str                 -trace no   -default "bottom"
+    setdef options -offset           -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -name             -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
+    setdef options -nameLocation     -minversion 5       -validvalue formatNameLocation  -type str                 -trace no   -default "end"
+    setdef options -nameTextStyle    -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTextStyle $value]
+    setdef options -nameGap          -minversion 5       -validvalue {}                  -type num                 -trace no   -default 15
+    setdef options -nameRotate       -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -nameTruncate     -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTruncate $value]
+    setdef options -inverse          -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -boundaryGap      -minversion 5       -validvalue {}                  -type bool|list.d         -trace no   -default "True"
+    setdef options -min              -minversion 5       -validvalue formatMin           -type num|str|jsfunc|null -trace yes  -default "nothing"
+    setdef options -max              -minversion 5       -validvalue formatMax           -type num|str|jsfunc|null -trace yes  -default "nothing"
+    setdef options -scale            -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
+    setdef options -splitNumber      -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -minInterval      -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -maxInterval      -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -interval         -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -logBase          -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -startValue       -minversion "5.5.1" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -silent           -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -triggerEvent     -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
+    setdef options -axisLine         -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLine $value]
+    setdef options -axisTick         -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisTick $value]
+    setdef options -minorTick        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorTick $value]
+    setdef options -axisLabel        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLabel $value]
+    setdef options -splitLine        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitLine $value]
+    setdef options -minorSplitLine   -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorSplitLine $value]
+    setdef options -splitArea        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitArea $value]
+    setdef options -axisPointer      -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisPointer $value]
+    setdef options -zlevel           -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -z                -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -tooltip          -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $value]
+    setdef options -nameMoveOverlap  -minversion 6       -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+    setdef options -jitter           -minversion 6       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -jitterOverlap    -minversion 6       -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+    setdef options -jitterMargin     -minversion 6       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -breaks           -minversion 6       -validvalue {}                  -type list.o|null         -trace no   -default [ticklecharts::breaksItem $value]
+    setdef options -breakArea        -minversion 6       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::breakArea $value]
+    setdef options -breakLabelLayout -minversion 6       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::breakLabelLayout $value]
+    setdef options -dataMin          -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -dataMax          -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -224,8 +248,8 @@ proc ticklecharts::xAxis {index chart value} {
     }
 
     # remove key(s)...
-    set value [dict remove $value -nameTextStyle -axisLine -axisTick -tooltip \
-                                  -minorTick -axisLabel -splitLine \
+    set value [dict remove $value -nameTextStyle -axisLine -axisTick -tooltip -breakLabelLayout \
+                                  -minorTick -axisLabel -splitLine -breaks -breakArea \
                                   -minorSplitLine -splitArea -axisPointer -nameTruncate $itemKey]
 
     set options [merge $options $value]
@@ -237,46 +261,56 @@ proc ticklecharts::yAxis {index chart value} {
 
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -id              -minversion 5       -validvalue {}                  -type str|null            -trace yes  -default "nothing"
-    setdef options -show            -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
-    setdef options -gridIndex       -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -alignTicks      -minversion "5.3.0" -validvalue {}                  -type bool|null           -trace yes  -default "nothing"
-    setdef options -position        -minversion 5       -validvalue formatYAxisPosition -type str                 -trace no   -default "left"
-    setdef options -offset          -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -realtimeSort    -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
-    setdef options -sortSeriesIndex -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -type            -minversion 5       -validvalue formatType          -type str|null            -trace yes  -default "value"
-    setdef options -data            -minversion 5       -validvalue {}                  -type list.d|null         -trace yes  -default "nothing"
-    setdef options -name            -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
-    setdef options -nameLocation    -minversion 5       -validvalue formatNameLocation  -type str                 -trace no   -default "end"
-    setdef options -nameTextStyle   -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTextStyle $value]
-    setdef options -nameGap         -minversion 5       -validvalue {}                  -type num                 -trace no   -default 15
-    setdef options -nameRotate      -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -nameTruncate    -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTruncate $value]
-    setdef options -inverse         -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
-    setdef options -boundaryGap     -minversion 5       -validvalue {}                  -type bool|list.s         -trace no   -default "False"
-    setdef options -min             -minversion 5       -validvalue formatMin           -type num|str|jsfunc|null -trace yes  -default "nothing"
-    setdef options -max             -minversion 5       -validvalue formatMax           -type num|str|jsfunc|null -trace yes  -default "nothing"
-    setdef options -scale           -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
-    setdef options -splitNumber     -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -minInterval     -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -maxInterval     -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -interval        -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -logBase         -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
-    setdef options -startValue      -minversion "5.5.1" -validvalue {}                  -type num|null            -trace no   -default "nothing"
-    setdef options -silent          -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
-    setdef options -triggerEvent    -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
-    setdef options -axisLine        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLine $value]
-    setdef options -axisTick        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisTick $value]
-    setdef options -minorTick       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorTick $value]
-    setdef options -axisLabel       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLabel $value]
-    setdef options -splitLine       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitLine $value]
-    setdef options -minorSplitLine  -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorSplitLine $value]
-    setdef options -splitArea       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitArea $value]
-    setdef options -axisPointer     -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisPointer $value]
-    setdef options -zlevel          -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -z               -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
-    setdef options -tooltip         -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $value]
+    setdef options -id               -minversion 5       -validvalue {}                  -type str|null            -trace yes  -default "nothing"
+    setdef options -show             -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
+    setdef options -gridIndex        -minversion 5       -validvalue {}                  -type num|null            -trace no   -default 0
+    setdef options -gridId           -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
+    setdef options -alignTicks       -minversion "5.3.0" -validvalue {}                  -type bool|null           -trace yes  -default "nothing"
+    setdef options -position         -minversion 5       -validvalue formatYAxisPosition -type str                 -trace no   -default "left"
+    setdef options -offset           -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -realtimeSort     -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
+    setdef options -sortSeriesIndex  -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -type             -minversion 5       -validvalue formatType          -type str|null            -trace yes  -default "value"
+    setdef options -data             -minversion 5       -validvalue {}                  -type list.d|null         -trace yes  -default "nothing"
+    setdef options -name             -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
+    setdef options -nameLocation     -minversion 5       -validvalue formatNameLocation  -type str                 -trace no   -default "end"
+    setdef options -nameTextStyle    -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTextStyle $value]
+    setdef options -nameGap          -minversion 5       -validvalue {}                  -type num                 -trace no   -default 15
+    setdef options -nameRotate       -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -nameTruncate     -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::nameTruncate $value]
+    setdef options -inverse          -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -boundaryGap      -minversion 5       -validvalue {}                  -type bool|list.s         -trace no   -default "False"
+    setdef options -min              -minversion 5       -validvalue formatMin           -type num|str|jsfunc|null -trace yes  -default "nothing"
+    setdef options -max              -minversion 5       -validvalue formatMax           -type num|str|jsfunc|null -trace yes  -default "nothing"
+    setdef options -scale            -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
+    setdef options -splitNumber      -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -minInterval      -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -maxInterval      -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -interval         -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -logBase          -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -startValue       -minversion "5.5.1" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -silent           -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -triggerEvent     -minversion 5       -validvalue {}                  -type bool                -trace yes  -default "False"
+    setdef options -axisLine         -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLine $value]
+    setdef options -axisTick         -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisTick $value]
+    setdef options -minorTick        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorTick $value]
+    setdef options -axisLabel        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLabel $value]
+    setdef options -splitLine        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitLine $value]
+    setdef options -minorSplitLine   -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::minorSplitLine $value]
+    setdef options -splitArea        -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::splitArea $value]
+    setdef options -axisPointer      -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisPointer $value]
+    setdef options -zlevel           -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -z                -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -tooltip          -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $value]
+    setdef options -nameMoveOverlap  -minversion 6       -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+    setdef options -jitter           -minversion 6       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -jitterOverlap    -minversion 6       -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+    setdef options -jitterMargin     -minversion 6       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -breaks           -minversion 6       -validvalue {}                  -type list.o|null         -trace no   -default [ticklecharts::breaksItem $value]
+    setdef options -breakArea        -minversion 6       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::breakArea $value]
+    setdef options -breakLabelLayout -minversion 6       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::breakLabelLayout $value]
+    setdef options -dataMin          -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -dataMax          -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -300,8 +334,8 @@ proc ticklecharts::yAxis {index chart value} {
     }
 
     # remove key(s)...
-    set value [dict remove $value -nameTextStyle -axisLine -axisTick -tooltip \
-                                  -minorTick -axisLabel -splitLine \
+    set value [dict remove $value -nameTextStyle -axisLine -axisTick -tooltip -breakLabelLayout \
+                                  -minorTick -axisLabel -splitLine -breaks -breakArea \
                                   -minorSplitLine -splitArea -axisPointer -nameTruncate $itemKey]
 
     set options [merge $options $value]
@@ -346,6 +380,9 @@ proc ticklecharts::singleAxis {value} {
     setdef options -axisPointer    -minversion 5       -validvalue {}                 -type dict|null           -trace no   -default [ticklecharts::axisPointer $value]
     setdef options -axisTick       -minversion 5       -validvalue {}                 -type dict|null           -trace no   -default [ticklecharts::axisTick $value]
     setdef options -axisLabel      -minversion 5       -validvalue {}                 -type dict|null           -trace no   -default [ticklecharts::axisLabel $value]
+    setdef options -containShape   -minversion "6.1.0" -validvalue {}                 -type bool|null           -trace no   -default "nothing"
+    setdef options -dataMin        -minversion "6.1.0" -validvalue {}                 -type num|null            -trace no   -default "nothing"
+    setdef options -dataMax        -minversion "6.1.0" -validvalue {}                 -type num|null            -trace no   -default "nothing"
     # ...
 
     # remove key(s)...
@@ -415,6 +452,9 @@ proc ticklecharts::parallelAxis {value} {
         setdef options axisLabel       -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::axisLabel $item]
         setdef options data            -minversion 5       -validvalue {}                  -type list.d|null         -trace no   -default "nothing"
         setdef options tooltip         -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $item]
+        setdef options containShape    -minversion "6.1.0" -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+        setdef options dataMin         -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+        setdef options dataMax         -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
         #...
 
         # Both properties item are accepted.

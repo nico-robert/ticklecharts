@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -67,6 +67,9 @@ proc ticklecharts::barSeries {index chart value} {
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                   -type num|jsfunc|null -trace no   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                   -type dict|null       -trace no   -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                   -type dict|null       -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU          -type str|null        -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                   -type num|list.d|null -trace no   -default "nothing"
+    setdef options -stackOrder              -minversion 6       -validvalue formatOrder          -type str|null        -trace no   -default "seriesAsc"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -151,7 +154,7 @@ proc ticklecharts::lineSeries {index chart value} {
     setdef options -cursor                  -minversion 5       -validvalue formatCursor        -type str|null           -trace no   -default "pointer"
     setdef options -connectNulls            -minversion 5       -validvalue {}                  -type bool               -trace no   -default "False"
     setdef options -clip                    -minversion 5       -validvalue {}                  -type bool               -trace no   -default "True"
-    setdef options -triggerLineEvent        -minversion "5.2.2" -validvalue {}                  -type bool               -trace no   -default "False"
+    setdef options -triggerLineEvent        -minversion "5.2.2" -validvalue {}                  -type bool|null          -trace no   -default "nothing"
     setdef options -step                    -minversion 5       -validvalue formatStep          -type bool|str           -trace no   -default "False"
     setdef options -label                   -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::label $value]
     setdef options -endLabel                -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::endLabel $value]
@@ -184,6 +187,10 @@ proc ticklecharts::lineSeries {index chart value} {
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                  -type num|jsfunc|null    -trace no   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU         -type str|null           -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                  -type num|list.d|null    -trace no   -default "nothing"
+    setdef options -stackOrder              -minversion 6       -validvalue formatOrder         -type str|null           -trace no   -default "seriesAsc"
+    setdef options -triggerEvent            -minversion "6.1.0" -validvalue formatTE            -type str|bool|null      -trace no   -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -302,6 +309,9 @@ proc ticklecharts::pieSeries {index chart value} {
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                 -type num|jsfunc|null  -trace no   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                 -type dict|null        -trace no   -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                 -type dict|null        -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU        -type str|null         -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                 -type num|list.d|null  -trace no   -default "nothing"
+    setdef options -geoId                   -minversion 6       -validvalue {}                 -type num|null         -trace no   -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -404,6 +414,14 @@ proc ticklecharts::funnelSeries {index chart value} {
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                 -type num|jsfunc|null  -trace no   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                 -type dict|null        -trace no   -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                 -type dict|null        -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystem        -minversion 6        -validvalue formatCSYS        -type str|null         -trace no   -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6        -validvalue formatCSYSU       -type str|null         -trace no   -default "data"
+    setdef options -coord                   -minversion 6        -validvalue {}                -type num|list.d|null  -trace no   -default "nothing"
+    setdef options -calendarIndex           -minversion 6        -validvalue {}                -type num|null         -trace no   -default "nothing"
+    setdef options -calendarId              -minversion 6        -validvalue {}                -type num|null         -trace no   -default "nothing"
+    setdef options -matrixIndex             -minversion 6        -validvalue {}                -type num|null         -trace no   -default "nothing"
+    setdef options -matrixId                -minversion 6        -validvalue {}                -type num|null         -trace no   -default "nothing"
+    setdef options -roamTrigger             -minversion 6        -validvalue formatRoamTrigger -type str|null         -trace no   -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -579,6 +597,8 @@ proc ticklecharts::scatterSeries {index chart value} {
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                 -type num|jsfunc|null   -trace no   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU        -type str|null          -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                 -type num|list.d|null   -trace no   -default "nothing"
 
     if {[dict exists $value -type]} {
         switch -exact -- [dict get $value -type] {
@@ -659,37 +679,39 @@ proc ticklecharts::heatmapSeries {index chart value} {
     # Returns dict heatmapSeries options
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -type                 -minversion 5  -validvalue formatTypeHeatmap  -type str              -default "heatmap"
-    setdef options -id                   -minversion 5  -validvalue {}                 -type str|null         -default "nothing"
-    setdef options -name                 -minversion 5  -validvalue {}                 -type str              -default "heatmapseries_${index}"
-    setdef options -coordinateSystem     -minversion 5  -validvalue formatCSYS         -type str              -default "cartesian2d"
-    setdef options -xAxisIndex           -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
-    setdef options -yAxisIndex           -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
-    setdef options -geoIndex             -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
-    setdef options -calendarIndex        -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
-    setdef options -pointSize            -minversion 5  -validvalue {}                 -type num              -default 20
-    setdef options -blurSize             -minversion 5  -validvalue {}                 -type num              -default 20
-    setdef options -minOpacity           -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
-    setdef options -maxOpacity           -minversion 5  -validvalue {}                 -type num|null         -default "nothing"
-    setdef options -progressive          -minversion 5  -validvalue {}                 -type num|null         -default 400
-    setdef options -progressiveThreshold -minversion 5  -validvalue {}                 -type num|null         -default 3000
-    setdef options -label                -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::label $value]
-    setdef options -labelLine            -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::labelLine $value]    
-    setdef options -labelLayout          -minversion 5  -validvalue {}                 -type dict|jsfunc|null -default [ticklecharts::labelLayout $value]
-    setdef options -itemStyle            -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::itemStyle $value]
-    setdef options -emphasis             -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::emphasis $value]
-    setdef options -universalTransition  -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::universalTransition $value]
-    setdef options -blur                 -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::blur $value]
-    setdef options -select               -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::select $value]
-    setdef options -selectedMode         -minversion 5  -validvalue formatSelectedMode -type bool|str|null    -default "nothing"
-    setdef options -data                 -minversion 5  -validvalue {}                 -type list.d           -default {}    
-    setdef options -markLine             -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::markLine $value]
-    setdef options -markPoint            -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::markPoint $value]
-    setdef options -markArea             -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::markArea $value]
-    setdef options -zlevel               -minversion 5  -validvalue {}                 -type num              -default 0
-    setdef options -z                    -minversion 5  -validvalue {}                 -type num              -default 2
-    setdef options -silent               -minversion 5  -validvalue {}                 -type bool             -default "False"
-    setdef options -tooltip              -minversion 5  -validvalue {}                 -type dict|null        -default [ticklecharts::tooltip $value]
+    setdef options -type                   -minversion 5  -validvalue formatTypeHeatmap  -type str                 -default "heatmap"
+    setdef options -id                     -minversion 5  -validvalue {}                 -type str|null            -default "nothing"
+    setdef options -name                   -minversion 5  -validvalue {}                 -type str                 -default "heatmapseries_${index}"
+    setdef options -coordinateSystem       -minversion 5  -validvalue formatCSYS         -type str                 -default "cartesian2d"
+    setdef options -xAxisIndex             -minversion 5  -validvalue {}                 -type num|null            -default "nothing"
+    setdef options -yAxisIndex             -minversion 5  -validvalue {}                 -type num|null            -default "nothing"
+    setdef options -geoIndex               -minversion 5  -validvalue {}                 -type num|null            -default "nothing"
+    setdef options -calendarIndex          -minversion 5  -validvalue {}                 -type num|null            -default "nothing"
+    setdef options -pointSize              -minversion 5  -validvalue {}                 -type num                 -default 20
+    setdef options -blurSize               -minversion 5  -validvalue {}                 -type num                 -default 20
+    setdef options -minOpacity             -minversion 5  -validvalue {}                 -type num|null            -default "nothing"
+    setdef options -maxOpacity             -minversion 5  -validvalue {}                 -type num|null            -default "nothing"
+    setdef options -progressive            -minversion 5  -validvalue {}                 -type num|null            -default 400
+    setdef options -progressiveThreshold   -minversion 5  -validvalue {}                 -type num|null            -default 3000
+    setdef options -label                  -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::label $value]
+    setdef options -labelLine              -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::labelLine $value]    
+    setdef options -labelLayout            -minversion 5  -validvalue {}                 -type dict|jsfunc|null    -default [ticklecharts::labelLayout $value]
+    setdef options -itemStyle              -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::itemStyle $value]
+    setdef options -emphasis               -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::emphasis $value]
+    setdef options -universalTransition    -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::universalTransition $value]
+    setdef options -blur                   -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::blur $value]
+    setdef options -select                 -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::select $value]
+    setdef options -selectedMode           -minversion 5  -validvalue formatSelectedMode -type bool|str|null       -default "nothing"
+    setdef options -data                   -minversion 5  -validvalue {}                 -type list.d              -default {}    
+    setdef options -markLine               -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::markLine $value]
+    setdef options -markPoint              -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::markPoint $value]
+    setdef options -markArea               -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::markArea $value]
+    setdef options -zlevel                 -minversion 5  -validvalue {}                 -type num                 -default 0
+    setdef options -z                      -minversion 5  -validvalue {}                 -type num                 -default 2
+    setdef options -silent                 -minversion 5  -validvalue {}                 -type bool                -default "False"
+    setdef options -tooltip                -minversion 5  -validvalue {}                 -type dict|null           -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage  -minversion 6  -validvalue formatCSYSU        -type str                 -default "data"
+    setdef options -coord                  -minversion 6  -validvalue {}                 -type list.d|num|str|null -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -771,6 +793,14 @@ proc ticklecharts::sunburstSeries {index value} {
     setdef options -animationDurationUpdate -minversion 5  -validvalue {}                 -type num|jsfunc|null  -trace no   -default "nothing"
     setdef options -animationEasingUpdate   -minversion 5  -validvalue formatAEasing      -type str|null         -trace no   -default "nothing"
     setdef options -animationDelayUpdate    -minversion 5  -validvalue {}                 -type num|jsfunc|null  -trace no   -default "nothing"
+    setdef options -coordinateSystem        -minversion 6  -validvalue formatCSYS         -type str|null         -trace no   -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6  -validvalue formatCSYSU        -type str|null         -trace no   -default "data"
+    setdef options -coord                   -minversion 6  -validvalue {}                 -type num|list.d|null  -trace no   -default "nothing"
+    setdef options -calendarIndex           -minversion 6  -validvalue {}                 -type num|null         -trace no   -default "nothing"
+    setdef options -calendarId              -minversion 6  -validvalue {}                 -type num|null         -trace no   -default "nothing"
+    setdef options -matrixIndex             -minversion 6  -validvalue {}                 -type num|null         -trace no   -default "nothing"
+    setdef options -matrixId                -minversion 6  -validvalue {}                 -type num|null         -trace no   -default "nothing"
+    setdef options -roamTrigger             -minversion 6  -validvalue formatRoamTrigger  -type str|null         -trace no   -default "nothing"
 
 
     if {![dict exists $value -data] && ![dict exists $value -dataItem]} {
@@ -842,6 +872,14 @@ proc ticklecharts::treeSeries {index value} {
     setdef options -animationEasingUpdate   -minversion 5  -validvalue formatAEasing       -type str|null             -trace no   -default "nothing"
     setdef options -animationDelayUpdate    -minversion 5  -validvalue {}                  -type num|jsfunc|null      -trace no   -default "nothing"
     setdef options -tooltip                 -minversion 5  -validvalue {}                  -type dict|null            -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystem        -minversion 6  -validvalue formatCSYS          -type str|null             -trace no   -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6  -validvalue formatCSYSU         -type str|null             -trace no   -default "data"
+    setdef options -coord                   -minversion 6  -validvalue {}                  -type num|list.d|null      -trace no   -default "nothing"
+    setdef options -calendarIndex           -minversion 6  -validvalue {}                  -type num|null             -trace no   -default "nothing"
+    setdef options -calendarId              -minversion 6  -validvalue {}                  -type num|null             -trace no   -default "nothing"
+    setdef options -matrixIndex             -minversion 6  -validvalue {}                  -type num|null             -trace no   -default "nothing"
+    setdef options -matrixId                -minversion 6  -validvalue {}                  -type num|null             -trace no   -default "nothing"
+    setdef options -roamTrigger             -minversion 6  -validvalue formatRoamTrigger   -type str|null             -trace no   -default "nothing"
 
     if {![dict exists $value -data] && ![dict exists $value -dataItem]} {
         error "Property '-data' or '-dataItem' not defined for '[ticklecharts::getLevelProperties [info level]]'"
@@ -895,6 +933,8 @@ proc ticklecharts::themeRiverSeries {index value} {
     setdef options -selectedMode            -minversion 5       -validvalue formatSelectedMode  -type bool|str|null     -default "False"
     setdef options -data                    -minversion 5       -validvalue {}                  -type list.d            -default [ticklecharts::themeRiverData $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                  -type dict|null         -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU         -type str|null          -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                  -type num|list.d|null   -default "nothing"
 
     if {![dict exists $value -data]} {
         error "Property '-data' not defined for '[ticklecharts::getLevelProperties [info level]]'"
@@ -962,6 +1002,14 @@ proc ticklecharts::sankeySeries {index value} {
     setdef options -animationEasingUpdate   -minversion 5        -validvalue formatAEasing       -type str|null         -trace no   -default "nothing"
     setdef options -animationDelayUpdate    -minversion 5        -validvalue {}                  -type num|jsfunc|null  -trace no   -default "nothing"
     setdef options -tooltip                 -minversion 5        -validvalue {}                  -type dict|null        -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystem        -minversion 6        -validvalue formatCSYS          -type str|null         -trace no   -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6        -validvalue formatCSYSU         -type str|null         -trace no   -default "data"
+    setdef options -coord                   -minversion 6        -validvalue {}                  -type num|list.d|null  -trace no   -default "nothing"
+    setdef options -calendarIndex           -minversion 6        -validvalue {}                  -type num|null         -trace no   -default "nothing"
+    setdef options -calendarId              -minversion 6        -validvalue {}                  -type num|null         -trace no   -default "nothing"
+    setdef options -matrixIndex             -minversion 6        -validvalue {}                  -type num|null         -trace no   -default "nothing"
+    setdef options -matrixId                -minversion 6        -validvalue {}                  -type num|null         -trace no   -default "nothing"
+    setdef options -roamTrigger             -minversion 6        -validvalue formatRoamTrigger   -type str|null         -trace no   -default "nothing"
 
     if {![dict exists $value -data] && ![dict exists $value -nodes]} {
         error "Property '-data' or '-nodes' not defined for '[ticklecharts::getLevelProperties [info level]]'"
@@ -1044,6 +1092,9 @@ proc ticklecharts::pictorialBarSeries {index chart value} {
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                    -type num|jsfunc|null   -trace no   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                    -type dict|null         -trace no   -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                    -type dict|null         -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU           -type str|null          -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                    -type num|list.d|null   -trace no   -default "nothing"
+
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -1095,42 +1146,45 @@ proc ticklecharts::candlestickSeries {index chart value} {
     # Returns dict candlestickSeries options
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -type                    -minversion 5       -validvalue formatTypeCandlestick -type str               -default "candlestick"
-    setdef options -id                      -minversion 5       -validvalue {}                    -type str|null          -default "nothing"
-    setdef options -name                    -minversion 5       -validvalue {}                    -type str               -default "candlestickseries_${index}"
-    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS            -type str               -default "cartesian2d"
-    setdef options -xAxisIndex              -minversion 5       -validvalue {}                    -type num|null          -default "nothing"
-    setdef options -yAxisIndex              -minversion 5       -validvalue {}                    -type num|null          -default "nothing"
-    setdef options -colorBy                 -minversion "5.2.0" -validvalue formatColorBy         -type str               -default "series"
-    setdef options -legendHoverLink         -minversion 5       -validvalue {}                    -type bool              -default "True"
-    setdef options -hoverAnimation          -minversion 5       -validvalue {}                    -type bool|null         -default "nothing"
-    setdef options -layout                  -minversion 5       -validvalue formatOrient          -type str|null          -default "nothing"
-    setdef options -barWidth                -minversion 5       -validvalue {}                    -type str|num|null      -default "nothing"
-    setdef options -barMaxWidth             -minversion 5       -validvalue {}                    -type str|num|null      -default "nothing"
-    setdef options -barMinWidth             -minversion 5       -validvalue {}                    -type str|num|null      -default "null"
-    setdef options -itemStyle               -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::itemStyle $value]
-    setdef options -emphasis                -minversion "5.6.0" -validvalue {}                    -type dict|null         -default [ticklecharts::emphasis $value]
-    setdef options -blur                    -minversion "5.6.0" -validvalue {}                    -type dict|null         -default [ticklecharts::blur $value]
-    setdef options -select                  -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::select $value]
-    setdef options -selectedMode            -minversion 5       -validvalue formatSelectedMode    -type bool|str|null     -default "nothing"
-    setdef options -large                   -minversion 5       -validvalue {}                    -type bool              -default "False"
-    setdef options -largeThreshold          -minversion 5       -validvalue {}                    -type num               -default 400
-    setdef options -progressive             -minversion 5       -validvalue {}                    -type num|null          -default "nothing"
-    setdef options -progressiveThreshold    -minversion 5       -validvalue {}                    -type num|null          -default "nothing"
-    setdef options -progressiveChunkMode    -minversion 5       -validvalue formatPChunkMode      -type str|null          -default "nothing"
-    setdef options -data                    -minversion 5       -validvalue {}                    -type list.d            -default {}
-    setdef options -markPoint               -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::markPoint $value]
-    setdef options -markLine                -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::markLine $value]
-    setdef options -markArea                -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::markArea $value]
-    setdef options -clip                    -minversion 5       -validvalue {}                    -type bool              -default "True"
-    setdef options -zlevel                  -minversion 5       -validvalue {}                    -type num               -default 0
-    setdef options -z                       -minversion 5       -validvalue {}                    -type num               -default 2
-    setdef options -silent                  -minversion 5       -validvalue {}                    -type bool              -default "False"
-    setdef options -animationDuration       -minversion 5       -validvalue {}                    -type num|jsfunc|null   -default "nothing"
-    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing         -type str|null          -default "nothing"
-    setdef options -animationDelay          -minversion 5       -validvalue {}                    -type num|jsfunc|null   -default "nothing"
-    setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                    -type dict|null         -default [ticklecharts::universalTransition $value]
-    setdef options -tooltip                 -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::tooltip $value]
+    setdef options -type                    -minversion 5       -validvalue formatTypeCandlestick -type str                 -default "candlestick"
+    setdef options -id                      -minversion 5       -validvalue {}                    -type str|null            -default "nothing"
+    setdef options -name                    -minversion 5       -validvalue {}                    -type str                 -default "candlestickseries_${index}"
+    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS            -type str                 -default "cartesian2d"
+    setdef options -xAxisIndex              -minversion 5       -validvalue {}                    -type num|null            -default "nothing"
+    setdef options -yAxisIndex              -minversion 5       -validvalue {}                    -type num|null            -default "nothing"
+    setdef options -colorBy                 -minversion "5.2.0" -validvalue formatColorBy         -type str                 -default "series"
+    setdef options -legendHoverLink         -minversion 5       -validvalue {}                    -type bool                -default "True"
+    setdef options -hoverAnimation          -minversion 5       -validvalue {}                    -type bool|null           -default "nothing"
+    setdef options -layout                  -minversion 5       -validvalue formatOrient          -type str|null            -default "nothing"
+    setdef options -barWidth                -minversion 5       -validvalue {}                    -type str|num|null        -default "nothing"
+    setdef options -barMaxWidth             -minversion 5       -validvalue {}                    -type str|num|null        -default "nothing"
+    setdef options -barMinWidth             -minversion 5       -validvalue {}                    -type str|num|null        -default "null"
+    setdef options -itemStyle               -minversion 5       -validvalue {}                    -type dict|null           -default [ticklecharts::itemStyle $value]
+    setdef options -emphasis                -minversion "5.6.0" -validvalue {}                    -type dict|null           -default [ticklecharts::emphasis $value]
+    setdef options -blur                    -minversion "5.6.0" -validvalue {}                    -type dict|null           -default [ticklecharts::blur $value]
+    setdef options -select                  -minversion 5       -validvalue {}                    -type dict|null           -default [ticklecharts::select $value]
+    setdef options -selectedMode            -minversion 5       -validvalue formatSelectedMode    -type bool|str|null       -default "nothing"
+    setdef options -large                   -minversion 5       -validvalue {}                    -type bool                -default "False"
+    setdef options -largeThreshold          -minversion 5       -validvalue {}                    -type num                 -default 400
+    setdef options -progressive             -minversion 5       -validvalue {}                    -type num|null            -default "nothing"
+    setdef options -progressiveThreshold    -minversion 5       -validvalue {}                    -type num|null            -default "nothing"
+    setdef options -progressiveChunkMode    -minversion 5       -validvalue formatPChunkMode      -type str|null            -default "nothing"
+    setdef options -data                    -minversion 5       -validvalue {}                    -type list.d              -default {}
+    setdef options -markPoint               -minversion 5       -validvalue {}                    -type dict|null           -default [ticklecharts::markPoint $value]
+    setdef options -markLine                -minversion 5       -validvalue {}                    -type dict|null           -default [ticklecharts::markLine $value]
+    setdef options -markArea                -minversion 5       -validvalue {}                    -type dict|null           -default [ticklecharts::markArea $value]
+    setdef options -clip                    -minversion 5       -validvalue {}                    -type bool                -default "True"
+    setdef options -zlevel                  -minversion 5       -validvalue {}                    -type num                 -default 0
+    setdef options -z                       -minversion 5       -validvalue {}                    -type num                 -default 2
+    setdef options -silent                  -minversion 5       -validvalue {}                    -type bool                -default "False"
+    setdef options -animationDuration       -minversion 5       -validvalue {}                    -type num|jsfunc|null     -default "nothing"
+    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing         -type str|null            -default "nothing"
+    setdef options -animationDelay          -minversion 5       -validvalue {}                    -type num|jsfunc|null     -default "nothing"
+    setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                    -type dict|null           -default [ticklecharts::universalTransition $value]
+    setdef options -tooltip                 -minversion 5       -validvalue {}                    -type dict|null           -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU           -type str                 -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                    -type list.d|num|str|null -default "nothing"
+    setdef options -cursor                  -minversion 6       -validvalue {}                    -type str|null            -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -1183,34 +1237,36 @@ proc ticklecharts::parallelSeries {index value} {
     # Returns dict parallelSeries options
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -type                    -minversion 5       -validvalue formatTypeParallel  -type str               -trace no   -default "parallel"
-    setdef options -id                      -minversion 5       -validvalue {}                  -type str|null          -trace no   -default "nothing"
-    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS          -type str               -trace no   -default "parallel"
-    setdef options -name                    -minversion 5       -validvalue {}                  -type str               -trace no   -default "parallelseries_${index}"
-    setdef options -parallelIndex           -minversion 5       -validvalue {}                  -type num               -trace no   -default 0
-    setdef options -colorBy                 -minversion "5.2.0" -validvalue formatColorBy       -type str               -trace no   -default "series"
-    setdef options -lineStyle               -minversion 5       -validvalue {}                  -type dict|null         -trace no   -default [ticklecharts::lineStyle $value]
-    setdef options -emphasis                -minversion 5       -validvalue {}                  -type dict|null         -trace no   -default [ticklecharts::emphasis $value]
-    setdef options -inactiveOpacity         -minversion 5       -validvalue {}                  -type num               -trace no   -default 0.05
-    setdef options -activeOpacity           -minversion 5       -validvalue {}                  -type num               -trace no   -default 1
-    setdef options -realtime                -minversion 5       -validvalue {}                  -type bool              -trace no   -default "True"
-    setdef options -smooth                  -minversion 5       -validvalue {}                  -type bool|num|null     -trace no   -default "nothing"
-    setdef options -progressive             -minversion 5       -validvalue {}                  -type num               -trace no   -default 500
-    setdef options -progressiveThreshold    -minversion 5       -validvalue {}                  -type num|null          -trace no   -default "nothing"
-    setdef options -progressiveChunkMode    -minversion 5       -validvalue formatPChunkMode    -type str|null          -trace no   -default "nothing"
-    setdef options -data                    -minversion 5       -validvalue {}                  -type list.d            -trace no   -default {}
-    setdef options -zlevel                  -minversion 5       -validvalue {}                  -type num               -trace no   -default 0
-    setdef options -z                       -minversion 5       -validvalue {}                  -type num               -trace no   -default 2
-    setdef options -silent                  -minversion 5       -validvalue {}                  -type bool              -trace no   -default "False"
-    setdef options -blendMode               -minversion 5       -validvalue formatBlendM        -type str|null          -trace no   -default "nothing"
-    setdef options -animation               -minversion 5       -validvalue {}                  -type bool|null         -trace yes  -default "nothing"
-    setdef options -animationThreshold      -minversion 5       -validvalue {}                  -type num|null          -trace no   -default "nothing"
-    setdef options -animationDuration       -minversion 5       -validvalue {}                  -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing       -type str|null          -trace no   -default "nothing"
-    setdef options -animationDelay          -minversion 5       -validvalue {}                  -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -animationDurationUpdate -minversion 5       -validvalue {}                  -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -animationEasingUpdate   -minversion 5       -validvalue formatAEasing       -type str|null          -trace no   -default "nothing"
-    setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                  -type num|jsfunc|null   -trace no   -default "nothing"
+    setdef options -type                    -minversion 5       -validvalue formatTypeParallel  -type str                 -trace no   -default "parallel"
+    setdef options -id                      -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
+    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS          -type str                 -trace no   -default "parallel"
+    setdef options -name                    -minversion 5       -validvalue {}                  -type str                 -trace no   -default "parallelseries_${index}"
+    setdef options -parallelIndex           -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -colorBy                 -minversion "5.2.0" -validvalue formatColorBy       -type str                 -trace no   -default "series"
+    setdef options -lineStyle               -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::lineStyle $value]
+    setdef options -emphasis                -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::emphasis $value]
+    setdef options -inactiveOpacity         -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0.05
+    setdef options -activeOpacity           -minversion 5       -validvalue {}                  -type num                 -trace no   -default 1
+    setdef options -realtime                -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
+    setdef options -smooth                  -minversion 5       -validvalue {}                  -type bool|num|null       -trace no   -default "nothing"
+    setdef options -progressive             -minversion 5       -validvalue {}                  -type num                 -trace no   -default 500
+    setdef options -progressiveThreshold    -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -progressiveChunkMode    -minversion 5       -validvalue formatPChunkMode    -type str|null            -trace no   -default "nothing"
+    setdef options -data                    -minversion 5       -validvalue {}                  -type list.d              -trace no   -default {}
+    setdef options -zlevel                  -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -z                       -minversion 5       -validvalue {}                  -type num                 -trace no   -default 2
+    setdef options -silent                  -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -blendMode               -minversion 5       -validvalue formatBlendM        -type str|null            -trace no   -default "nothing"
+    setdef options -animation               -minversion 5       -validvalue {}                  -type bool|null           -trace yes  -default "nothing"
+    setdef options -animationThreshold      -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -animationDuration       -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing       -type str|null            -trace no   -default "nothing"
+    setdef options -animationDelay          -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -animationDurationUpdate -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -animationEasingUpdate   -minversion 5       -validvalue formatAEasing       -type str|null            -trace no   -default "nothing"
+    setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU         -type str                 -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                  -type list.d|num|str|null -trace no   -default "nothing"
 
     # Both properties item are accepted.
     #   -dataParallelItem
@@ -1285,6 +1341,14 @@ proc ticklecharts::gaugeSeries {index value} {
     setdef options -animationDurationUpdate -minversion 5       -validvalue {}                  -type num|jsfunc|null   -trace no   -default "nothing"
     setdef options -animationEasingUpdate   -minversion 5       -validvalue formatAEasing       -type str|null          -trace no   -default "nothing"
     setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                  -type num|jsfunc|null   -trace no   -default "nothing"
+    setdef options -coordinateSystem        -minversion 6       -validvalue formatCSYS          -type str|null          -trace no   -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU         -type str|null          -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                  -type num|list.d|null   -trace no   -default "nothing"
+    setdef options -calendarIndex           -minversion 6       -validvalue {}                  -type num|null          -trace no   -default "nothing"
+    setdef options -calendarId              -minversion 6       -validvalue {}                  -type num|null          -trace no   -default "nothing"
+    setdef options -matrixIndex             -minversion 6       -validvalue {}                  -type num|null          -trace no   -default "nothing"
+    setdef options -matrixId                -minversion 6       -validvalue {}                  -type num|null          -trace no   -default "nothing"
+    setdef options -roamTrigger             -minversion 6       -validvalue formatRoamTrigger   -type str|null          -trace no   -default "nothing"
 
     # Both properties item are accepted.
     #   -dataGaugeItem
@@ -1322,68 +1386,74 @@ proc ticklecharts::graphSeries {index value} {
     # Returns dict graphSeries options
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -type                    -minversion 5       -validvalue formatTypeGraph    -type str               -trace no   -default "graph"
-    setdef options -id                      -minversion 5       -validvalue {}                 -type str|null          -trace no   -default "nothing"
-    setdef options -name                    -minversion 5       -validvalue {}                 -type str               -trace no   -default "graphseries_${index}"
-    setdef options -legendHoverLink         -minversion 5       -validvalue {}                 -type bool              -trace no   -default "True"
-    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS         -type str|null          -trace no   -default "null"
-    setdef options -xAxisIndex              -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -yAxisIndex              -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -polarIndex              -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -geoIndex                -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -calendarIndex           -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -center                  -minversion "5.3.0" -validvalue {}                 -type list.d|null       -trace no   -default "nothing"
-    setdef options -zoom                    -minversion 5       -validvalue {}                 -type num               -trace no   -default 1
-    setdef options -layout                  -minversion 5       -validvalue formatLayout       -type str               -trace no   -default "none"
-    setdef options -circular                -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::circular $value]
-    setdef options -force                   -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::force $value]
-    setdef options -roam                    -minversion 5       -validvalue formatRoam         -type str|bool          -trace no   -default "False"
-    setdef options -scaleLimit              -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::scaleLimit $value]
-    setdef options -nodeScaleRatio          -minversion 5       -validvalue {}                 -type num               -trace no   -default 0.6
-    setdef options -draggable               -minversion 5       -validvalue {}                 -type bool|null         -trace no   -default "nothing"
-    setdef options -symbol                  -minversion 5       -validvalue formatItemSymbol   -type str|null          -trace no   -default "nothing"
-    setdef options -symbolSize              -minversion 5       -validvalue {}                 -type num|list.d|null   -trace no   -default "nothing"
-    setdef options -symbolOffset            -minversion 5       -validvalue {}                 -type list.d|null       -trace no   -default "nothing"
-    setdef options -symbolRotate            -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -symbolKeepAspect        -minversion 5       -validvalue {}                 -type bool              -trace no   -default "True"
-    setdef options -edgeSymbol              -minversion 5       -validvalue {}                 -type str|list.d|null   -trace no   -default "nothing"
-    setdef options -edgeSymbolSize          -minversion 5       -validvalue {}                 -type num|list.d|null   -trace no   -default "nothing"
-    setdef options -cursor                  -minversion 5       -validvalue formatCursor       -type str|null          -trace no   -default "pointer"
-    setdef options -itemStyle               -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::itemStyle $value]
-    setdef options -lineStyle               -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::lineStyle $value]
-    setdef options -label                   -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::label $value]
-    setdef options -edgeLabel               -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::edgeLabel $value]
-    setdef options -labelLayout             -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::labelLayout $value]
-    setdef options -emphasis                -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::emphasis $value]
-    setdef options -blur                    -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::blur $value]
-    setdef options -select                  -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::select $value]
-    setdef options -selectedMode            -minversion 5       -validvalue formatSelectedMode -type bool|str|null     -trace no   -default "False"
-    setdef options -categories              -minversion 5       -validvalue {}                 -type list.o|null       -trace no   -default [ticklecharts::categories $value]
-    setdef options -autoCurveness           -minversion 5       -validvalue {}                 -type bool|num|null     -trace no   -default "nothing"
-    setdef options -data                    -minversion 5       -validvalue {}                 -type list.d            -trace no   -default {}
-    setdef options -links                   -minversion 5       -validvalue {}                 -type list.o|null       -trace no   -default [ticklecharts::linksItem $value -links]
-    setdef options -edges                   -minversion 5       -validvalue {}                 -type list.o|null       -trace no   -default [ticklecharts::linksItem $value -edges]
-    setdef options -markPoint               -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::markPoint $value]
-    setdef options -markLine                -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::markLine $value]
-    setdef options -markArea                -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::markArea $value]
-    setdef options -zlevel                  -minversion 5       -validvalue {}                 -type num               -trace no   -default 0
-    setdef options -z                       -minversion 5       -validvalue {}                 -type num               -trace no   -default 2
-    setdef options -left                    -minversion 5       -validvalue formatLeft         -type num|str|null      -trace no   -default "nothing"
-    setdef options -top                     -minversion 5       -validvalue formatTop          -type num|str|null      -trace no   -default "nothing"
-    setdef options -right                   -minversion 5       -validvalue formatRight        -type num|str|null      -trace no   -default "nothing"
-    setdef options -bottom                  -minversion 5       -validvalue formatBottom       -type num|str|null      -trace no   -default "nothing"
-    setdef options -width                   -minversion 5       -validvalue {}                 -type num|str|null      -trace no   -default "nothing"
-    setdef options -height                  -minversion 5       -validvalue {}                 -type num|str|null      -trace no   -default "nothing"
-    setdef options -silent                  -minversion 5       -validvalue {}                 -type bool              -trace no   -default "False"
-    setdef options -animation               -minversion 5       -validvalue {}                 -type bool|null         -trace yes  -default "nothing"
-    setdef options -animationThreshold      -minversion 5       -validvalue {}                 -type num|null          -trace no   -default "nothing"
-    setdef options -animationDuration       -minversion 5       -validvalue {}                 -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing      -type str|null          -trace no   -default "nothing"
-    setdef options -animationDelay          -minversion 5       -validvalue {}                 -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -animationDurationUpdate -minversion 5       -validvalue {}                 -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -animationEasingUpdate   -minversion 5       -validvalue formatAEasing      -type str|null          -trace no   -default "nothing"
-    setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                 -type num|jsfunc|null   -trace no   -default "nothing"
-    setdef options -tooltip                 -minversion 5       -validvalue {}                 -type dict|null         -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -type                         -minversion 5       -validvalue formatTypeGraph      -type str               -trace no   -default "graph"
+    setdef options -id                           -minversion 5       -validvalue {}                   -type str|null          -trace no   -default "nothing"
+    setdef options -name                         -minversion 5       -validvalue {}                   -type str               -trace no   -default "graphseries_${index}"
+    setdef options -legendHoverLink              -minversion 5       -validvalue {}                   -type bool              -trace no   -default "True"
+    setdef options -coordinateSystem             -minversion 5       -validvalue formatCSYS           -type str|null          -trace no   -default "null"
+    setdef options -xAxisIndex                   -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -yAxisIndex                   -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -polarIndex                   -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -geoIndex                     -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -calendarIndex                -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -center                       -minversion "5.3.0" -validvalue {}                   -type list.d|null       -trace no   -default "nothing"
+    setdef options -zoom                         -minversion 5       -validvalue {}                   -type num               -trace no   -default 1
+    setdef options -layout                       -minversion 5       -validvalue formatLayout         -type str               -trace no   -default "none"
+    setdef options -circular                     -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::circular $value]
+    setdef options -force                        -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::force $value]
+    setdef options -roam                         -minversion 5       -validvalue formatRoam           -type str|bool          -trace no   -default "False"
+    setdef options -scaleLimit                   -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::scaleLimit $value]
+    setdef options -nodeScaleRatio               -minversion 5       -validvalue {}                   -type num               -trace no   -default 0.6
+    setdef options -draggable                    -minversion 5       -validvalue {}                   -type bool|null         -trace no   -default "nothing"
+    setdef options -symbol                       -minversion 5       -validvalue formatItemSymbol     -type str|null          -trace no   -default "nothing"
+    setdef options -symbolSize                   -minversion 5       -validvalue {}                   -type num|list.d|null   -trace no   -default "nothing"
+    setdef options -symbolOffset                 -minversion 5       -validvalue {}                   -type list.d|null       -trace no   -default "nothing"
+    setdef options -symbolRotate                 -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -symbolKeepAspect             -minversion 5       -validvalue {}                   -type bool              -trace no   -default "True"
+    setdef options -edgeSymbol                   -minversion 5       -validvalue {}                   -type str|list.d|null   -trace no   -default "nothing"
+    setdef options -edgeSymbolSize               -minversion 5       -validvalue {}                   -type num|list.d|null   -trace no   -default "nothing"
+    setdef options -cursor                       -minversion 5       -validvalue formatCursor         -type str|null          -trace no   -default "pointer"
+    setdef options -itemStyle                    -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::itemStyle $value]
+    setdef options -lineStyle                    -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::lineStyle $value]
+    setdef options -label                        -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::label $value]
+    setdef options -edgeLabel                    -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::edgeLabel $value]
+    setdef options -labelLayout                  -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::labelLayout $value]
+    setdef options -emphasis                     -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::emphasis $value]
+    setdef options -blur                         -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::blur $value]
+    setdef options -select                       -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::select $value]
+    setdef options -selectedMode                 -minversion 5       -validvalue formatSelectedMode   -type bool|str|null     -trace no   -default "False"
+    setdef options -categories                   -minversion 5       -validvalue {}                   -type list.o|null       -trace no   -default [ticklecharts::categories $value]
+    setdef options -autoCurveness                -minversion 5       -validvalue {}                   -type bool|num|null     -trace no   -default "nothing"
+    setdef options -data                         -minversion 5       -validvalue {}                   -type list.d            -trace no   -default {}
+    setdef options -links                        -minversion 5       -validvalue {}                   -type list.o|null       -trace no   -default [ticklecharts::linksItem $value -links]
+    setdef options -edges                        -minversion 5       -validvalue {}                   -type list.o|null       -trace no   -default [ticklecharts::linksItem $value -edges]
+    setdef options -markPoint                    -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::markPoint $value]
+    setdef options -markLine                     -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::markLine $value]
+    setdef options -markArea                     -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::markArea $value]
+    setdef options -zlevel                       -minversion 5       -validvalue {}                   -type num               -trace no   -default 0
+    setdef options -z                            -minversion 5       -validvalue {}                   -type num               -trace no   -default 2
+    setdef options -left                         -minversion 5       -validvalue formatLeft           -type num|str|null      -trace no   -default "nothing"
+    setdef options -top                          -minversion 5       -validvalue formatTop            -type num|str|null      -trace no   -default "nothing"
+    setdef options -right                        -minversion 5       -validvalue formatRight          -type num|str|null      -trace no   -default "nothing"
+    setdef options -bottom                       -minversion 5       -validvalue formatBottom         -type num|str|null      -trace no   -default "nothing"
+    setdef options -width                        -minversion 5       -validvalue {}                   -type num|str|null      -trace no   -default "nothing"
+    setdef options -height                       -minversion 5       -validvalue {}                   -type num|str|null      -trace no   -default "nothing"
+    setdef options -silent                       -minversion 5       -validvalue {}                   -type bool              -trace no   -default "False"
+    setdef options -animation                    -minversion 5       -validvalue {}                   -type bool|null         -trace yes  -default "nothing"
+    setdef options -animationThreshold           -minversion 5       -validvalue {}                   -type num|null          -trace no   -default "nothing"
+    setdef options -animationDuration            -minversion 5       -validvalue {}                   -type num|jsfunc|null   -trace no   -default "nothing"
+    setdef options -animationEasing              -minversion 5       -validvalue formatAEasing        -type str|null          -trace no   -default "nothing"
+    setdef options -animationDelay               -minversion 5       -validvalue {}                   -type num|jsfunc|null   -trace no   -default "nothing"
+    setdef options -animationDurationUpdate      -minversion 5       -validvalue {}                   -type num|jsfunc|null   -trace no   -default "nothing"
+    setdef options -animationEasingUpdate        -minversion 5       -validvalue formatAEasing        -type str|null          -trace no   -default "nothing"
+    setdef options -animationDelayUpdate         -minversion 5       -validvalue {}                   -type num|jsfunc|null   -trace no   -default "nothing"
+    setdef options -tooltip                      -minversion 5       -validvalue {}                   -type dict|null         -trace no   -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage        -minversion 6       -validvalue formatCSYSU          -type str|null          -trace no   -default "data"
+    setdef options -coord                        -minversion 6       -validvalue {}                   -type num|list.d|null   -trace no   -default "nothing"
+    setdef options -preserveAspect               -minversion 6       -validvalue formatPreserveAspect -type str|bool|null     -trace no   -default "nothing"
+    setdef options -preserveAspectAlign          -minversion 6       -validvalue formatPreserveAAlign -type str|null          -trace no   -default "nothing"
+    setdef options -preserveAspectVerticalAlign  -minversion 6       -validvalue formatPreserveAAlign -type str|null          -trace no   -default "nothing"
+    setdef options -roamTrigger                  -minversion 6       -validvalue formatRoamTrigger    -type str|null          -trace no   -default "nothing"
 
     # Both properties item are accepted.
     #   -dataGraphItem
@@ -1502,6 +1572,9 @@ proc ticklecharts::boxplotSeries {index chart value} {
     setdef options -animationDelay          -minversion 5       -validvalue {}                    -type num|jsfunc|null   -default "nothing"
     setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                    -type dict|null         -default [ticklecharts::universalTransition $value]
     setdef options -tooltip                 -minversion 5       -validvalue {}                    -type dict|null         -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU           -type str|null          -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                    -type num|list.d|null   -default "nothing"
+    setdef options -clip                    -minversion "6.1.0" -validvalue {}                    -type bool|null         -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -1603,6 +1676,14 @@ proc ticklecharts::treemapSeries {index value} {
     setdef options -selectorPosition        -minversion 5        -validvalue formatSelectorPos   -type str|null          -default "nothing"
     setdef options -selectorItemGap         -minversion 5        -validvalue {}                  -type num|null          -default "nothing"
     setdef options -selectorButtonGap       -minversion 5        -validvalue {}                  -type num|null          -default "nothing"
+    setdef options -coordinateSystem        -minversion 6        -validvalue formatCSYS          -type str|null          -default "nothing"
+    setdef options -coordinateSystemUsage   -minversion 6        -validvalue formatCSYSU         -type str|null          -default "data"
+    setdef options -coord                   -minversion 6        -validvalue {}                  -type num|list.d|null   -default "nothing"
+    setdef options -calendarIndex           -minversion 6        -validvalue {}                  -type num|null          -default "nothing"
+    setdef options -calendarId              -minversion 6        -validvalue {}                  -type num|null          -default "nothing"
+    setdef options -matrixIndex             -minversion 6        -validvalue {}                  -type num|null          -default "nothing"
+    setdef options -matrixId                -minversion 6        -validvalue {}                  -type num|null          -default "nothing"
+    setdef options -roamTrigger             -minversion 6        -validvalue formatRoamTrigger   -type str|null          -default "nothing"
 
     if {![dict exists $value -data] && ![dict exists $value -dataItem]} {
         error "Property '-data' or '-dataItem' not defined for '[ticklecharts::getLevelProperties [info level]]'"
@@ -1630,44 +1711,51 @@ proc ticklecharts::mapSeries {index chart value} {
     # Returns dict mapSeries options
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -type                 -minversion 5              -validvalue formatTypeMap       -type str                     -default "map"
-    setdef options -id                   -minversion 5              -validvalue {}                  -type str|null                -default "nothing"
-    setdef options -name                 -minversion 5              -validvalue {}                  -type str                     -default "mapseries_${index}"
-    setdef options -colorBy              -minversion "5.2.0"        -validvalue formatColorBy       -type str                     -default "series"
-    setdef options -map                  -minversion 5              -validvalue {}                  -type str|null                -default "nothing"
-    setdef options -roam                 -minversion 5              -validvalue formatRoam          -type str|bool                -default "True"
-    setdef options -projection           -minversion "5.3.0"        -validvalue {}                  -type dict|null               -default [ticklecharts::projection $value]
-    setdef options -center               -minversion "5.0.0:5.3.3"  -validvalue {}                  -type list.n|null:list.d|null -default "nothing"
-    setdef options -aspectScale          -minversion 5              -validvalue {}                  -type num|null                -default "nothing"
-    setdef options -boundingCoords       -minversion 5              -validvalue {}                  -type list.n|null             -default "nothing"
-    setdef options -zoom                 -minversion 5              -validvalue {}                  -type num                     -default 1
-    setdef options -scaleLimit           -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::scaleLimit $value]
-    setdef options -nameMap              -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::nameMap $value]
-    setdef options -nameProperty         -minversion 5              -validvalue {}                  -type str|null                -default "nothing"
-    setdef options -selectedMode         -minversion 5              -validvalue formatSelectedMode  -type bool|str|null           -default "False"
-    setdef options -label                -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::label $value]
-    setdef options -itemStyle            -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::itemStyle $value]
-    setdef options -emphasis             -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::emphasis $value]
-    setdef options -zlevel               -minversion 5              -validvalue {}                  -type num                     -default 0
-    setdef options -z                    -minversion 5              -validvalue {}                  -type num                     -default 2
-    setdef options -left                 -minversion 5              -validvalue formatLeft          -type num|str|null            -default "nothing"
-    setdef options -top                  -minversion 5              -validvalue formatTop           -type num|str|null            -default "nothing"
-    setdef options -right                -minversion 5              -validvalue formatRight         -type num|str|null            -default "nothing"
-    setdef options -bottom               -minversion 5              -validvalue formatBottom        -type num|str|null            -default "nothing"
-    setdef options -layoutCenter         -minversion 5              -validvalue {}                  -type list.d|null             -default "nothing"
-    setdef options -layoutSize           -minversion 5              -validvalue {}                  -type num|str|null            -default "nothing"
-    setdef options -geoIndex             -minversion 5              -validvalue {}                  -type num|null                -default "nothing"
-    setdef options -mapValueCalculation  -minversion 5              -validvalue formatMVCalculation -type str                     -default "sum"
-    setdef options -showLegendSymbol     -minversion 5              -validvalue {}                  -type bool|null               -default "nothing"
-    setdef options -labelLayout          -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::labelLayout $value]
-    setdef options -labelLine            -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::labelLine $value]
-    setdef options -data                 -minversion 5              -validvalue {}                  -type list.n|null             -default "nothing"
-    setdef options -markPoint            -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::markPoint $value]
-    setdef options -markLine             -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::markLine $value]
-    setdef options -markArea             -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::markArea $value]
-    setdef options -silent               -minversion 5              -validvalue {}                  -type bool                    -default "False"
-    setdef options -universalTransition  -minversion "5.2.0"        -validvalue {}                  -type dict|null               -default [ticklecharts::universalTransition $value]
-    setdef options -tooltip              -minversion 5              -validvalue {}                  -type dict|null               -default [ticklecharts::tooltip $value]
+    setdef options -type                         -minversion 5              -validvalue formatTypeMap        -type str                     -default "map"
+    setdef options -id                           -minversion 5              -validvalue {}                   -type str|null                -default "nothing"
+    setdef options -name                         -minversion 5              -validvalue {}                   -type str                     -default "mapseries_${index}"
+    setdef options -colorBy                      -minversion "5.2.0"        -validvalue formatColorBy        -type str                     -default "series"
+    setdef options -map                          -minversion 5              -validvalue {}                   -type str|null                -default "nothing"
+    setdef options -roam                         -minversion 5              -validvalue formatRoam           -type str|bool                -default "True"
+    setdef options -projection                   -minversion "5.3.0"        -validvalue {}                   -type dict|null               -default [ticklecharts::projection $value]
+    setdef options -center                       -minversion "5.0.0:5.3.3"  -validvalue {}                   -type list.n|null:list.d|null -default "nothing"
+    setdef options -aspectScale                  -minversion 5              -validvalue {}                   -type num|null                -default "nothing"
+    setdef options -boundingCoords               -minversion 5              -validvalue {}                   -type list.n|null             -default "nothing"
+    setdef options -zoom                         -minversion 5              -validvalue {}                   -type num                     -default 1
+    setdef options -scaleLimit                   -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::scaleLimit $value]
+    setdef options -nameMap                      -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::nameMap $value]
+    setdef options -nameProperty                 -minversion 5              -validvalue {}                   -type str|null                -default "nothing"
+    setdef options -selectedMode                 -minversion 5              -validvalue formatSelectedMode   -type bool|str|null           -default "False"
+    setdef options -label                        -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::label $value]
+    setdef options -itemStyle                    -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::itemStyle $value]
+    setdef options -emphasis                     -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::emphasis $value]
+    setdef options -zlevel                       -minversion 5              -validvalue {}                   -type num                     -default 0
+    setdef options -z                            -minversion 5              -validvalue {}                   -type num                     -default 2
+    setdef options -left                         -minversion 5              -validvalue formatLeft           -type num|str|null            -default "nothing"
+    setdef options -top                          -minversion 5              -validvalue formatTop            -type num|str|null            -default "nothing"
+    setdef options -right                        -minversion 5              -validvalue formatRight          -type num|str|null            -default "nothing"
+    setdef options -bottom                       -minversion 5              -validvalue formatBottom         -type num|str|null            -default "nothing"
+    setdef options -layoutCenter                 -minversion 5              -validvalue {}                   -type list.d|null             -default "nothing"
+    setdef options -layoutSize                   -minversion 5              -validvalue {}                   -type num|str|null            -default "nothing"
+    setdef options -geoIndex                     -minversion 5              -validvalue {}                   -type num|null                -default "nothing"
+    setdef options -mapValueCalculation          -minversion 5              -validvalue formatMVCalculation  -type str                     -default "sum"
+    setdef options -showLegendSymbol             -minversion 5              -validvalue {}                   -type bool|null               -default "nothing"
+    setdef options -labelLayout                  -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::labelLayout $value]
+    setdef options -labelLine                    -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::labelLine $value]
+    setdef options -data                         -minversion 5              -validvalue {}                   -type list.n|null             -default "nothing"
+    setdef options -markPoint                    -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::markPoint $value]
+    setdef options -markLine                     -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::markLine $value]
+    setdef options -markArea                     -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::markArea $value]
+    setdef options -silent                       -minversion 5              -validvalue {}                   -type bool                    -default "False"
+    setdef options -universalTransition          -minversion "5.2.0"        -validvalue {}                   -type dict|null               -default [ticklecharts::universalTransition $value]
+    setdef options -tooltip                      -minversion 5              -validvalue {}                   -type dict|null               -default [ticklecharts::tooltip $value]
+    setdef options -coordinateSystemUsage        -minversion 6              -validvalue formatCSYSU          -type str                     -default "data"
+    setdef options -coord                        -minversion 6              -validvalue {}                   -type list.d|num|str|null     -default "nothing"
+    setdef options -roamTrigger                  -minversion 6              -validvalue formatRoamTrigger    -type str|null                -default "nothing"
+    setdef options -preserveAspect               -minversion 6              -validvalue formatPreserveAspect -type str|bool|null           -default "nothing"
+    setdef options -preserveAspectAlign          -minversion 6              -validvalue formatPreserveAAlign -type str|null                -default "nothing"
+    setdef options -preserveAspectVerticalAlign  -minversion 6              -validvalue formatPreserveAAlign -type str|null                -default "nothing"
+    setdef options -clip                         -minversion 6              -validvalue {}                   -type bool|null               -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]
@@ -1725,45 +1813,47 @@ proc ticklecharts::linesSeries {index chart value} {
     # Returns dict linesSeries options
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -type                    -minversion 5       -validvalue formatTypeLines     -type str                -trace no   -default "lines"
-    setdef options -id                      -minversion 5       -validvalue {}                  -type str|null           -trace no   -default "nothing"
-    setdef options -name                    -minversion 5       -validvalue {}                  -type str                -trace no   -default "linesseries_${index}"
-    setdef options -colorBy                 -minversion "5.2.0" -validvalue formatColorBy       -type str                -trace no   -default "series"
-    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS          -type str                -trace no   -default "geo"
-    setdef options -xAxisIndex              -minversion 5       -validvalue {}                  -type num|null           -trace yes  -default "nothing"
-    setdef options -yAxisIndex              -minversion 5       -validvalue {}                  -type num|null           -trace yes  -default "nothing"
-    setdef options -geoIndex                -minversion 5       -validvalue {}                  -type num|null           -trace no   -default "nothing"
-    setdef options -polyline                -minversion 5       -validvalue {}                  -type bool               -trace no   -default "False"
-    setdef options -effect                  -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::effect $value]
-    setdef options -large                   -minversion 5       -validvalue {}                  -type bool               -trace no   -default "True"
-    setdef options -largeThreshold          -minversion 5       -validvalue {}                  -type num                -trace no   -default 2000
-    setdef options -symbol                  -minversion 5       -validvalue formatItemSymbol    -type str.t|list.dt|null -trace no   -default [echartsOptsTheme linesSeries.symbol]
-    setdef options -symbolSize              -minversion 5       -validvalue {}                  -type num.t|list.nt      -trace no   -default [echartsOptsTheme linesSeries.symbolSize]
-    setdef options -lineStyle               -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::lineStyle $value]
-    setdef options -label                   -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::label $value]
-    setdef options -labelLayout             -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::labelLayout $value]
-    setdef options -emphasis                -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::emphasis $value]
-    setdef options -blur                    -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::blur $value]
-    setdef options -select                  -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::select $value]
-    setdef options -selectedMode            -minversion 5       -validvalue formatSelectedMode  -type bool|str|null      -trace no   -default "nothing"
-    setdef options -progressive             -minversion 5       -validvalue {}                  -type num|null           -trace no   -default "nothing"
-    setdef options -progressiveThreshold    -minversion 5       -validvalue {}                  -type num|null           -trace no   -default "nothing"
-    setdef options -markPoint               -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::markPoint $value]
-    setdef options -markLine                -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::markLine $value]
-    setdef options -markArea                -minversion 5       -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::markArea $value]
-    setdef options -clip                    -minversion 5       -validvalue {}                  -type bool               -trace no   -default "True"
-    setdef options -zlevel                  -minversion 5       -validvalue {}                  -type num                -trace no   -default 0
-    setdef options -z                       -minversion 5       -validvalue {}                  -type num                -trace no   -default 2
-    setdef options -silent                  -minversion 5       -validvalue {}                  -type bool               -trace no   -default "False"
-    setdef options -animation               -minversion 5       -validvalue {}                  -type bool|null          -trace yes  -default "nothing"
-    setdef options -animationThreshold      -minversion 5       -validvalue {}                  -type num|null           -trace no   -default "nothing"
-    setdef options -animationDuration       -minversion 5       -validvalue {}                  -type num|jsfunc|null    -trace no   -default "nothing"
-    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing       -type str|null           -trace no   -default "nothing"
-    setdef options -animationDelay          -minversion 5       -validvalue {}                  -type num|jsfunc|null    -trace no   -default "nothing"
-    setdef options -animationDurationUpdate -minversion 5       -validvalue {}                  -type num|jsfunc|null    -trace no   -default "nothing"
-    setdef options -animationEasingUpdate   -minversion 5       -validvalue formatAEasing       -type str|null           -trace no   -default "nothing"
-    setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                  -type num|jsfunc|null    -trace no   -default "nothing"
-    setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                  -type dict|null          -trace no   -default [ticklecharts::universalTransition $value]
+    setdef options -type                    -minversion 5       -validvalue formatTypeLines     -type str                 -trace no   -default "lines"
+    setdef options -id                      -minversion 5       -validvalue {}                  -type str|null            -trace no   -default "nothing"
+    setdef options -name                    -minversion 5       -validvalue {}                  -type str                 -trace no   -default "linesseries_${index}"
+    setdef options -colorBy                 -minversion "5.2.0" -validvalue formatColorBy       -type str                 -trace no   -default "series"
+    setdef options -coordinateSystem        -minversion 5       -validvalue formatCSYS          -type str                 -trace no   -default "geo"
+    setdef options -xAxisIndex              -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -yAxisIndex              -minversion 5       -validvalue {}                  -type num|null            -trace yes  -default "nothing"
+    setdef options -geoIndex                -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -polyline                -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -effect                  -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::effect $value]
+    setdef options -large                   -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
+    setdef options -largeThreshold          -minversion 5       -validvalue {}                  -type num                 -trace no   -default 2000
+    setdef options -symbol                  -minversion 5       -validvalue formatItemSymbol    -type str.t|list.dt|null  -trace no   -default [echartsOptsTheme linesSeries.symbol]
+    setdef options -symbolSize              -minversion 5       -validvalue {}                  -type num.t|list.nt       -trace no   -default [echartsOptsTheme linesSeries.symbolSize]
+    setdef options -lineStyle               -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::lineStyle $value]
+    setdef options -label                   -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::label $value]
+    setdef options -labelLayout             -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::labelLayout $value]
+    setdef options -emphasis                -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::emphasis $value]
+    setdef options -blur                    -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::blur $value]
+    setdef options -select                  -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::select $value]
+    setdef options -selectedMode            -minversion 5       -validvalue formatSelectedMode  -type bool|str|null       -trace no   -default "nothing"
+    setdef options -progressive             -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -progressiveThreshold    -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -markPoint               -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::markPoint $value]
+    setdef options -markLine                -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::markLine $value]
+    setdef options -markArea                -minversion 5       -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::markArea $value]
+    setdef options -clip                    -minversion 5       -validvalue {}                  -type bool                -trace no   -default "True"
+    setdef options -zlevel                  -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
+    setdef options -z                       -minversion 5       -validvalue {}                  -type num                 -trace no   -default 2
+    setdef options -silent                  -minversion 5       -validvalue {}                  -type bool                -trace no   -default "False"
+    setdef options -animation               -minversion 5       -validvalue {}                  -type bool|null           -trace yes  -default "nothing"
+    setdef options -animationThreshold      -minversion 5       -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options -animationDuration       -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -animationEasing         -minversion 5       -validvalue formatAEasing       -type str|null            -trace no   -default "nothing"
+    setdef options -animationDelay          -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -animationDurationUpdate -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -animationEasingUpdate   -minversion 5       -validvalue formatAEasing       -type str|null            -trace no   -default "nothing"
+    setdef options -animationDelayUpdate    -minversion 5       -validvalue {}                  -type num|jsfunc|null     -trace no   -default "nothing"
+    setdef options -universalTransition     -minversion "5.2.0" -validvalue {}                  -type dict|null           -trace no   -default [ticklecharts::universalTransition $value]
+    setdef options -coordinateSystemUsage   -minversion 6       -validvalue formatCSYSU         -type str                 -trace no   -default "data"
+    setdef options -coord                   -minversion 6       -validvalue {}                  -type list.d|num|str|null -trace no   -default "nothing"
 
     # check if chart includes a dataset class
     set dataset [$chart dataset]

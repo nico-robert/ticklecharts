@@ -70,26 +70,33 @@ proc ticklecharts::linksItem {value key} {
 
     set levelP      [ticklecharts::getLevelProperties [info level]]
     set graphSeries [expr {[ticklecharts::whichSeries? $levelP] eq "graphSeries"}]
+    set chordSeries [expr {[ticklecharts::whichSeries? $levelP] eq "chordSeries"}]
 
     foreach item [dict get $value $key] {
 
         if {[llength $item] % 2} ticklecharts::errorEvenArgs
 
-        setdef options source      -minversion 5  -validvalue {}  -type str|null    -default "nothing"
-        setdef options target      -minversion 5  -validvalue {}  -type str|null    -default "nothing"
-        setdef options value       -minversion 5  -validvalue {}  -type num|null    -default "nothing"
-        setdef options lineStyle   -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::lineStyle $item]
-        setdef options emphasis    -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::emphasis $item]
-        setdef options blur        -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::blur $item]
-        setdef options select      -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::select $item]
+        if {$chordSeries} {
+            setdef options source  -minversion 6  -validvalue {}  -type str|num|null    -default "nothing"
+            setdef options target  -minversion 6  -validvalue {}  -type str|num|null    -default "nothing"
+            setdef options value   -minversion 6  -validvalue {}  -type num|null        -default "nothing"
+        } else {
+            setdef options source      -minversion 5  -validvalue {}  -type str|null    -default "nothing"
+            setdef options target      -minversion 5  -validvalue {}  -type str|null    -default "nothing"
+            setdef options value       -minversion 5  -validvalue {}  -type num|null    -default "nothing"
+            setdef options lineStyle   -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::lineStyle $item]
+            setdef options emphasis    -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::emphasis $item]
+            setdef options blur        -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::blur $item]
+            setdef options select      -minversion 5  -validvalue {}  -type dict|null   -default [ticklecharts::select $item]
 
-        if {$graphSeries} {
-            setdef options source            -minversion 5  -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options target            -minversion 5  -validvalue {}               -type str|num|null    -default "nothing"
-            setdef options symbol            -minversion 5  -validvalue formatItemSymbol -type str|null        -default "nothing"
-            setdef options symbolSize        -minversion 5  -validvalue {}               -type num|list.d|null -default "nothing"
-            setdef options ignoreForceLayout -minversion 5  -validvalue {}               -type bool|null       -default "nothing"
-            setdef options label             -minversion 5  -validvalue {}               -type dict|null       -default [ticklecharts::label $item]
+            if {$graphSeries} {
+                setdef options source            -minversion 5  -validvalue {}               -type str|num|null    -default "nothing"
+                setdef options target            -minversion 5  -validvalue {}               -type str|num|null    -default "nothing"
+                setdef options symbol            -minversion 5  -validvalue formatItemSymbol -type str|null        -default "nothing"
+                setdef options symbolSize        -minversion 5  -validvalue {}               -type num|list.d|null -default "nothing"
+                setdef options ignoreForceLayout -minversion 5  -validvalue {}               -type bool|null       -default "nothing"
+                setdef options label             -minversion 5  -validvalue {}               -type dict|null       -default [ticklecharts::label $item]
+            }
         }
 
         # remove key(s)...
@@ -356,16 +363,16 @@ proc ticklecharts::barItem {value itemKey} {
             ticklecharts::errorKeyArgs $itemKey value
         }
 
-        setdef options name          -minversion 5       -validvalue {}  -type str|null    -default "nothing"
-        setdef options value         -minversion 5       -validvalue {}  -type num|null    -default "nothing"
-        setdef options groupId       -minversion 5       -validvalue {}  -type str|null    -default "nothing"
-        setdef options childGroupId  -minversion "5.5.0" -validvalue {}  -type str|null    -default "nothing"
-        setdef options label         -minversion 5       -validvalue {}  -type dict|null   -default [ticklecharts::label $item]
-        setdef options labelLine     -minversion 5       -validvalue {}  -type dict|null   -default [ticklecharts::labelLine $item]
-        setdef options itemStyle     -minversion 5       -validvalue {}  -type dict|null   -default [ticklecharts::itemStyle $item]
-        setdef options emphasis      -minversion 5       -validvalue {}  -type dict|null   -default [ticklecharts::emphasis $item]
-        setdef options blur          -minversion 5       -validvalue {}  -type dict|null   -default [ticklecharts::blur $item]
-        setdef options select        -minversion 5       -validvalue {}  -type dict|null   -default [ticklecharts::select $item]
+        setdef options name          -minversion 5       -validvalue {}  -type str|null         -default "nothing"
+        setdef options value         -minversion 5       -validvalue {}  -type num|list.d|null  -default "nothing"
+        setdef options groupId       -minversion 5       -validvalue {}  -type str|null         -default "nothing"
+        setdef options childGroupId  -minversion "5.5.0" -validvalue {}  -type str|null         -default "nothing"
+        setdef options label         -minversion 5       -validvalue {}  -type dict|null        -default [ticklecharts::label $item]
+        setdef options labelLine     -minversion 5       -validvalue {}  -type dict|null        -default [ticklecharts::labelLine $item]
+        setdef options itemStyle     -minversion 5       -validvalue {}  -type dict|null        -default [ticklecharts::itemStyle $item]
+        setdef options emphasis      -minversion 5       -validvalue {}  -type dict|null        -default [ticklecharts::emphasis $item]
+        setdef options blur          -minversion 5       -validvalue {}  -type dict|null        -default [ticklecharts::blur $item]
+        setdef options select        -minversion 5       -validvalue {}  -type dict|null        -default [ticklecharts::select $item]
 
         # remove key(s)...
         set item [dict remove $item label labelLine itemStyle emphasis blur select]
@@ -1093,6 +1100,10 @@ proc ticklecharts::markPointItem {value} {
         setdef options coord                   -minversion 5  -validvalue {}               -type list.d|null      -trace no   -default "nothing"
         setdef options xAxis                   -minversion 5  -validvalue {}               -type num|null         -trace no   -default "nothing"
         setdef options yAxis                   -minversion 5  -validvalue {}               -type num|null         -trace no   -default "nothing"
+        setdef options x                       -minversion 5  -validvalue formatXYPosition -type num|str|null     -trace no   -default "nothing"
+        setdef options y                       -minversion 5  -validvalue formatXYPosition -type num|str|null     -trace no   -default "nothing"
+        setdef options z2                      -minversion 6  -validvalue {}               -type num|null         -trace no   -default "nothing"
+        setdef options relativeTo              -minversion 6  -validvalue formatRelativeTo -type str|null         -trace no   -default "nothing"
         setdef options value                   -minversion 5  -validvalue {}               -type num|null         -trace no   -default "nothing"
         setdef options symbol                  -minversion 5  -validvalue formatItemSymbol -type str|null         -trace no   -default "nothing"
         setdef options symbolSize              -minversion 5  -validvalue {}               -type num|list.n|null  -trace no   -default "nothing"
@@ -1242,7 +1253,7 @@ proc ticklecharts::itemStyle {value} {
     set d [ticklecharts::getValue $value $key]
 
     setdef options color            -minversion 5  -validvalue formatColor         -type e.color|str.t|jsfunc|null -trace no   -default $color
-    setdef options borderColor      -minversion 5  -validvalue formatColor         -type e.color|str|null          -trace no   -default "rgb(0, 0, 0)"
+    setdef options borderColor      -minversion 5  -validvalue formatColor         -type e.color|str|null          -trace no   -default "nothing"
     setdef options borderWidth      -minversion 5  -validvalue {}                  -type num|null                  -trace no   -default "nothing"
     setdef options borderType       -minversion 5  -validvalue formatBorderType    -type str|num|list.n            -trace no   -default "solid"
     setdef options borderDashOffset -minversion 5  -validvalue {}                  -type num|null                  -trace no   -default 0
@@ -1291,6 +1302,9 @@ proc ticklecharts::itemStyle {value} {
         }
         "heatmapSeries" {
             setdef options borderRadius -minversion "5.3.1" -validvalue {}  -type num|list.n|null -trace no  -default "nothing"
+        }
+        "chordSeries" {
+            setdef options borderRadius -minversion "5.3.1" -validvalue {}  -type num|str|list.d|null -trace no  -default "nothing"
         }
     }
 
@@ -1413,7 +1427,7 @@ proc ticklecharts::emphasis {value} {
         setdef options lineStyle  -minversion 5             -validvalue {}              -type dict|null  -default [ticklecharts::lineStyle $d]
         setdef options label      -minversion 5             -validvalue {}              -type dict|null  -default [ticklecharts::label     $d]
         #...
-    } elseif {[ticklecharts::whichSeries? $levelP] eq "treeMapSeries"} {
+    } elseif {[ticklecharts::whichSeries? $levelP] eq "treemapSeries"} {
         setdef options disabled   -minversion "5.3.0"       -validvalue {}              -type bool|null  -default "nothing"
         setdef options focus      -minversion 5             -validvalue formatFocus     -type str|null   -default "none"
         setdef options blurScope  -minversion 5             -validvalue formatBlurScope -type str|null   -default "coordinateSystem"
@@ -1489,6 +1503,11 @@ proc ticklecharts::emphasis {value} {
     } elseif {[ticklecharts::whichSeries? $levelP] eq "gaugeSeries"} {
         setdef options disabled   -minversion "5.3.0"       -validvalue {}  -type bool|null  -default "nothing"
         setdef options itemStyle  -minversion 5             -validvalue {}  -type dict|null  -default [ticklecharts::itemStyle $d]
+        #...
+    } elseif {[ticklecharts::whichSeries? $levelP] eq "chordSeries"} {
+        setdef options disabled   -minversion "5.3.0"       -validvalue {}              -type bool|null  -default "nothing"
+        setdef options focus      -minversion 5             -validvalue formatFocus     -type str|null   -default "none"
+        setdef options blurScope  -minversion 5             -validvalue formatBlurScope -type str|null   -default "coordinateSystem"
         #...
     } else {
         setdef options disabled  -minversion "5.3.0"       -validvalue {}              -type bool|null               -default "nothing"
@@ -1675,6 +1694,7 @@ proc ticklecharts::decal {value} {
 }
 
 proc ticklecharts::childrenElements {value key} {
+    variable echarts_version
 
     if {![dict exists $value $key]} {
         return "nothing"
@@ -1755,7 +1775,11 @@ proc ticklecharts::childrenElements {value key} {
             polyline    -
             line        -
             bezierCurve -
+            compoundPath -
             rect {
+                if {[ticklecharts::vCompare $echarts_version "6.0.0"] < 0 && $typegraphic eq "compoundPath"} {
+                    error "'compoundPath' element is not supported with this Echarts version '$echarts_version'"
+                }
                 setdef options keyframeAnimation  -minversion 5  -validvalue {}              -type list.o|null  -default [ticklecharts::keyframeAnimation $item $typegraphic]
                 setdef options shape              -minversion 5  -validvalue {}              -type dict|null    -default [ticklecharts::shape $item $typegraphic]
                 setdef options style              -minversion 5  -validvalue {}              -type dict|null    -default [ticklecharts::style $item $typegraphic]
@@ -1763,7 +1787,6 @@ proc ticklecharts::childrenElements {value key} {
                 setdef options blurScope          -minversion 5  -validvalue formatBlurScope -type str          -default "coordinateSystem"
                 # ...
             }
-
             default {
                 error "Wrong 'type' or not supported for this '$typegraphic' in\
                       [ticklecharts::getLevelProperties [info level]]"
@@ -1908,29 +1931,29 @@ proc ticklecharts::style {value type} {
             setdef options height -minversion 5  -validvalue {} -type num|null -default "nothing"
         }
         text {
-            setdef options text              -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-            setdef options overflow          -minversion 5  -validvalue formatOverflow          -type str|null    -default "nothing"
-            setdef options font              -minversion 5  -validvalue {}                      -type str|null    -default "nothing"
-            setdef options fontSize          -minversion 5  -validvalue {}                      -type num|null    -default "nothing"
-            setdef options fontWeight        -minversion 5  -validvalue formatFontWeight        -type str|null    -default "nothing"
-            setdef options lineDash          -minversion 5  -validvalue {}                      -type list.n|null -default "nothing"
-            setdef options lineDashOffset    -minversion 5  -validvalue {}                      -type num|null    -default "nothing"
-            setdef options textAlign         -minversion 5  -validvalue formatTextAlign         -type str|null    -default "nothing"
-            setdef options textVerticalAlign -minversion 5  -validvalue formatVerticalTextAlign -type str|null    -default "nothing"
+            setdef options text              -minversion 5  -validvalue {}                      -type str|null            -default "nothing"
+            setdef options overflow          -minversion 5  -validvalue formatOverflow          -type str|null            -default "nothing"
+            setdef options font              -minversion 5  -validvalue {}                      -type str|null            -default "nothing"
+            setdef options fontSize          -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+            setdef options fontWeight        -minversion 5  -validvalue formatFontWeight        -type str|null            -default "nothing"
+            setdef options textAlign         -minversion 5  -validvalue formatTextAlign         -type str|null            -default "nothing"
+            setdef options textVerticalAlign -minversion 5  -validvalue formatVerticalTextAlign -type str|null            -default "nothing"
         }
     }
 
-    setdef options width         -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options x             -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options y             -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options fill          -minversion 5  -validvalue formatColor -type str|null        -default "nothing"
-    setdef options stroke        -minversion 5  -validvalue formatColor -type str|null        -default "nothing"
-    setdef options lineWidth     -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options shadowBlur    -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options shadowOffsetX -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options shadowOffsetY -minversion 5  -validvalue {}          -type num|null        -default "nothing"
-    setdef options shadowColor   -minversion 5  -validvalue formatColor -type str|null        -default "nothing"
-    setdef options transition    -minversion 5  -validvalue {}          -type str|list.d|null -default "nothing"
+    setdef options lineDash       -minversion 5  -validvalue formatLD    -type list.n|str|num|null -default "nothing"
+    setdef options lineDashOffset -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options width          -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options x              -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options y              -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options fill           -minversion 5  -validvalue formatColor -type str|null            -default "nothing"
+    setdef options stroke         -minversion 5  -validvalue formatColor -type str|null            -default "nothing"
+    setdef options lineWidth      -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options shadowBlur     -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options shadowOffsetX  -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options shadowOffsetY  -minversion 5  -validvalue {}          -type num|null            -default "nothing"
+    setdef options shadowColor    -minversion 5  -validvalue formatColor -type str|null            -default "nothing"
+    setdef options transition     -minversion 5  -validvalue {}          -type str|list.d|null     -default "nothing"
 
 
     set options [merge $options $d]
@@ -2271,13 +2294,13 @@ proc ticklecharts::axisLine {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show            -minversion 5  -validvalue {}               -type bool.t          -trace no  -default $show
-    setdef options onZero          -minversion 5  -validvalue {}               -type bool            -trace yes -default "True"
-    setdef options onZeroAxisIndex -minversion 5  -validvalue {}               -type num|null        -trace no  -default "nothing"
-    setdef options symbol          -minversion 5  -validvalue formatItemSymbol -type str|list.s|null -trace no  -default "null"
-    setdef options symbolSize      -minversion 5  -validvalue {}               -type list.n|null     -trace no  -default "nothing"
-    setdef options symbolOffset    -minversion 5  -validvalue {}               -type list.n|num|null -trace no  -default "nothing"
-    setdef options lineStyle       -minversion 5  -validvalue {}               -type dict|null       -trace no  -default [ticklecharts::lineStyle $d]
+    setdef options show            -minversion 5              -validvalue {}               -type bool.t          -trace no  -default $show
+    setdef options onZero          -minversion "5.0.0:6.1.0"  -validvalue formatOnZero     -type bool:str        -trace yes -default "True"
+    setdef options onZeroAxisIndex -minversion 5              -validvalue {}               -type num|null        -trace no  -default "nothing"
+    setdef options symbol          -minversion 5              -validvalue formatItemSymbol -type str|list.s|null -trace no  -default "null"
+    setdef options symbolSize      -minversion 5              -validvalue {}               -type list.n|null     -trace no  -default "nothing"
+    setdef options symbolOffset    -minversion 5              -validvalue {}               -type list.n|num|null -trace no  -default "nothing"
+    setdef options lineStyle       -minversion 5              -validvalue {}               -type dict|null       -trace no  -default [ticklecharts::lineStyle $d]
 
     if {[ticklecharts::whichSeries? $levelP] eq "gaugeSeries"} {
         setdef options show      -minversion 5  -validvalue {} -type bool -trace no -default "True"
@@ -2626,8 +2649,9 @@ proc ticklecharts::axisLabel {value} {
 
     if {[ticklecharts::whichSeries? $levelP] eq "gaugeSeries"} {
         # add 'distance' property to series-gauge.axisLabel
-        setdef options rotate    -minversion "5.4.0" -validvalue formatGaugeALrotate -type str|num  -default 0
-        setdef options distance  -minversion 5       -validvalue {}                  -type num|null -default "nothing"
+        setdef options rotate                 -minversion "5.4.0" -validvalue formatGaugeALrotate -type str|num  -default 0
+        setdef options distance               -minversion 5       -validvalue {}                  -type num|null -default "nothing"
+        setdef options richInheritPlainLabel  -minversion 6       -validvalue {}                  -type bool|null -default "nothing"
     }
 
     if {[infoNameProc $levelP "xAxis.axisLabel"]} {
@@ -2638,6 +2662,15 @@ proc ticklecharts::axisLabel {value} {
     if {[infoNameProc $levelP "yAxis.axisLabel"]} {
         setdef options verticalAlignMinLabel -minversion "5.5.0" -validvalue formatValignL -type str|null  -default "nothing"
         setdef options verticalAlignMaxLabel -minversion "5.5.0" -validvalue formatValignL -type str|null  -default "nothing"
+    }
+
+    if {
+        [infoNameProc $levelP "angleAxis.axisLabel"] || 
+        [infoNameProc $levelP "radarCoordinate.axisLabel"] ||
+        [infoNameProc $levelP "parallelAxis.axisLabel"] ||
+        [infoNameProc $levelP "singleAxis.axisLabel"]
+    } {
+        setdef options richInheritPlainLabel  -minversion 6  -validvalue {}  -type bool|null  -trace no -default "nothing"
     }
 
     set options [merge $options $d]
@@ -2661,44 +2694,45 @@ proc ticklecharts::upperLabel {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show                 -minversion 5  -validvalue {}                      -type bool             -default "False"
-    setdef options offset               -minversion 5  -validvalue {}                      -type list.n|null      -default "nothing"
-    setdef options position             -minversion 5  -validvalue formatPosition          -type str|list.d|null  -default "inside"
-    setdef options distance             -minversion 5  -validvalue {}                      -type num|null         -default 5
-    setdef options rotate               -minversion 5  -validvalue formatRotate            -type num|null         -default "nothing"
-    setdef options formatter            -minversion 5  -validvalue {}                      -type str|jsfunc|null  -default "nothing"
-    setdef options color                -minversion 5  -validvalue formatColor             -type e.color|str|null -default "nothing"
-    setdef options fontStyle            -minversion 5  -validvalue formatFontStyle         -type str              -default "normal"
-    setdef options fontWeight           -minversion 5  -validvalue formatFontWeight        -type str|num          -default "normal"
-    setdef options fontFamily           -minversion 5  -validvalue {}                      -type str              -default "sans-serif"
-    setdef options fontSize             -minversion 5  -validvalue {}                      -type num|null         -default 12
-    setdef options align                -minversion 5  -validvalue formatTextAlign         -type str|null         -default "nothing"
-    setdef options verticalAlign        -minversion 5  -validvalue formatVerticalTextAlign -type str|null         -default "nothing"
-    setdef options lineHeight           -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options backgroundColor      -minversion 5  -validvalue formatColor             -type e.color|str|null -default "transparent"
-    setdef options borderColor          -minversion 5  -validvalue formatColor             -type str|null         -default "nothing"
-    setdef options borderWidth          -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options borderType           -minversion 5  -validvalue formatBorderType        -type str|num|list.n   -default "solid"
-    setdef options borderDashOffset     -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options borderRadius         -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options padding              -minversion 5  -validvalue {}                      -type num|list.n|null  -default 0
-    setdef options shadowColor          -minversion 5  -validvalue formatColor             -type str              -default "transparent"
-    setdef options shadowBlur           -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options shadowOffsetX        -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options shadowOffsetY        -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options width                -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options height               -minversion 5  -validvalue {}                      -type num|null         -default 20
-    setdef options textBorderColor      -minversion 5  -validvalue formatColor             -type str|null         -default "nothing"
-    setdef options textBorderWidth      -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options textBorderType       -minversion 5  -validvalue formatTextBorderType    -type str|num|list.n   -default "solid"
-    setdef options textBorderDashOffset -minversion 5  -validvalue {}                      -type num|null         -default 0
-    setdef options textShadowColor      -minversion 5  -validvalue formatColor             -type str              -default "transparent"
-    setdef options textShadowBlur       -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options textShadowOffsetX    -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options textShadowOffsetY    -minversion 5  -validvalue {}                      -type num              -default 0
-    setdef options overflow             -minversion 5  -validvalue formatOverflow          -type str              -default "none"
-    setdef options ellipsis             -minversion 5  -validvalue {}                      -type str              -default "..."
-    setdef options rich                 -minversion 5  -validvalue {}                      -type dict|struct|null -default [ticklecharts::richItem $d]
+    setdef options show                  -minversion 5  -validvalue {}                      -type bool             -default "False"
+    setdef options offset                -minversion 5  -validvalue {}                      -type list.n|null      -default "nothing"
+    setdef options position              -minversion 5  -validvalue formatPosition          -type str|list.d|null  -default "inside"
+    setdef options distance              -minversion 5  -validvalue {}                      -type num|null         -default 5
+    setdef options rotate                -minversion 5  -validvalue formatRotate            -type num|null         -default "nothing"
+    setdef options formatter             -minversion 5  -validvalue {}                      -type str|jsfunc|null  -default "nothing"
+    setdef options color                 -minversion 5  -validvalue formatColor             -type e.color|str|null -default "nothing"
+    setdef options fontStyle             -minversion 5  -validvalue formatFontStyle         -type str              -default "normal"
+    setdef options fontWeight            -minversion 5  -validvalue formatFontWeight        -type str|num          -default "normal"
+    setdef options fontFamily            -minversion 5  -validvalue {}                      -type str              -default "sans-serif"
+    setdef options fontSize              -minversion 5  -validvalue {}                      -type num|null         -default 12
+    setdef options align                 -minversion 5  -validvalue formatTextAlign         -type str|null         -default "nothing"
+    setdef options verticalAlign         -minversion 5  -validvalue formatVerticalTextAlign -type str|null         -default "nothing"
+    setdef options lineHeight            -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options backgroundColor       -minversion 5  -validvalue formatColor             -type e.color|str|null -default "transparent"
+    setdef options borderColor           -minversion 5  -validvalue formatColor             -type str|null         -default "nothing"
+    setdef options borderWidth           -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options borderType            -minversion 5  -validvalue formatBorderType        -type str|num|list.n   -default "solid"
+    setdef options borderDashOffset      -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options borderRadius          -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options padding               -minversion 5  -validvalue {}                      -type num|list.n|null  -default 0
+    setdef options shadowColor           -minversion 5  -validvalue formatColor             -type str              -default "transparent"
+    setdef options shadowBlur            -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options shadowOffsetX         -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options shadowOffsetY         -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options width                 -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options height                -minversion 5  -validvalue {}                      -type num|null         -default 20
+    setdef options textBorderColor       -minversion 5  -validvalue formatColor             -type str|null         -default "nothing"
+    setdef options textBorderWidth       -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options textBorderType        -minversion 5  -validvalue formatTextBorderType    -type str|num|list.n   -default "solid"
+    setdef options textBorderDashOffset  -minversion 5  -validvalue {}                      -type num|null         -default 0
+    setdef options textShadowColor       -minversion 5  -validvalue formatColor             -type str              -default "transparent"
+    setdef options textShadowBlur        -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options textShadowOffsetX     -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options textShadowOffsetY     -minversion 5  -validvalue {}                      -type num              -default 0
+    setdef options overflow              -minversion 5  -validvalue formatOverflow          -type str              -default "none"
+    setdef options ellipsis              -minversion 5  -validvalue {}                      -type str              -default "..."
+    setdef options rich                  -minversion 5  -validvalue {}                      -type dict|struct|null -default [ticklecharts::richItem $d]
+    setdef options richInheritPlainLabel -minversion 6  -validvalue {}                      -type bool|null        -default "nothing"
     #...
 
     # remove key(s) from dict value rich...
@@ -2780,22 +2814,35 @@ proc ticklecharts::label {value} {
 
     switch -exact -- [ticklecharts::whichSeries? $levelP] {
         "pieSeries" {
-            setdef options rotate              -minversion 5  -validvalue formatRotate  -type num|bool|string  -trace no  -default 0
-            setdef options alignTo             -minversion 5  -validvalue formatAlignTo -type str              -trace no  -default "none"
-            setdef options edgeDistance        -minversion 5  -validvalue {}            -type str|num|null     -trace no  -default "25%"
-            setdef options bleedMargin         -minversion 5  -validvalue {}            -type num|null         -trace no  -default 10
-            setdef options margin              -minversion 5  -validvalue {}            -type num|null         -trace no  -default "nothing"
-            setdef options distanceToLabelLine -minversion 5  -validvalue {}            -type num              -trace no  -default 5
+            setdef options rotate                -minversion 5  -validvalue formatRotate  -type num|bool|str     -trace no  -default 0
+            setdef options alignTo               -minversion 5  -validvalue formatAlignTo -type str              -trace no  -default "none"
+            setdef options edgeDistance          -minversion 5  -validvalue {}            -type str|num|null     -trace no  -default "25%"
+            setdef options bleedMargin           -minversion 5  -validvalue {}            -type num|null         -trace no  -default 10
+            setdef options margin                -minversion 5  -validvalue {}            -type num|null         -trace no  -default "nothing"
+            setdef options distanceToLabelLine   -minversion 5  -validvalue {}            -type num              -trace no  -default 5
+            setdef options textMargin            -minversion 6  -validvalue {}            -type num|list.n|null  -trace no  -default "nothing"
+            setdef options richInheritPlainLabel -minversion 6  -validvalue {}            -type bool|null        -trace no  -default "nothing"
         }
         "sunburstSeries" {
-            setdef options rotate       -minversion 5  -validvalue formatRotate    -type num|str         -trace no  -default "radial"
-            setdef options align        -minversion 5  -validvalue formatTextAlign -type str|null        -trace no  -default "center"
-            setdef options minAngle     -minversion 5  -validvalue {}              -type num|null        -trace no  -default "nothing"
-            setdef options position     -minversion 5  -validvalue formatPosition  -type str|list.d|null -trace no  -default "inside"
-            setdef options distance     -minversion 5  -validvalue {}              -type num|null        -trace no  -default 5
-            setdef options borderRadius -minversion 5  -validvalue {}              -type num             -trace no  -default 0
-            setdef options offset       -minversion 5  -validvalue {}              -type list.n|null     -trace no  -default "nothing"
+            setdef options rotate                -minversion 5  -validvalue formatRotate    -type num|str          -trace no  -default "radial"
+            setdef options align                 -minversion 5  -validvalue formatTextAlign -type str|null         -trace no  -default "center"
+            setdef options minAngle              -minversion 5  -validvalue {}              -type num|null         -trace no  -default "nothing"
+            setdef options position              -minversion 5  -validvalue formatPosition  -type str|list.d|null  -trace no  -default "inside"
+            setdef options distance              -minversion 5  -validvalue {}              -type num|null         -trace no  -default 5
+            setdef options borderRadius          -minversion 5  -validvalue {}              -type num              -trace no  -default 0
+            setdef options offset                -minversion 5  -validvalue {}              -type list.n|null      -trace no  -default "nothing"
+            setdef options textMargin            -minversion 6  -validvalue {}              -type num|list.n|null  -trace no  -default "nothing"
+            setdef options richInheritPlainLabel -minversion 6  -validvalue {}              -type bool|null        -trace no  -default "nothing"
         }
+        "lineSeries" - "barSeries"     - "scatterSeries" - "radarSeries" - "graphSeries" - "funnelSeries" - "pictorialBarSeries" -
+        "treeSeries" - "treemapSeries" - "heatmapSeries" - "mapSeries"   - "linesSeries" - "sankeySeries" -"themeRiverSeries" {
+            setdef options textMargin            -minversion 6  -validvalue {}  -type num|list.n|null  -trace no  -default "nothing"
+            setdef options richInheritPlainLabel -minversion 6  -validvalue {}  -type bool|null        -trace no  -default "nothing"
+        }
+    }
+
+    if {[infoNameProc $levelP "geo.label"]} {
+        setdef options richInheritPlainLabel  -minversion 6  -validvalue {} -type bool|null -default "nothing"
     }
 
     # remove key(s) from dict value rich...
@@ -2861,6 +2908,13 @@ proc ticklecharts::endLabel {value} {
     setdef options valueAnimation       -minversion 5  -validvalue {}                      -type bool|null        -trace no  -default "nothing"
     #...
 
+    switch -exact -- [ticklecharts::whichSeries? $levelP] {
+        "lineSeries" {
+            setdef options textMargin            -minversion 6  -validvalue {}  -type num|list.n|null  -trace no  -default "nothing"
+            setdef options richInheritPlainLabel -minversion 6  -validvalue {}  -type bool|null        -trace no  -default "nothing"
+        }
+    }
+
     set options [merge $options $d]
 
     return [new edict $options]
@@ -2875,37 +2929,38 @@ proc ticklecharts::axisName {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show                 -minversion 5  -validvalue {}                   -type bool             -default "True"
-    setdef options formatter            -minversion 5  -validvalue {}                   -type str|jsfunc|null  -default "nothing"
-    setdef options color                -minversion 5  -validvalue formatColor          -type e.color|str|null -default "nothing"
-    setdef options fontStyle            -minversion 5  -validvalue formatFontStyle      -type str              -default "normal"
-    setdef options fontWeight           -minversion 5  -validvalue formatFontWeight     -type str|num          -default "normal"
-    setdef options fontFamily           -minversion 5  -validvalue {}                   -type str              -default "sans-serif"
-    setdef options fontSize             -minversion 5  -validvalue {}                   -type num              -default 12
-    setdef options lineHeight           -minversion 5  -validvalue formatColor          -type num|null         -default "nothing"
-    setdef options backgroundColor      -minversion 5  -validvalue formatColor          -type e.color|str      -default "transparent"
-    setdef options borderColor          -minversion 5  -validvalue formatColor          -type str|null         -default "nothing"
-    setdef options borderWidth          -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options borderType           -minversion 5  -validvalue formatBorderType     -type str|num|list.n   -default "solid"
-    setdef options borderDashOffset     -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options borderRadius         -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options padding              -minversion 5  -validvalue {}                   -type num|list.n       -default 0
-    setdef options shadowColor          -minversion 5  -validvalue formatColor          -type str              -default "transparent"
-    setdef options shadowBlur           -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options shadowOffsetX        -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options shadowOffsetY        -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options width                -minversion 5  -validvalue {}                   -type num|null         -default "nothing"
-    setdef options height               -minversion 5  -validvalue {}                   -type num|null         -default "nothing"
-    setdef options textBorderColor      -minversion 5  -validvalue formatColor          -type str|null         -default "null"
-    setdef options textBorderWidth      -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options textBorderType       -minversion 5  -validvalue formatTextBorderType -type str|num|list.n   -default "solid"
-    setdef options textBorderDashOffset -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options textShadowColor      -minversion 5  -validvalue formatColor          -type str              -default "transparent"
-    setdef options textShadowBlur       -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options textShadowOffsetX    -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options textShadowOffsetY    -minversion 5  -validvalue {}                   -type num              -default 0
-    setdef options overflow             -minversion 5  -validvalue formatOverflow       -type str              -default "truncate"
-    setdef options ellipsis             -minversion 5  -validvalue {}                   -type str              -default "..."
+    setdef options show                   -minversion 5  -validvalue {}                   -type bool             -default "True"
+    setdef options formatter              -minversion 5  -validvalue {}                   -type str|jsfunc|null  -default "nothing"
+    setdef options color                  -minversion 5  -validvalue formatColor          -type e.color|str|null -default "nothing"
+    setdef options fontStyle              -minversion 5  -validvalue formatFontStyle      -type str              -default "normal"
+    setdef options fontWeight             -minversion 5  -validvalue formatFontWeight     -type str|num          -default "normal"
+    setdef options fontFamily             -minversion 5  -validvalue {}                   -type str              -default "sans-serif"
+    setdef options fontSize               -minversion 5  -validvalue {}                   -type num              -default 12
+    setdef options lineHeight             -minversion 5  -validvalue formatColor          -type num|null         -default "nothing"
+    setdef options backgroundColor        -minversion 5  -validvalue formatColor          -type e.color|str      -default "transparent"
+    setdef options borderColor            -minversion 5  -validvalue formatColor          -type str|null         -default "nothing"
+    setdef options borderWidth            -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options borderType             -minversion 5  -validvalue formatBorderType     -type str|num|list.n   -default "solid"
+    setdef options borderDashOffset       -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options borderRadius           -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options padding                -minversion 5  -validvalue {}                   -type num|list.n       -default 0
+    setdef options shadowColor            -minversion 5  -validvalue formatColor          -type str              -default "transparent"
+    setdef options shadowBlur             -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options shadowOffsetX          -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options shadowOffsetY          -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options width                  -minversion 5  -validvalue {}                   -type num|null         -default "nothing"
+    setdef options height                 -minversion 5  -validvalue {}                   -type num|null         -default "nothing"
+    setdef options textBorderColor        -minversion 5  -validvalue formatColor          -type str|null         -default "null"
+    setdef options textBorderWidth        -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options textBorderType         -minversion 5  -validvalue formatTextBorderType -type str|num|list.n   -default "solid"
+    setdef options textBorderDashOffset   -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options textShadowColor        -minversion 5  -validvalue formatColor          -type str              -default "transparent"
+    setdef options textShadowBlur         -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options textShadowOffsetX      -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options textShadowOffsetY      -minversion 5  -validvalue {}                   -type num              -default 0
+    setdef options overflow               -minversion 5  -validvalue formatOverflow       -type str              -default "truncate"
+    setdef options ellipsis               -minversion 5  -validvalue {}                   -type str              -default "..."
+    setdef options richInheritPlainLabel  -minversion 6  -validvalue {}                   -type bool|null        -default "nothing"
     #...
 
     set options [merge $options $d]
@@ -2960,6 +3015,16 @@ proc ticklecharts::lineStyle {value} {
         setdef options miterLimit -minversion 5  -validvalue {}                  -type num|str           -trace no  -default "inherit"
         setdef options shadowBlur -minversion 5  -validvalue {}                  -type num|str           -trace no  -default "inherit"
         setdef options opacity    -minversion 5  -validvalue formatOpacity       -type num|str           -trace no  -default "inherit"
+    }
+
+    if {[ticklecharts::whichSeries? $levelP] eq "chordSeries"} {
+        set options {} ; # reset options
+        setdef options color          -minversion 6  -validvalue formatChordColor  -type str       -trace no  -default "source"
+        setdef options opacity        -minversion 6  -validvalue formatOpacity     -type num|null  -trace no  -default 0.2
+        setdef options shadowBlur     -minversion 6  -validvalue {}                -type num|null  -trace no  -default "nothing"
+        setdef options shadowColor    -minversion 6  -validvalue formatColor       -type str|null  -trace no  -default "nothing"
+        setdef options shadowOffsetX  -minversion 6  -validvalue {}                -type num|null  -trace no  -default "nothing"
+        setdef options shadowOffsetY  -minversion 6  -validvalue {}                -type num|null  -trace no  -default "nothing"
     }
 
     if {[ticklecharts::whichSeries? $levelP] eq "gaugeSeries"} {
@@ -3022,6 +3087,14 @@ proc ticklecharts::textStyle {value key} {
     setdef options ellipsis             -minversion 5  -validvalue {}                   -type str               -trace yes -default "..."
     #...
 
+    if {
+        [infoNameProc $levelP "title.textStyle"]  || [infoNameProc $levelP "title.subtextStyle"] ||
+        [infoNameProc $levelP "legend.textStyle"] || [infoNameProc $levelP "legend.subtextStyle"]
+    } {
+        setdef options rich                   -minversion 5  -validvalue {}  -type dict|struct|null  -trace no -default [ticklecharts::richItem $d]
+        setdef options richInheritPlainLabel  -minversion 6  -validvalue {}  -type bool|null         -trace no -default "nothing"
+    }
+
     if {[ticklecharts::whichSeries? $levelP] eq "wordcloudSeries"} {
         setdef options fontSize    -minversion 5  -validvalue {}  -type null  -trace no  -default "nothing"
         setdef options lineHeight  -minversion 5  -validvalue {}  -type null  -trace no  -default "nothing"
@@ -3034,6 +3107,9 @@ proc ticklecharts::textStyle {value key} {
         setdef options align         -minversion 5  -validvalue formatTextAlign         -type str|null  -trace no  -default "nothing"
         setdef options verticalAlign -minversion 5  -validvalue formatVerticalTextAlign -type str|null  -trace no  -default "nothing"
     }
+
+    # remove key(s)...
+    set d [dict remove $d richItem richitem]
 
     set options [merge $options $d]
 
@@ -3052,6 +3128,8 @@ proc ticklecharts::nameTextStyle {value} {
     if {![ticklecharts::keyDictExists "nameTextStyle" $value key]} {
         return "nothing"
     }
+
+    set levelP [ticklecharts::getLevelProperties [info level]]
 
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
@@ -3087,7 +3165,22 @@ proc ticklecharts::nameTextStyle {value} {
     setdef options textShadowOffsetY    -minversion 5  -validvalue {}                      -type num             -default 0
     setdef options overflow             -minversion 5  -validvalue formatOverflow          -type str             -default "truncate"
     setdef options ellipsis             -minversion 5  -validvalue {}                      -type str             -default "..."
+
+    if {
+        [infoNameProc $levelP "xAxis.nameTextStyle"] || 
+        [infoNameProc $levelP "yAxis.nameTextStyle"] || 
+        [infoNameProc $levelP "radiusAxis.nameTextStyle"]
+    } {
+        setdef options rich                   -minversion 5  -validvalue {}  -type dict|struct|null  -trace no -default [ticklecharts::richItem $d]
+        setdef options richInheritPlainLabel  -minversion 6  -validvalue {}  -type bool|null         -trace no -default "nothing"
+    }
+    if {[infoNameProc $levelP "parallelAxis.nameTextStyle"] || [infoNameProc $levelP "singleAxis.nameTextStyle"] } {
+        setdef options richInheritPlainLabel  -minversion 6  -validvalue {}  -type bool|null         -trace no -default "nothing"
+    }
     #...
+
+    # remove key(s)...
+    set d [dict remove $d richItem richitem]
 
     set options [merge $options $d]
 
@@ -3147,12 +3240,12 @@ proc ticklecharts::crossStyle {value} {
 
 proc ticklecharts::backgroundStyle {value} {
 
-    if {![dict exists $value -backgroundStyle]} {
+    if {![ticklecharts::keyDictExists "-backgroundStyle" $value key]} {
         return "nothing"
     }
 
     # Gets key value.
-    set d [ticklecharts::getValue $value "-backgroundStyle"]
+    set d [ticklecharts::getValue $value $key]
 
     setdef options color         -minversion 5  -validvalue formatColor      -type e.color|str     -default "rgba(180, 180, 180, 0.2)"
     setdef options borderColor   -minversion 5  -validvalue formatColor      -type str|null        -default "#000"
@@ -4058,6 +4151,9 @@ proc ticklecharts::parallelAxisDefault {value} {
     setdef options data           -minversion 5       -validvalue {}                  -type list.d|null         -trace no   -default "nothing"
     setdef options realtime       -minversion 5       -validvalue {}                  -type bool|null           -trace no   -default "nothing"
     setdef options tooltip        -minversion "5.6.0" -validvalue {}                  -type dict|null           -trace yes  -default [ticklecharts::tooltip $d]
+    setdef options containShape   -minversion "6.1.0" -validvalue {}                  -type bool|null           -trace no   -default "nothing"
+    setdef options dataMin        -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
+    setdef options dataMax        -minversion "6.1.0" -validvalue {}                  -type num|null            -trace no   -default "nothing"
     #...
 
     # remove key(s)...
@@ -4373,39 +4469,40 @@ proc ticklecharts::titleGauge {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show                 -minversion 5  -validvalue {}                   -type bool                -default "True"
-    setdef options offsetCenter         -minversion 5  -validvalue {}                   -type list.d              -default [list {0 "20%"}]
-    setdef options keepAspect           -minversion 5  -validvalue {}                   -type bool|null           -default "False"
-    setdef options itemStyle            -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::itemStyle $d]
-    setdef options color                -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "#464646"
-    setdef options fontStyle            -minversion 5  -validvalue formatFontStyle      -type str|null            -default "normal"
-    setdef options fontWeight           -minversion 5  -validvalue formatFontWeight     -type str|null            -default "normal"
-    setdef options fontFamily           -minversion 5  -validvalue {}                   -type str|null            -default "sans-serif"
-    setdef options fontSize             -minversion 5  -validvalue {}                   -type num|null            -default 16
-    setdef options lineHeight           -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options backgroundColor      -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "transparent"
-    setdef options borderColor          -minversion 5  -validvalue formatColor          -type str|null            -default "nothing"
-    setdef options borderWidth          -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options borderType           -minversion 5  -validvalue formatBorderType     -type str|null            -default "solid"
-    setdef options borderDashOffset     -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options borderRadius         -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
-    setdef options padding              -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
-    setdef options shadowColor          -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
-    setdef options shadowBlur           -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options shadowOffsetX        -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options shadowOffsetY        -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options width                -minversion 5  -validvalue {}                   -type num|str|null        -default "nothing"
-    setdef options height               -minversion 5  -validvalue {}                   -type num|str|null        -default "nothing"
-    setdef options textBorderColor      -minversion 5  -validvalue formatColor          -type str|null            -default "nothing"
-    setdef options textBorderWidth      -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options textBorderType       -minversion 5  -validvalue formatTextBorderType -type str|num|list.n|null -default "solid"
-    setdef options textBorderDashOffset -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options textShadowColor      -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
-    setdef options textShadowOffsetX    -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options textShadowOffsetY    -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options overflow             -minversion 5  -validvalue formatOverflow       -type str                 -default "none"
-    setdef options ellipsis             -minversion 5  -validvalue {}                   -type str                 -default "..."
-    setdef options valueAnimation       -minversion 5  -validvalue {}                   -type bool|null           -default "nothing"
+    setdef options show                   -minversion 5  -validvalue {}                   -type bool                -default "True"
+    setdef options offsetCenter           -minversion 5  -validvalue {}                   -type list.d              -default [list {0 "20%"}]
+    setdef options keepAspect             -minversion 5  -validvalue {}                   -type bool|null           -default "False"
+    setdef options itemStyle              -minversion 5  -validvalue {}                   -type dict|null           -default [ticklecharts::itemStyle $d]
+    setdef options color                  -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "#464646"
+    setdef options fontStyle              -minversion 5  -validvalue formatFontStyle      -type str|null            -default "normal"
+    setdef options fontWeight             -minversion 5  -validvalue formatFontWeight     -type str|null            -default "normal"
+    setdef options fontFamily             -minversion 5  -validvalue {}                   -type str|null            -default "sans-serif"
+    setdef options fontSize               -minversion 5  -validvalue {}                   -type num|null            -default 16
+    setdef options lineHeight             -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options backgroundColor        -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "transparent"
+    setdef options borderColor            -minversion 5  -validvalue formatColor          -type str|null            -default "nothing"
+    setdef options borderWidth            -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options borderType             -minversion 5  -validvalue formatBorderType     -type str|null            -default "solid"
+    setdef options borderDashOffset       -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options borderRadius           -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
+    setdef options padding                -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
+    setdef options shadowColor            -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
+    setdef options shadowBlur             -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options shadowOffsetX          -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options shadowOffsetY          -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options width                  -minversion 5  -validvalue {}                   -type num|str|null        -default "nothing"
+    setdef options height                 -minversion 5  -validvalue {}                   -type num|str|null        -default "nothing"
+    setdef options textBorderColor        -minversion 5  -validvalue formatColor          -type str|null            -default "nothing"
+    setdef options textBorderWidth        -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options textBorderType         -minversion 5  -validvalue formatTextBorderType -type str|num|list.n|null -default "solid"
+    setdef options textBorderDashOffset   -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options textShadowColor        -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
+    setdef options textShadowOffsetX      -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options textShadowOffsetY      -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options overflow               -minversion 5  -validvalue formatOverflow       -type str                 -default "none"
+    setdef options ellipsis               -minversion 5  -validvalue {}                   -type str                 -default "..."
+    setdef options valueAnimation         -minversion 5  -validvalue {}                   -type bool|null           -default "nothing"
+    setdef options richInheritPlainLabel  -minversion 6  -validvalue {}                   -type bool|null           -default "nothing"
     #...
 
     # remove key(s)...
@@ -4425,39 +4522,40 @@ proc ticklecharts::detail {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show                 -minversion 5  -validvalue {}                   -type bool                -default "True"
-    setdef options color                -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "#464646"
-    setdef options fontStyle            -minversion 5  -validvalue formatFontStyle      -type str|null            -default "normal"
-    setdef options fontWeight           -minversion 5  -validvalue formatFontWeight     -type str|null            -default "bold"
-    setdef options fontFamily           -minversion 5  -validvalue {}                   -type str|null            -default "sans-serif"
-    setdef options fontSize             -minversion 5  -validvalue {}                   -type num|null            -default 30
-    setdef options lineHeight           -minversion 5  -validvalue {}                   -type num|null            -default 30
-    setdef options backgroundColor      -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "transparent"
-    setdef options borderColor          -minversion 5  -validvalue formatColor          -type str|null            -default "#ccc"
-    setdef options borderWidth          -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options borderType           -minversion 5  -validvalue formatBorderType     -type str|null            -default "solid"
-    setdef options borderDashOffset     -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options borderRadius         -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
-    setdef options padding              -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
-    setdef options shadowColor          -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
-    setdef options shadowBlur           -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options shadowOffsetX        -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options shadowOffsetY        -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options width                -minversion 5  -validvalue {}                   -type num|str|null        -default 100
-    setdef options height               -minversion 5  -validvalue {}                   -type num|str|null        -default 40
-    setdef options textBorderColor      -minversion 5  -validvalue formatColor          -type str|null            -default "nothing"
-    setdef options textBorderWidth      -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options textBorderType       -minversion 5  -validvalue formatTextBorderType -type str|num|list.n|null -default "solid"
-    setdef options textBorderDashOffset -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options textShadowColor      -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
-    setdef options textShadowOffsetX    -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options textShadowOffsetY    -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
-    setdef options overflow             -minversion 5  -validvalue formatOverflow       -type str                 -default "none"
-    setdef options ellipsis             -minversion 5  -validvalue {}                   -type str                 -default "..."
-    setdef options valueAnimation       -minversion 5  -validvalue {}                   -type bool|null           -default "nothing"
-    setdef options offsetCenter         -minversion 5  -validvalue {}                   -type list.d              -default [list {0 "40%"}]
-    setdef options formatter            -minversion 5  -validvalue {}                   -type str|jsfunc|null     -default "nothing"
-    setdef options rich                 -minversion 5  -validvalue {}                   -type dict|struct|null    -default [ticklecharts::richItem $d]
+    setdef options show                   -minversion 5  -validvalue {}                   -type bool                -default "True"
+    setdef options color                  -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "#464646"
+    setdef options fontStyle              -minversion 5  -validvalue formatFontStyle      -type str|null            -default "normal"
+    setdef options fontWeight             -minversion 5  -validvalue formatFontWeight     -type str|null            -default "bold"
+    setdef options fontFamily             -minversion 5  -validvalue {}                   -type str|null            -default "sans-serif"
+    setdef options fontSize               -minversion 5  -validvalue {}                   -type num|null            -default 30
+    setdef options lineHeight             -minversion 5  -validvalue {}                   -type num|null            -default 30
+    setdef options backgroundColor        -minversion 5  -validvalue formatColor          -type e.color|str|null    -default "transparent"
+    setdef options borderColor            -minversion 5  -validvalue formatColor          -type str|null            -default "#ccc"
+    setdef options borderWidth            -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options borderType             -minversion 5  -validvalue formatBorderType     -type str|null            -default "solid"
+    setdef options borderDashOffset       -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options borderRadius           -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
+    setdef options padding                -minversion 5  -validvalue {}                   -type num|list.n|null     -default "nothing"
+    setdef options shadowColor            -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
+    setdef options shadowBlur             -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options shadowOffsetX          -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options shadowOffsetY          -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options width                  -minversion 5  -validvalue {}                   -type num|str|null        -default 100
+    setdef options height                 -minversion 5  -validvalue {}                   -type num|str|null        -default 40
+    setdef options textBorderColor        -minversion 5  -validvalue formatColor          -type str|null            -default "nothing"
+    setdef options textBorderWidth        -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options textBorderType         -minversion 5  -validvalue formatTextBorderType -type str|num|list.n|null -default "solid"
+    setdef options textBorderDashOffset   -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options textShadowColor        -minversion 5  -validvalue formatColor          -type str|null            -default "transparent"
+    setdef options textShadowOffsetX      -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options textShadowOffsetY      -minversion 5  -validvalue {}                   -type num|null            -default "nothing"
+    setdef options overflow               -minversion 5  -validvalue formatOverflow       -type str                 -default "none"
+    setdef options ellipsis               -minversion 5  -validvalue {}                   -type str                 -default "..."
+    setdef options valueAnimation         -minversion 5  -validvalue {}                   -type bool|null           -default "nothing"
+    setdef options offsetCenter           -minversion 5  -validvalue {}                   -type list.d              -default [list {0 "40%"}]
+    setdef options formatter              -minversion 5  -validvalue {}                   -type str|jsfunc|null     -default "nothing"
+    setdef options rich                   -minversion 5  -validvalue {}                   -type dict|struct|null    -default [ticklecharts::richItem $d]
+    setdef options richInheritPlainLabel  -minversion 6  -validvalue {}                   -type bool|null           -default "nothing"
     #...
 
     # remove key(s)...
@@ -4531,41 +4629,43 @@ proc ticklecharts::edgeLabel {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show                 -minversion 5  -validvalue {}                      -type bool|null           -default "nothing"
-    setdef options position             -minversion 5  -validvalue formatEdgeLabelPosition -type str                 -default "middle"
-    setdef options formatter            -minversion 5  -validvalue {}                      -type str|jsfunc|null     -default "nothing"
-    setdef options color                -minversion 5  -validvalue formatColor             -type e.color|str|null    -default "nothing"
-    setdef options fontStyle            -minversion 5  -validvalue formatFontStyle         -type str|null            -default "normal"
-    setdef options fontWeight           -minversion 5  -validvalue formatFontWeight        -type str|null            -default "normal"
-    setdef options fontFamily           -minversion 5  -validvalue {}                      -type str|null            -default "sans-serif"
-    setdef options fontSize             -minversion 5  -validvalue {}                      -type num|null            -default 12
-    setdef options align                -minversion 5  -validvalue formatTextAlign         -type str|null            -default "nothing"
-    setdef options verticalAlign        -minversion 5  -validvalue formatVerticalTextAlign -type str|null            -default "nothing"
-    setdef options lineHeight           -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options backgroundColor      -minversion 5  -validvalue formatColor             -type e.color|str|null    -default "transparent"
-    setdef options borderColor          -minversion 5  -validvalue formatColor             -type str|null            -default "nothing"
-    setdef options borderWidth          -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options borderType           -minversion 5  -validvalue formatBorderType        -type str|null            -default "solid"
-    setdef options borderDashOffset     -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options borderRadius         -minversion 5  -validvalue {}                      -type num|list.n|null     -default "nothing"
-    setdef options padding              -minversion 5  -validvalue {}                      -type num|list.n|null     -default "nothing"
-    setdef options shadowColor          -minversion 5  -validvalue formatColor             -type str|null            -default "transparent"
-    setdef options shadowBlur           -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options shadowOffsetX        -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options shadowOffsetY        -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options width                -minversion 5  -validvalue {}                      -type num|str|null        -default 100
-    setdef options height               -minversion 5  -validvalue {}                      -type num|str|null        -default 40
-    setdef options textBorderColor      -minversion 5  -validvalue formatColor             -type str|null            -default "nothing"
-    setdef options textBorderWidth      -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options textBorderType       -minversion 5  -validvalue formatTextBorderType    -type str|num|list.n|null -default "solid"
-    setdef options textBorderDashOffset -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options textShadowColor      -minversion 5  -validvalue formatColor             -type str|null            -default "transparent"
-    setdef options textShadowOffsetX    -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options textShadowOffsetY    -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
-    setdef options overflow             -minversion 5  -validvalue formatOverflow          -type str                 -default "none"
-    setdef options ellipsis             -minversion 5  -validvalue {}                      -type str                 -default "..."
-    setdef options valueAnimation       -minversion 5  -validvalue {}                      -type bool|null           -default "nothing"
-    setdef options rich                 -minversion 5  -validvalue {}                      -type dict|struct|null    -default [ticklecharts::richItem $d]
+    setdef options show                   -minversion 5  -validvalue {}                      -type bool|null           -default "nothing"
+    setdef options position               -minversion 5  -validvalue formatEdgeLabelPosition -type str                 -default "middle"
+    setdef options formatter              -minversion 5  -validvalue {}                      -type str|jsfunc|null     -default "nothing"
+    setdef options color                  -minversion 5  -validvalue formatColor             -type e.color|str|null    -default "nothing"
+    setdef options fontStyle              -minversion 5  -validvalue formatFontStyle         -type str|null            -default "normal"
+    setdef options fontWeight             -minversion 5  -validvalue formatFontWeight        -type str|null            -default "normal"
+    setdef options fontFamily             -minversion 5  -validvalue {}                      -type str|null            -default "sans-serif"
+    setdef options fontSize               -minversion 5  -validvalue {}                      -type num|null            -default 12
+    setdef options align                  -minversion 5  -validvalue formatTextAlign         -type str|null            -default "nothing"
+    setdef options verticalAlign          -minversion 5  -validvalue formatVerticalTextAlign -type str|null            -default "nothing"
+    setdef options lineHeight             -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options backgroundColor        -minversion 5  -validvalue formatColor             -type e.color|str|null    -default "transparent"
+    setdef options borderColor            -minversion 5  -validvalue formatColor             -type str|null            -default "nothing"
+    setdef options borderWidth            -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options borderType             -minversion 5  -validvalue formatBorderType        -type str|null            -default "solid"
+    setdef options borderDashOffset       -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options borderRadius           -minversion 5  -validvalue {}                      -type num|list.n|null     -default "nothing"
+    setdef options padding                -minversion 5  -validvalue {}                      -type num|list.n|null     -default "nothing"
+    setdef options shadowColor            -minversion 5  -validvalue formatColor             -type str|null            -default "transparent"
+    setdef options shadowBlur             -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options shadowOffsetX          -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options shadowOffsetY          -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options width                  -minversion 5  -validvalue {}                      -type num|str|null        -default 100
+    setdef options height                 -minversion 5  -validvalue {}                      -type num|str|null        -default 40
+    setdef options textBorderColor        -minversion 5  -validvalue formatColor             -type str|null            -default "nothing"
+    setdef options textBorderWidth        -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options textBorderType         -minversion 5  -validvalue formatTextBorderType    -type str|num|list.n|null -default "solid"
+    setdef options textBorderDashOffset   -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options textShadowColor        -minversion 5  -validvalue formatColor             -type str|null            -default "transparent"
+    setdef options textShadowOffsetX      -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options textShadowOffsetY      -minversion 5  -validvalue {}                      -type num|null            -default "nothing"
+    setdef options overflow               -minversion 5  -validvalue formatOverflow          -type str                 -default "none"
+    setdef options ellipsis               -minversion 5  -validvalue {}                      -type str                 -default "..."
+    setdef options valueAnimation         -minversion 5  -validvalue {}                      -type bool|null           -default "nothing"
+    setdef options rich                   -minversion 5  -validvalue {}                      -type dict|struct|null    -default [ticklecharts::richItem $d]
+    setdef options textMargin             -minversion 6  -validvalue {}                      -type num|list.n|null     -default "nothing"
+    setdef options richInheritPlainLabel  -minversion 6  -validvalue {}                      -type num|list.n|null     -default "nothing"
     #...
 
     # remove key(s)...
@@ -4699,6 +4799,8 @@ proc ticklecharts::selectorLabel {value} {
         return "nothing"
     }
 
+    set levelP [ticklecharts::getLevelProperties [info level]]
+
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
@@ -4737,7 +4839,15 @@ proc ticklecharts::selectorLabel {value} {
     setdef options textShadowOffsetY    -minversion 5  -validvalue {}                      -type num              -default 0
     setdef options overflow             -minversion 5  -validvalue formatOverflow          -type str              -default "none"
     setdef options ellipsis             -minversion 5  -validvalue {}                      -type str              -default "..."
+
+    if {[infoNameProc $levelP "legend.selectorLabel"]} {
+        setdef options rich                   -minversion 5  -validvalue {}  -type dict|struct|null  -trace no -default [ticklecharts::richItem $d]
+        setdef options richInheritPlainLabel  -minversion 6  -validvalue {}  -type bool|null         -trace no -default "nothing"
+    }
     #...
+
+    # remove key(s)...
+    set d [dict remove $d richItem richitem]
 
     set options [merge $options $d]
 
@@ -4828,44 +4938,45 @@ proc ticklecharts::calendarLabel {value time} {
     # Gets key value.
     set d [ticklecharts::getValue $value $key]
 
-    setdef options show                 -minversion 5        -validvalue {}                      -type bool               -default "True"
-    setdef options firstDay             -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
-    setdef options margin               -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
-    setdef options position             -minversion 5        -validvalue formatPosition          -type str|null           -default "nothing"
-    setdef options nameMap              -minversion 5        -validvalue formatNameMap           -type list.d|str|null    -default "nothing"
-    setdef options color                -minversion 5        -validvalue formatColor             -type e.color|str.t|null -default [echartsOptsTheme calendar.${time}.color]
-    setdef options fontStyle            -minversion 5        -validvalue formatFontStyle         -type str                -default "normal"
-    setdef options fontWeight           -minversion 5        -validvalue formatFontWeight        -type str|num            -default "normal"
-    setdef options fontFamily           -minversion 5        -validvalue {}                      -type str                -default "sans-serif"
-    setdef options fontSize             -minversion 5        -validvalue {}                      -type num                -default 12
-    setdef options align                -minversion 5        -validvalue formatTextAlign         -type str|null           -default "nothing"
-    setdef options verticalAlign        -minversion 5        -validvalue formatVerticalTextAlign -type str|null           -default "nothing"
-    setdef options lineHeight           -minversion 5        -validvalue {}                      -type num                -default 12
-    setdef options backgroundColor      -minversion 5        -validvalue formatColor             -type e.color|str        -default "transparent"
-    setdef options borderColor          -minversion 5        -validvalue formatColor             -type str|null           -default "nothing"
-    setdef options borderWidth          -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options borderType           -minversion 5        -validvalue formatBorderType        -type str|num|list.n     -default "solid"
-    setdef options borderDashOffset     -minversion 5        -validvalue {}                      -type num|null           -default 0
-    setdef options borderRadius         -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options padding              -minversion 5        -validvalue {}                      -type num|list.n         -default 0
-    setdef options shadowColor          -minversion 5        -validvalue formatColor             -type str                -default "transparent"
-    setdef options shadowBlur           -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options shadowOffsetX        -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options shadowOffsetY        -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options width                -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
-    setdef options height               -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
-    setdef options textBorderColor      -minversion 5        -validvalue formatColor             -type str|null           -default "null"
-    setdef options textBorderWidth      -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options textBorderType       -minversion 5        -validvalue formatTextBorderType    -type str|num|list.n     -default "solid"
-    setdef options textBorderDashOffset -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options textShadowColor      -minversion 5        -validvalue formatColor             -type str                -default "transparent"
-    setdef options textShadowBlur       -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options textShadowOffsetX    -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options textShadowOffsetY    -minversion 5        -validvalue {}                      -type num                -default 0
-    setdef options overflow             -minversion 5        -validvalue formatOverflow          -type str                -default "none"
-    setdef options ellipsis             -minversion 5        -validvalue {}                      -type str                -default "..."
-    setdef options rich                 -minversion 5        -validvalue {}                      -type dict|struct|null   -default [ticklecharts::richItem $d]
-    setdef options silent               -minversion "5.6.0"  -validvalue {}                      -type bool               -default "False"
+    setdef options show                   -minversion 5        -validvalue {}                      -type bool               -default "True"
+    setdef options firstDay               -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
+    setdef options margin                 -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
+    setdef options position               -minversion 5        -validvalue formatPosition          -type str|null           -default "nothing"
+    setdef options nameMap                -minversion 5        -validvalue formatNameMap           -type list.d|str|null    -default "nothing"
+    setdef options color                  -minversion 5        -validvalue formatColor             -type e.color|str.t|null -default [echartsOptsTheme calendar.${time}.color]
+    setdef options fontStyle              -minversion 5        -validvalue formatFontStyle         -type str                -default "normal"
+    setdef options fontWeight             -minversion 5        -validvalue formatFontWeight        -type str|num            -default "normal"
+    setdef options fontFamily             -minversion 5        -validvalue {}                      -type str                -default "sans-serif"
+    setdef options fontSize               -minversion 5        -validvalue {}                      -type num                -default 12
+    setdef options align                  -minversion 5        -validvalue formatTextAlign         -type str|null           -default "nothing"
+    setdef options verticalAlign          -minversion 5        -validvalue formatVerticalTextAlign -type str|null           -default "nothing"
+    setdef options lineHeight             -minversion 5        -validvalue {}                      -type num                -default 12
+    setdef options backgroundColor        -minversion 5        -validvalue formatColor             -type e.color|str        -default "transparent"
+    setdef options borderColor            -minversion 5        -validvalue formatColor             -type str|null           -default "nothing"
+    setdef options borderWidth            -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options borderType             -minversion 5        -validvalue formatBorderType        -type str|num|list.n     -default "solid"
+    setdef options borderDashOffset       -minversion 5        -validvalue {}                      -type num|null           -default 0
+    setdef options borderRadius           -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options padding                -minversion 5        -validvalue {}                      -type num|list.n         -default 0
+    setdef options shadowColor            -minversion 5        -validvalue formatColor             -type str                -default "transparent"
+    setdef options shadowBlur             -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options shadowOffsetX          -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options shadowOffsetY          -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options width                  -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
+    setdef options height                 -minversion 5        -validvalue {}                      -type num|null           -default "nothing"
+    setdef options textBorderColor        -minversion 5        -validvalue formatColor             -type str|null           -default "null"
+    setdef options textBorderWidth        -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options textBorderType         -minversion 5        -validvalue formatTextBorderType    -type str|num|list.n     -default "solid"
+    setdef options textBorderDashOffset   -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options textShadowColor        -minversion 5        -validvalue formatColor             -type str                -default "transparent"
+    setdef options textShadowBlur         -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options textShadowOffsetX      -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options textShadowOffsetY      -minversion 5        -validvalue {}                      -type num                -default 0
+    setdef options overflow               -minversion 5        -validvalue formatOverflow          -type str                -default "none"
+    setdef options ellipsis               -minversion 5        -validvalue {}                      -type str                -default "..."
+    setdef options rich                   -minversion 5        -validvalue {}                      -type dict|struct|null   -default [ticklecharts::richItem $d]
+    setdef options silent                 -minversion "5.6.0"  -validvalue {}                      -type bool               -default "False"
+    setdef options richInheritPlainLabel  -minversion 6        -validvalue {}                      -type bool|null          -default "nothing"
     #...
 
     # remove key(s) from dict value rich...
@@ -5204,4 +5315,347 @@ proc ticklecharts::handleLabel {value} {
     set options [merge $options $d]
 
     return [new edict $options]
+}
+
+proc ticklecharts::chordItem {value itemKey} {
+
+    foreach item [dict get $value $itemKey] {
+
+        if {[llength $item] % 2} ticklecharts::errorEvenArgs
+
+        if {![dict exists $item name]} {
+            ticklecharts::errorKeyArgs $itemKey "name"
+        }
+
+        setdef options name         -minversion 6   -validvalue {} -type str|null         -default "nothing"
+        setdef options value        -minversion 6   -validvalue {} -type num|list.d|null  -default "nothing"
+        setdef options label        -minversion 6   -validvalue {} -type dict|null        -default [ticklecharts::label $item]
+        setdef options select       -minversion 6   -validvalue {} -type dict|null        -default [ticklecharts::select $item]
+        setdef options itemStyle    -minversion 6   -validvalue {} -type dict|null        -default [ticklecharts::itemStyle $item]
+        setdef options emphasis     -minversion 6   -validvalue {} -type dict|null        -default [ticklecharts::emphasis $item]
+        setdef options blur         -minversion 6   -validvalue {} -type dict|null        -default [ticklecharts::blur $item]
+        setdef options tooltip      -minversion 6   -validvalue {} -type dict|null        -default [ticklecharts::tooltip $item]
+
+        # remove key(s)...
+        set item [dict remove $item label select itemStyle emphasis blur tooltip]
+
+        lappend opts [merge $options $item]
+        set options {}
+
+    }
+
+    return [list {*}$opts]
+}
+
+proc ticklecharts::outerBounds {value} {
+
+    if {![ticklecharts::keyDictExists "outerBounds" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options left     -minversion 6  -validvalue formatLeft     -type str|num|null     -default "nothing"
+    setdef options top      -minversion 6  -validvalue formatTop      -type str|num|null     -default "nothing"
+    setdef options right    -minversion 6  -validvalue formatRight    -type str|num|null     -default "nothing"
+    setdef options bottom   -minversion 6  -validvalue formatBottom   -type str|num|null     -default "nothing"
+    setdef options width    -minversion 6  -validvalue {}             -type num|str|null     -default "auto"
+    setdef options height   -minversion 6  -validvalue {}             -type num|str|null     -default "auto"
+    #...
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::breakLabelLayout {value} {
+
+    if {![ticklecharts::keyDictExists "-breakLabelLayout" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options moveOverlap -minversion 6  -validvalue {} -type num|str -default "auto"
+    #...
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::breaksItem {value} {
+
+    if {![ticklecharts::keyDictExists "-breaks" $value key]} {
+        return "nothing"
+    }
+
+    foreach item [dict get $value $key] {
+
+        if {[llength $item] % 2} ticklecharts::errorEvenArgs
+
+        setdef options start       -minversion 6  -validvalue {}  -type num|str|jsfunc|null    -default "nothing"
+        setdef options end         -minversion 6  -validvalue {}  -type num|str|jsfunc|null    -default "nothing"
+        setdef options gap         -minversion 6  -validvalue {}  -type num|str|null           -default "nothing"
+        setdef options isExpanded  -minversion 6  -validvalue {}  -type bool|null              -default "nothing"
+
+        lappend opts [merge $options $item]
+        set options {}
+
+    }
+
+    return [list {*}$opts]
+}
+
+proc ticklecharts::breakArea {value} {
+
+    if {![ticklecharts::keyDictExists "-breakArea" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options show             -minversion 6  -validvalue {}  -type bool|null  -default "True"
+    setdef options itemStyle        -minversion 6  -validvalue {}  -type dict|null  -default [ticklecharts::itemStyle $d]
+    setdef options zigzagAmplitude  -minversion 6  -validvalue {}  -type num|null   -default "nothing"
+    setdef options zigzagMinSpan    -minversion 6  -validvalue {}  -type num|null   -default "nothing"
+    setdef options zigzagMaxSpan    -minversion 6  -validvalue {}  -type num|null   -default "nothing"
+    setdef options zigzagZ          -minversion 6  -validvalue {}  -type num|null   -default "nothing"
+    setdef options expandOnClick    -minversion 6  -validvalue {}  -type bool|null  -default "True"
+    #...
+
+    # remove key(s)...
+    set d [dict remove $d itemStyle]
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::matrixDict {value type} {
+
+    if {![ticklecharts::keyDictExists $type $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+    set itemKey [ticklecharts::itemKey {data dataItem} $d]
+
+    if {![dict exists $d $itemKey]} {
+        error "Property 'data' or 'dataItem' not defined for '[ticklecharts::getLevelProperties [info level]]'"
+    }
+
+    setdef options show       -minversion 6  -validvalue {}  -type bool|null  -default "True"
+
+    if {$itemKey eq "data"} {
+        setdef options data  -minversion 6  -validvalue {}  -type list.d     -default {}
+    } else {
+        setdef options data  -minversion 6  -validvalue {}  -type list.o     -default [ticklecharts::matrixDataItem $d]
+    }
+
+    setdef options length            -minversion 6  -validvalue {}  -type num|null      -default "nothing"
+    setdef options label             -minversion 6  -validvalue {}  -type dict|null     -default [ticklecharts::label $d]
+    setdef options itemStyle         -minversion 6  -validvalue {}  -type dict|null     -default [ticklecharts::itemStyle $d]
+    setdef options silent            -minversion 6  -validvalue {}  -type bool|null     -default "nothing"
+    setdef options cursor            -minversion 6  -validvalue {}  -type str|null      -default "nothing"
+    setdef options z2                -minversion 6  -validvalue {}  -type str|null      -default "nothing"
+    setdef options levelSize         -minversion 6  -validvalue {}  -type num|str|null  -default "nothing"
+    setdef options levels            -minversion 6  -validvalue {}  -type dict|null     -default [ticklecharts::matrixLevels $d]
+    setdef options dividerLineStyle  -minversion 6  -validvalue {}  -type dict|null     -default [ticklecharts::dividerLineStyle $d]
+
+    #...
+
+    # remove key(s)...
+    set d [dict remove $d dataItem label itemStyle levels dividerLineStyle]
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::matrixDataItem {value} {
+
+    foreach item [dict get $value "dataItem"] {
+
+        if {[llength $item] % 2} ticklecharts::errorEvenArgs
+
+        setdef options value       -minversion 6  -validvalue {}  -type num|str|null   -default "nothing"
+        setdef options children    -minversion 6  -validvalue {}  -type list.j|null    -default [ticklecharts::matrixChildren $item]
+        setdef options size        -minversion 6  -validvalue {}  -type num|null       -default "nothing"
+
+        set item [dict remove $item children]
+
+        lappend opts [merge $options $item]
+        set options {}
+
+    }
+
+    return [list {*}$opts]
+}
+
+proc ticklecharts::matrixChildren {value} {
+
+    if {![ticklecharts::keyDictExists "children" $value key]} {
+        return "nothing"
+    }
+
+    set d {}
+    foreach child [dict get $value $key] {
+
+        if {
+            [ticklecharts::iseDictClass $child] || ([ticklecharts::isDict $child] && 
+            ([dict exists $child value] || [dict exists $child children]))
+        } {
+            if {[ticklecharts::iseDictClass $child]} {
+                set child [$child get]
+            }
+
+            setdef options value    -minversion 6  -validvalue {}  -type num|str|null -default "nothing"
+            setdef options children -minversion 6  -validvalue {}  -type list.j|null  -default [ticklecharts::matrixChildren $child]
+
+            set child [dict remove $child children]
+
+            lappend d [list [new edict [ticklecharts::merge $options $child]] dict]
+
+        } elseif {[ticklecharts::iseStructClass $child]} {
+            lappend d [list $child [$child sType]]
+        } elseif {[ticklecharts::typeOf $child] eq "num"} {
+            lappend vald $child
+        } else {
+            lappend vald [ticklecharts::mapSpaceString $child]
+        }
+    }
+
+    if {![llength $d]} {
+        set children [list [list $vald list.d]]
+    } else {
+        set children [join [list [list [list $vald list.d]] $d]]
+    }
+
+    return $children
+}
+
+proc ticklecharts::matrixLevels {value} {
+
+    if {![ticklecharts::keyDictExists "levels" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options levelSize  -minversion 6  -validvalue {}  -type num|str|null  -default "nothing"
+    #...
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::dividerLineStyle {value} {
+
+    if {![ticklecharts::keyDictExists "dividerLineStyle" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options color          -minversion 6  -validvalue formatColor         -type e.color|str|null -default "#000"
+    setdef options width          -minversion 6  -validvalue {}                  -type num              -default 2
+    setdef options type           -minversion 6  -validvalue formatLineStyleType -type list.n|num|str   -default "solid"
+    setdef options dashOffset     -minversion 6  -validvalue {}                  -type num|null         -default "nothing"
+    setdef options cap            -minversion 6  -validvalue formatCap           -type str              -default "butt"
+    setdef options join           -minversion 6  -validvalue formatJoin          -type str              -default "bevel"
+    setdef options miterLimit     -minversion 6  -validvalue {}                  -type num              -default 10
+    setdef options shadowBlur     -minversion 6  -validvalue {}                  -type num              -default 0
+    setdef options shadowColor    -minversion 6  -validvalue formatColor         -type str|null         -default "null"
+    setdef options shadowOffsetX  -minversion 6  -validvalue {}                  -type num              -default 0
+    setdef options shadowOffsetY  -minversion 6  -validvalue {}                  -type num              -default 0
+    setdef options opacity        -minversion 6  -validvalue {}                  -type num              -default 0.45
+    #...
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::matrixBody {value} {
+
+    if {![ticklecharts::keyDictExists "body" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options data      -minversion 6  -validvalue {}  -type list.o|null  -default [ticklecharts::matrixCBDataItem $d]
+    setdef options label     -minversion 6  -validvalue {}  -type dict|null    -default [ticklecharts::label $d]
+    setdef options itemStyle -minversion 6  -validvalue {}  -type dict|null    -default [ticklecharts::itemStyle $d]
+    setdef options silent    -minversion 6  -validvalue {}  -type bool|null    -default "nothing"
+    setdef options cursor    -minversion 6  -validvalue {}  -type str|null     -default "nothing"
+    setdef options z2        -minversion 6  -validvalue {}  -type num|null     -default "nothing"
+    #...
+
+    # remove key(s)...
+    set d [dict remove $d data label itemStyle]
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::matrixCorner {value} {
+
+    if {![ticklecharts::keyDictExists "corner" $value key]} {
+        return "nothing"
+    }
+
+    # Gets key value.
+    set d [ticklecharts::getValue $value $key]
+
+    setdef options data      -minversion 6  -validvalue {}  -type list.o|null  -default [ticklecharts::matrixCBDataItem $d]
+    setdef options label     -minversion 6  -validvalue {}  -type dict|null    -default [ticklecharts::label $d]
+    setdef options itemStyle -minversion 6  -validvalue {}  -type dict|null    -default [ticklecharts::itemStyle $d]
+    setdef options silent    -minversion 6  -validvalue {}  -type bool|null    -default "nothing"
+    setdef options cursor    -minversion 6  -validvalue {}  -type str|null     -default "nothing"
+    setdef options z2        -minversion 6  -validvalue {}  -type num|null     -default "nothing"
+    #...
+
+    # remove key(s)...
+    set d [dict remove $d data label itemStyle]
+
+    set options [merge $options $d]
+
+    return [new edict $options]
+}
+
+proc ticklecharts::matrixCBDataItem {value} {
+
+    if {![ticklecharts::keyDictExists "data" $value key]} {
+        return "nothing"
+    }
+
+    foreach item [dict get $value $key] {
+
+        if {[llength $item] % 2} ticklecharts::errorEvenArgs
+
+        setdef options coord       -minversion 6  -validvalue {}  -type list.d|null   -default "nothing"
+        setdef options value       -minversion 6  -validvalue {}  -type str|null      -default "nothing"
+        setdef options coordClamp  -minversion 6  -validvalue {}  -type bool|null     -default "nothing"
+        setdef options mergeCells  -minversion 6  -validvalue {}  -type bool|null     -default "nothing"
+        setdef options label       -minversion 6  -validvalue {}  -type dict|null     -default [ticklecharts::label $item]
+
+        set item [dict remove $item label]
+
+        lappend opts [merge $options $item]
+        set options {}
+
+    }
+
+    return [list {*}$opts]
 }

@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2024 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -188,39 +188,46 @@ proc ticklecharts::timelineOpts {value} {
     #
     # Returns dict options
 
-    setdef options -show              -minversion 5  -validvalue {}                      -type bool             -default "True"
-    setdef options -type              -minversion 5  -validvalue formatTimelineType      -type str              -default "slider"
-    setdef options -axisType          -minversion 5  -validvalue formatTimelineAxisType  -type str              -default "time"
-    setdef options -currentIndex      -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options -autoPlay          -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
-    setdef options -rewind            -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
-    setdef options -loop              -minversion 5  -validvalue {}                      -type bool             -default "True"
-    setdef options -playInterval      -minversion 5  -validvalue {}                      -type num              -default 1000
-    setdef options -realtime          -minversion 5  -validvalue {}                      -type bool             -default "True"
-    setdef options -replaceMerge      -minversion 5  -validvalue formatTimelineMerge     -type str|list.s|null  -default "nothing"
-    setdef options -controlPosition   -minversion 5  -validvalue formatTimelinePosition  -type str              -default "left"
-    setdef options -width             -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options -zlevel            -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options -z                 -minversion 5  -validvalue {}                      -type num              -default 2
-    setdef options -left              -minversion 5  -validvalue formatLeft              -type str|num|null     -default "nothing"
-    setdef options -top               -minversion 5  -validvalue formatTop               -type str|num|null     -default "nothing"
-    setdef options -right             -minversion 5  -validvalue formatRight             -type str|num|null     -default "nothing"
-    setdef options -bottom            -minversion 5  -validvalue formatBottom            -type str|num|null     -default "nothing"
-    setdef options -padding           -minversion 5  -validvalue {}                      -type num|list.n       -default 5
-    setdef options -orient            -minversion 5  -validvalue formatOrient            -type str              -default "horizontal"
-    setdef options -inverse           -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
-    setdef options -itemSymbol        -minversion 5  -validvalue formatItemSymbol        -type str|null         -default "emptyCircle"
-    setdef options -symbolSize        -minversion 5  -validvalue {}                      -type num|list.n       -default 10
-    setdef options -symbolRotate      -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
-    setdef options -symbolKeepAspect  -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
-    setdef options -symbolOffset      -minversion 5  -validvalue {}                      -type list.n|null      -default "nothing"
-    setdef options -lineStyle         -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::lineStyle $value]
-    setdef options -label             -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::label $value]
-    setdef options -itemStyle         -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::itemStyle $value]
-    setdef options -checkpointStyle   -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::checkPointStyle $value]
-    setdef options -controlStyle      -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::controlStyle $value]
-    setdef options -progress          -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::progress $value]
-    setdef options -emphasis          -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::emphasis $value]
+    setdef options -show                  -minversion 5  -validvalue {}                      -type bool             -default "True"
+    setdef options -type                  -minversion 5  -validvalue formatTimelineType      -type str              -default "slider"
+    setdef options -axisType              -minversion 5  -validvalue formatTimelineAxisType  -type str              -default "time"
+    setdef options -currentIndex          -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -autoPlay              -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
+    setdef options -rewind                -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
+    setdef options -loop                  -minversion 5  -validvalue {}                      -type bool             -default "True"
+    setdef options -playInterval          -minversion 5  -validvalue {}                      -type num              -default 1000
+    setdef options -realtime              -minversion 5  -validvalue {}                      -type bool             -default "True"
+    setdef options -replaceMerge          -minversion 5  -validvalue formatTimelineMerge     -type str|list.s|null  -default "nothing"
+    setdef options -controlPosition       -minversion 5  -validvalue formatTimelinePosition  -type str              -default "left"
+    setdef options -width                 -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -zlevel                -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -z                     -minversion 5  -validvalue {}                      -type num              -default 2
+    setdef options -left                  -minversion 5  -validvalue formatLeft              -type str|num|null     -default "nothing"
+    setdef options -top                   -minversion 5  -validvalue formatTop               -type str|num|null     -default "nothing"
+    setdef options -right                 -minversion 5  -validvalue formatRight             -type str|num|null     -default "nothing"
+    setdef options -bottom                -minversion 5  -validvalue formatBottom            -type str|num|null     -default "nothing"
+    setdef options -padding               -minversion 5  -validvalue {}                      -type num|list.n       -default 5
+    setdef options -orient                -minversion 5  -validvalue formatOrient            -type str              -default "horizontal"
+    setdef options -inverse               -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
+    setdef options -itemSymbol            -minversion 5  -validvalue formatItemSymbol        -type str|null         -default "emptyCircle"
+    setdef options -symbolSize            -minversion 5  -validvalue {}                      -type num|list.n       -default 10
+    setdef options -symbolRotate          -minversion 5  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -symbolKeepAspect      -minversion 5  -validvalue {}                      -type bool|null        -default "nothing"
+    setdef options -symbolOffset          -minversion 5  -validvalue {}                      -type list.n|null      -default "nothing"
+    setdef options -lineStyle             -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::lineStyle $value]
+    setdef options -label                 -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::label $value]
+    setdef options -itemStyle             -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::itemStyle $value]
+    setdef options -checkpointStyle       -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::checkPointStyle $value]
+    setdef options -controlStyle          -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::controlStyle $value]
+    setdef options -progress              -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::progress $value]
+    setdef options -emphasis              -minversion 5  -validvalue {}                      -type dict|null        -default [ticklecharts::emphasis $value]
+    setdef options -coordinateSystem      -minversion 6  -validvalue formatCSYS              -type str|null         -default "none"
+    setdef options -coordinateSystemUsage -minversion 6  -validvalue formatCSYSU             -type str|null         -default "box"
+    setdef options -coord                 -minversion 6  -validvalue {}                      -type num|list.d|null  -default "nothing"
+    setdef options -calendarIndex         -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -calendarId            -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -matrixIndex           -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
+    setdef options -matrixId              -minversion 6  -validvalue {}                      -type num|null         -default "nothing"
     #...
 
     # remove key(s)...

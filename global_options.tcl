@@ -821,47 +821,47 @@ proc ticklecharts::geo {value} {
     # Gets key value.
     set d [ticklecharts::getValue $value "-geo"]
 
-    setdef options id                           -minversion 5        -validvalue {}                     -type str|null       -default "nothing"
-    setdef options show                         -minversion 5        -validvalue {}                     -type bool           -default "True"
-    setdef options map                          -minversion 5        -validvalue {}                     -type str|null       -default "nothing"
-    setdef options roam                         -minversion 5        -validvalue formatRoam             -type str|bool       -default "True"
-    setdef options projection                   -minversion "5.3.0"  -validvalue {}                     -type dict|null      -default [ticklecharts::projection $d]
-    setdef options center                       -minversion 5        -validvalue {}                     -type list.n|null    -default "nothing"
-    setdef options aspectScale                  -minversion 5        -validvalue {}                     -type num|null       -default "nothing"
-    setdef options boundingCoords               -minversion 5        -validvalue {}                     -type list.n|null    -default "nothing"
-    setdef options zoom                         -minversion 5        -validvalue {}                     -type num            -default 1
-    setdef options scaleLimit                   -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::scaleLimit $d]
-    setdef options nameMap                      -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::nameMap $d]
-    setdef options nameProperty                 -minversion 5        -validvalue {}                     -type str|null       -default "nothing"
-    setdef options selectedMode                 -minversion 5        -validvalue formatSelectedMode     -type bool|str|null  -default "False"
-    setdef options label                        -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::label $d]
-    setdef options itemStyle                    -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::itemStyle $d]
-    setdef options emphasis                     -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::emphasis $d]
-    setdef options select                       -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::select $d]
-    setdef options blur                         -minversion "5.1.0"  -validvalue {}                     -type dict|null      -default [ticklecharts::blur $d]
-    setdef options zlevel                       -minversion 5        -validvalue {}                     -type num            -default 0
-    setdef options z                            -minversion 5        -validvalue {}                     -type num            -default 2
-    setdef options left                         -minversion 5        -validvalue formatLeft             -type num|str        -default "auto"
-    setdef options top                          -minversion 5        -validvalue formatTop              -type num|str        -default "auto"
-    setdef options right                        -minversion 5        -validvalue formatRight            -type num|str        -default "auto"
-    setdef options bottom                       -minversion 5        -validvalue formatBottom           -type num|str        -default "auto"
-    setdef options layoutCenter                 -minversion 5        -validvalue {}                     -type list.d|null    -default "nothing"
-    setdef options layoutSize                   -minversion 5        -validvalue {}                     -type num|str|null   -default "nothing"
-    setdef options regions                      -minversion 5        -validvalue {}                     -type list.o|null    -default [ticklecharts::regionsItem $d]
-    setdef options silent                       -minversion 5        -validvalue {}                     -type bool           -default "False"
-    setdef options tooltip                      -minversion 5        -validvalue {}                     -type dict|null      -default [ticklecharts::tooltip $d]
-    setdef options roamTrigger                  -minversion 6        -validvalue formatRoamTrigger      -type str            -default "selfRect"
-    setdef options preserveAspect               -minversion 6        -validvalue formatPreserveAspect   -type bool|str       -default "False"
-    setdef options preserveAspectAlign          -minversion 6        -validvalue formatPreserveAAlign   -type str            -default "center"
-    setdef options preserveAspectVerticalAlign  -minversion 6        -validvalue formatPreserveAVAlign  -type str            -default "middle"
-    setdef options clip                         -minversion 6        -validvalue {}                     -type bool           -default "False"
-    setdef options coordinateSystem             -minversion 6        -validvalue formatCSYS       -type str|null        -default "none"
-    setdef options coordinateSystemUsage        -minversion 6        -validvalue formatCSYSU      -type str|null        -default "box"
-    setdef options coord                        -minversion 6        -validvalue {}               -type num|list.d|null -default "nothing"
-    setdef options calendarIndex                -minversion 6        -validvalue {}               -type num|null        -default "nothing"
-    setdef options calendarId                   -minversion 6        -validvalue {}               -type num|null        -default "nothing"
-    setdef options matrixIndex                  -minversion 6        -validvalue {}               -type num|null        -default "nothing"
-    setdef options matrixId                     -minversion 6        -validvalue {}               -type num|null        -default "nothing"
+    setdef options id                           -minversion 5        -validvalue {}                     -type str|null        -default "nothing"
+    setdef options show                         -minversion 5        -validvalue {}                     -type bool            -default "True"
+    setdef options map                          -minversion 5        -validvalue {}                     -type str|null        -default "nothing"
+    setdef options roam                         -minversion 5        -validvalue formatRoam             -type str|bool        -default "True"
+    setdef options projection                   -minversion "5.3.0"  -validvalue {}                     -type dict|null       -default [ticklecharts::projection $d]
+    setdef options center                       -minversion 5        -validvalue {}                     -type list.n|null     -default "nothing"
+    setdef options aspectScale                  -minversion 5        -validvalue {}                     -type num|null        -default "nothing"
+    setdef options boundingCoords               -minversion 5        -validvalue {}                     -type list.n|null     -default "nothing"
+    setdef options zoom                         -minversion 5        -validvalue {}                     -type num             -default 1
+    setdef options scaleLimit                   -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::scaleLimit $d]
+    setdef options nameMap                      -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::nameMap $d]
+    setdef options nameProperty                 -minversion 5        -validvalue {}                     -type str|null        -default "nothing"
+    setdef options selectedMode                 -minversion 5        -validvalue formatSelectedMode     -type bool|str|null   -default "False"
+    setdef options label                        -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::label $d]
+    setdef options itemStyle                    -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::itemStyle $d]
+    setdef options emphasis                     -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::emphasis $d]
+    setdef options select                       -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::select $d]
+    setdef options blur                         -minversion "5.1.0"  -validvalue {}                     -type dict|null       -default [ticklecharts::blur $d]
+    setdef options zlevel                       -minversion 5        -validvalue {}                     -type num             -default 0
+    setdef options z                            -minversion 5        -validvalue {}                     -type num             -default 2
+    setdef options left                         -minversion 5        -validvalue formatLeft             -type num|str         -default "auto"
+    setdef options top                          -minversion 5        -validvalue formatTop              -type num|str         -default "auto"
+    setdef options right                        -minversion 5        -validvalue formatRight            -type num|str         -default "auto"
+    setdef options bottom                       -minversion 5        -validvalue formatBottom           -type num|str         -default "auto"
+    setdef options layoutCenter                 -minversion 5        -validvalue {}                     -type list.d|null     -default "nothing"
+    setdef options layoutSize                   -minversion 5        -validvalue {}                     -type num|str|null    -default "nothing"
+    setdef options regions                      -minversion 5        -validvalue {}                     -type list.o|null     -default [ticklecharts::regionsItem $d]
+    setdef options silent                       -minversion 5        -validvalue {}                     -type bool            -default "False"
+    setdef options tooltip                      -minversion 5        -validvalue {}                     -type dict|null       -default [ticklecharts::tooltip $d]
+    setdef options roamTrigger                  -minversion 6        -validvalue formatRoamTrigger      -type str             -default "selfRect"
+    setdef options preserveAspect               -minversion 6        -validvalue formatPreserveAspect   -type bool|str        -default "False"
+    setdef options preserveAspectAlign          -minversion 6        -validvalue formatPreserveAAlign   -type str             -default "center"
+    setdef options preserveAspectVerticalAlign  -minversion 6        -validvalue formatPreserveAVAlign  -type str             -default "middle"
+    setdef options clip                         -minversion 6        -validvalue {}                     -type bool            -default "False"
+    setdef options coordinateSystem             -minversion 6        -validvalue formatCSYS             -type str|null        -default "none"
+    setdef options coordinateSystemUsage        -minversion 6        -validvalue formatCSYSU            -type str|null        -default "box"
+    setdef options coord                        -minversion 6        -validvalue {}                     -type num|list.d|null -default "nothing"
+    setdef options calendarIndex                -minversion 6        -validvalue {}                     -type num|null        -default "nothing"
+    setdef options calendarId                   -minversion 6        -validvalue {}                     -type num|null        -default "nothing"
+    setdef options matrixIndex                  -minversion 6        -validvalue {}                     -type num|null        -default "nothing"
+    setdef options matrixId                     -minversion 6        -validvalue {}                     -type num|null        -default "nothing"
     #...
 
     # remove key(s)...
