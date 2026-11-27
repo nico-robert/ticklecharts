@@ -541,8 +541,11 @@ proc ticklecharts::track {properties} {
                 # https://echarts.apache.org/en/option.html#yAxis.offset
                 if {$value ni {nothing null}} {
                     set axis [lindex [split $keyP "."] 0]
-                    if {[dict exists $properties ${axis}.axisLine.onZero] &&
-                        [dict get $properties ${axis}.axisLine.onZero]} {
+                    if {
+                        [dict exists $properties ${axis}.axisLine.onZero] &&
+                        ([ticklecharts::typeOf [dict get $properties ${axis}.axisLine.onZero]] eq "bool") &&
+                        [dict get $properties ${axis}.axisLine.onZero]
+                    } {
                         puts stderr "warning(trace): Set '${axis}.axisLine.onZero' to\
                                      'False' to activate '$keyP' option."
                     }
