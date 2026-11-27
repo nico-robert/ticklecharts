@@ -214,6 +214,15 @@ proc ticklecharts::formatEcharts {formattype value key type} {
             }
         }
 
+        formatChordColor {
+            # possible values...
+            set validvalue {source target gradient}
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
         formatFontStyle {
             # possible values...
             set validvalue {normal italic oblique}
@@ -306,6 +315,11 @@ proc ticklecharts::formatEcharts {formattype value key type} {
         formatOrder {
             # possible values...
             set validvalue {seriesAsc seriesDesc valueAsc valueDesc}
+
+            switch -exact -- [ticklecharts::whichSeries? $nameproc] {
+                "lineSeries" {set validvalue {seriesAsc seriesDesc}}
+            }
+
             if {$value ni $validvalue} {
                 errorEFormat "'$value' should be '[eFormat $validvalue]'\
                     for this key: '$key' in '$nameproc' level procedure."
@@ -464,9 +478,9 @@ proc ticklecharts::formatEcharts {formattype value key type} {
             switch -exact -- [ticklecharts::whichSeries? $nameproc] {
                 "themeRiverSeries" {set validvalue "single"}
                 "parallelSeries"   {set validvalue "parallel"}
-                "graphSeries"      {append validvalue " calendar none"}
-                "pieSeries"        {append validvalue " calendar none gmap"}
-                "heatmapSeries"    {append validvalue " calendar gmap"}
+                "graphSeries"      {append validvalue " calendar none matrix"}
+                "pieSeries"        {append validvalue " calendar none gmap matrix"}
+                "heatmapSeries"    {append validvalue " calendar gmap matrix"}
                 "scatterSeries"    {append validvalue " calendar gmap"}
                 "linesSeries"      {set validvalue {cartesian2d gmap geo}}
                 "surfaceSeries"    -
@@ -474,7 +488,64 @@ proc ticklecharts::formatEcharts {formattype value key type} {
                 "lines3DSeries"    {set validvalue {geo3D globe}}
                 "scatter3DSeries"  -
                 "bar3DSeries"      {set validvalue {cartesian3D geo3D globe}}
+                "chordSeries"      {append validvalue " singleAxis none calendar matrix"}
+                "sankeySeries"     -
+                "funnelSeries"     -
+                "treeSeries"       -
+                "gaugeSeries"      -
+                "sunburstSeries"   -
+                "treemapSeries"    {set validvalue {none calendar matrix}}
             }
+
+            if {$nameproc in {
+                    title legend grid dataZoom visualMap toolBox
+                    geo parallel timelineOpts
+                }
+            } {
+                set validvalue {none calendar matrix}
+            }
+
+            if {$nameproc in {radarCoordinate}} {
+                set validvalue {none}
+            }
+
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatCSYSU {
+            # possible values...
+            set validvalue {data}
+
+            if {$nameproc in {
+                    title legend polar radarCoordinate dataZoom visualMap
+                    toolBox geo parallel timelineOpts
+                }
+            } {
+                set validvalue {box}
+            }
+
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatOBM {
+            # possible values...
+            set validvalue {auto none same}
+
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatOBC {
+            # possible values...
+            set validvalue {auto all axisLabel}
 
             if {$value ni $validvalue} {
                 errorEFormat "'$value' should be '[eFormat $validvalue]'\
@@ -733,6 +804,9 @@ proc ticklecharts::formatEcharts {formattype value key type} {
                     set validvalue {none self series adjacency}
                 }
             }
+            if {[ticklecharts::whichSeries? $nameproc] eq "chordSeries"} {
+                set validvalue {none self series}
+            }
             if {$value ni $validvalue} {
                 errorEFormat "'$value' should be '[eFormat $validvalue]'\
                     for this key: '$key' in '$nameproc' level procedure."
@@ -873,6 +947,14 @@ proc ticklecharts::formatEcharts {formattype value key type} {
             # possible values...
             if {$type eq "str"} {
                 set validvalue {radial tangential}
+
+                if {
+                    [ticklecharts::vCompare $echarts_version "6.0.0"] >= 0 && 
+                    [ticklecharts::whichSeries? $nameproc] eq "pieSeries"
+                } {
+                    set validvalue {radial tangential tangential-noflip}
+                }
+
                 if {$value ni $validvalue} {
                     errorEFormat "'$value' should be '[eFormat $validvalue]'\
                         for this key: '$key' in '$nameproc' level procedure."
@@ -1518,6 +1600,96 @@ proc ticklecharts::formatEcharts {formattype value key type} {
             # possible values...
             if {$type eq "str"} {
                 set validvalue {dataMax}
+                if {$value ni $validvalue} {
+                    errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                        for this key: '$key' in '$nameproc' level procedure."
+                }
+            }
+        }
+
+        formatOnZero {
+            # possible values...
+            if {$type eq "str"} {
+                set validvalue {auto}
+                if {$value ni $validvalue} {
+                    errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                        for this key: '$key' in '$nameproc' level procedure."
+                }
+            }
+        }
+
+        formatRoamTrigger {
+            # possible values...
+            set validvalue {selfRect global}
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatPreserveAspect {
+            # possible values...
+            if {$type eq "str"} {
+                set validvalue {contain cover}
+                if {$value ni $validvalue} {
+                    errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                        for this key: '$key' in '$nameproc' level procedure."
+                }
+            }
+        }
+
+        formatPreserveAAlign {
+            # possible values...
+            set validvalue {center left right}
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatPreserveAVAlign {
+            # possible values...
+            set validvalue {top bottom middle}
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatRelativeTo {
+            # possible values...
+            set validvalue {container coordinate}
+            if {$value ni $validvalue} {
+                errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                    for this key: '$key' in '$nameproc' level procedure."
+            }
+        }
+
+        formatXYPosition {
+            # possible values...
+            if {$type eq "str"} {
+                if {[string index $value end] ne "%"} {
+                errorEFormat "Invalid value '$value' (missing trailing '%')\
+                    for key '$key' in '$nameproc'."
+                }
+            }
+        }
+
+        formatLD {
+            # possible values...
+            if {$type eq "str"} {
+                set validvalue {solid dashed dotted}
+                if {$value ni $validvalue} {
+                    errorEFormat "'$value' should be '[eFormat $validvalue]'\
+                        for this key: '$key' in '$nameproc' level procedure."
+                }
+            }
+        }
+
+        formatTE {
+            # possible values...
+            if {$type eq "str"} {
+                set validvalue {line aera}
                 if {$value ni $validvalue} {
                     errorEFormat "'$value' should be '[eFormat $validvalue]'\
                         for this key: '$key' in '$nameproc' level procedure."
