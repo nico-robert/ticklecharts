@@ -125,6 +125,10 @@ oo::define ticklecharts::ehuddle {
                             lassign [split $vk "="] vtype _
                             switch -exact -- $vtype {
                                 "@LS"   {set h [huddle list {*}[join $vinfo]]}
+                                "@LD"   {
+                                    set listv [ticklecharts::ehuddleListInsert [list $vinfo]]
+                                    set h [format {HUDDLE {L {%s}}} $listv]
+                                }
                                 "@L"    {lappend subH [huddle create {*}[my set {*}$vinfo]]}
                                 "@D"    {lappend subH [huddle list [huddle create {*}[my set {*}$vinfo]]]}
                                 default {error "'@LJ' subtype '$vtype' not supported for '$keyvalue'."}
