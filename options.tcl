@@ -813,10 +813,9 @@ proc ticklecharts::dataWCItem {value key} {
 
 proc ticklecharts::richItem {value} {
 
-    # Both properties are supported.
-    set rkey [ticklecharts::itemKey {richitem richItem} $value]
-
-    if {$rkey eq ""} {return "nothing"}
+    if {![ticklecharts::keyDictExists "richItem" $value rkey]} {
+        return "nothing"
+    }
 
     foreach {key item} [dict get $value $rkey] {
 
@@ -2149,11 +2148,18 @@ proc ticklecharts::splitLine {value} {
         setdef options distance  -minversion 5  -validvalue {} -type num|null -default "nothing"
     }
 
-    if {[infoNameProc $levelP "xAxis.splitLine"] || [infoNameProc $levelP "radiusAxis.splitLine"] || [infoNameProc $levelP "angleAxis.splitLine"] ||
-        [infoNameProc $levelP "radarCoordinate.splitLine"] || [infoNameProc $levelP "singleAxis.splitLine"] || [infoNameProc $levelP "yAxis.splitLine"]
+    if {
+        [infoNameProc $levelP "xAxis.splitLine"] || 
+        [infoNameProc $levelP "radiusAxis.splitLine"] || 
+        [infoNameProc $levelP "angleAxis.splitLine"] ||
+        [infoNameProc $levelP "radarCoordinate.splitLine"] || 
+        [infoNameProc $levelP "singleAxis.splitLine"] || 
+        [infoNameProc $levelP "yAxis.splitLine"]
     } {
-        setdef options showMinLine   -minversion "5.6.0"  -validvalue {}  -type bool  -default "True"
-        setdef options showMaxLine   -minversion "5.6.0"  -validvalue {}  -type bool  -default "True"
+        setdef options showMinLine   -minversion "5.6.0"  -validvalue {}  -type bool             -default "True"
+        setdef options showMaxLine   -minversion "5.6.0"  -validvalue {}  -type bool             -default "True"
+        setdef options interval      -minversion 5        -validvalue {}  -type num|jsfunc|null  -default "nothing"
+        set options [dict remove $options onZero onZeroAxisIndex symbol symbolSize symbolOffset]
     }
 
     # remove key(s)...
@@ -2295,7 +2301,7 @@ proc ticklecharts::axisLine {value} {
     set d [ticklecharts::getValue $value $key]
 
     setdef options show            -minversion 5              -validvalue {}               -type bool.t          -trace no  -default $show
-    setdef options onZero          -minversion "5.0.0:6.1.0"  -validvalue formatOnZero     -type bool:str        -trace yes -default "True"
+    setdef options onZero          -minversion "5.0.0:6.1.0"  -validvalue formatOnZero     -type bool:bool|str   -trace yes -default "True"
     setdef options onZeroAxisIndex -minversion 5              -validvalue {}               -type num|null        -trace no  -default "nothing"
     setdef options symbol          -minversion 5              -validvalue formatItemSymbol -type str|list.s|null -trace no  -default "null"
     setdef options symbolSize      -minversion 5              -validvalue {}               -type list.n|null     -trace no  -default "nothing"
@@ -2645,12 +2651,13 @@ proc ticklecharts::axisLabel {value} {
     setdef options textShadowOffsetY    -minversion 5       -validvalue {}                      -type num                -default 0
     setdef options overflow             -minversion 5       -validvalue formatOverflow          -type str                -default "truncate"
     setdef options ellipsis             -minversion 5       -validvalue {}                      -type str                -default "..."
+    setdef options rich                 -minversion 5       -validvalue {}                      -type dict|struct|null   -default [ticklecharts::richItem $d]
     #...
 
     if {[ticklecharts::whichSeries? $levelP] eq "gaugeSeries"} {
         # add 'distance' property to series-gauge.axisLabel
-        setdef options rotate                 -minversion "5.4.0" -validvalue formatGaugeALrotate -type str|num  -default 0
-        setdef options distance               -minversion 5       -validvalue {}                  -type num|null -default "nothing"
+        setdef options rotate                 -minversion "5.4.0" -validvalue formatGaugeALrotate -type str|num   -default 0
+        setdef options distance               -minversion 5       -validvalue {}                  -type num|null  -default "nothing"
         setdef options richInheritPlainLabel  -minversion 6       -validvalue {}                  -type bool|null -default "nothing"
     }
 
@@ -2672,6 +2679,8 @@ proc ticklecharts::axisLabel {value} {
     } {
         setdef options richInheritPlainLabel  -minversion 6  -validvalue {}  -type bool|null  -trace no -default "nothing"
     }
+
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -2736,7 +2745,7 @@ proc ticklecharts::upperLabel {value} {
     #...
 
     # remove key(s) from dict value rich...
-    set d [dict remove $d richitem richItem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -2835,7 +2844,7 @@ proc ticklecharts::label {value} {
             setdef options richInheritPlainLabel -minversion 6  -validvalue {}              -type bool|null        -trace no  -default "nothing"
         }
         "lineSeries" - "barSeries"     - "scatterSeries" - "radarSeries" - "graphSeries" - "funnelSeries" - "pictorialBarSeries" -
-        "treeSeries" - "treemapSeries" - "heatmapSeries" - "mapSeries"   - "linesSeries" - "sankeySeries" -"themeRiverSeries" {
+        "treeSeries" - "treemapSeries" - "heatmapSeries" - "mapSeries"   - "linesSeries" - "sankeySeries" - "themeRiverSeries" {
             setdef options textMargin            -minversion 6  -validvalue {}  -type num|list.n|null  -trace no  -default "nothing"
             setdef options richInheritPlainLabel -minversion 6  -validvalue {}  -type bool|null        -trace no  -default "nothing"
         }
@@ -2846,7 +2855,7 @@ proc ticklecharts::label {value} {
     }
 
     # remove key(s) from dict value rich...
-    set d [dict remove $d richitem richItem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -3109,7 +3118,7 @@ proc ticklecharts::textStyle {value key} {
     }
 
     # remove key(s)...
-    set d [dict remove $d richItem richitem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -3180,7 +3189,7 @@ proc ticklecharts::nameTextStyle {value} {
     #...
 
     # remove key(s)...
-    set d [dict remove $d richItem richitem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -4559,7 +4568,7 @@ proc ticklecharts::detail {value} {
     #...
 
     # remove key(s)...
-    set d [dict remove $d richItem richitem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -4669,7 +4678,7 @@ proc ticklecharts::edgeLabel {value} {
     #...
 
     # remove key(s)...
-    set d [dict remove $d richItem richitem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -4847,7 +4856,7 @@ proc ticklecharts::selectorLabel {value} {
     #...
 
     # remove key(s)...
-    set d [dict remove $d richItem richitem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
@@ -4980,7 +4989,7 @@ proc ticklecharts::calendarLabel {value time} {
     #...
 
     # remove key(s) from dict value rich...
-    set d [dict remove $d richitem richItem]
+    set d [dict remove $d richItem]
 
     set options [merge $options $d]
 
