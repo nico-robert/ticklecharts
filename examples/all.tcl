@@ -45,6 +45,7 @@ set charts {
     scatter3D
     globe
     chord
+    matrix
 }
 
 set dir [file dirname [info script]]

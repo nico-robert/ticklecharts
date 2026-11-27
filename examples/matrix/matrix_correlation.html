@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Magic ticklEcharts...</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <div id="id_8668bc02aed5401cb5ee16342f052489" class="chart-container" style="width:900px; height:500px;"></div>
+    <script>
+      var chart_8668bc02aed5401cb5ee16342f052489 = echarts.init(document.getElementById("id_8668bc02aed5401cb5ee16342f052489"), null, {renderer: "canvas"});
+      var option_8668bc02aed5401cb5ee16342f052489 = {
+  "backgroundColor": "rgba(0,0,0,0)",
+  "color": [
+    "#5470c6",
+    "#91cc75",
+    "#fac858",
+    "#ee6666",
+    "#73c0de",
+    "#3ba272",
+    "#fc8452",
+    "#9a60b4",
+    "#ea7ccc"
+  ],
+  "animation": true,
+  "animationDuration": 1000,
+  "animationDurationUpdate": 500,
+  "animationEasing": "cubicInOut",
+  "animationEasingUpdate": "cubicInOut",
+  "animationThreshold": 2000,
+  "progressiveThreshold": 3000,
+  "tooltip": [{
+      "show": true,
+      "trigger": "item",
+      "showContent": true,
+      "alwaysShowContent": false,
+      "triggerOn": "mousemove|click",
+      "transitionDuration": 0.4,
+      "position": "top",
+      "padding": 5,
+      "order": "seriesAsc"
+    }],
+  "visualMap": [{
+      "type": "continuous",
+      "min": -1,
+      "max": 1,
+      "calculable": true,
+      "realtime": true,
+      "inverse": false,
+      "precision": 0,
+      "itemWidth": 20,
+      "itemHeight": 140,
+      "align": "auto",
+      "textGap": 10,
+      "show": true,
+      "dimension": 2,
+      "hoverLink": true,
+      "zlevel": 0,
+      "z": 4,
+      "left": "center",
+      "top": 5,
+      "right": "auto",
+      "bottom": "auto",
+      "orient": "horizontal",
+      "padding": 5,
+      "backgroundColor": "rgba(0,0,0,0)",
+      "borderColor": "#ccc",
+      "borderWidth": 0,
+      "handleSize": "120%",
+      "indicatorIcon": "circle",
+      "indicatorSize": "50%",
+      "coordinateSystem": "none",
+      "coordinateSystemUsage": "box"
+    }],
+  "matrix": {
+    "zlevel": 0,
+    "top": 80,
+    "width": "auto",
+    "height": "auto",
+    "x": {
+      "show": true,
+      "data": [
+        {"value": "X1"},
+        {"value": "X2"},
+        {"value": "X3"},
+        {"value": "X4"},
+        {"value": "X5"},
+        {"value": "X6"},
+        {"value": "X7"},
+        {"value": "X8"}
+      ]
+    },
+    "y": {
+      "show": true,
+      "data": [
+        {"value": "Y1"},
+        {"value": "Y2"},
+        {"value": "Y3"},
+        {"value": "Y4"},
+        {"value": "Y5"},
+        {"value": "Y6"},
+        {"value": "Y7"},
+        {"value": "Y8"}
+      ]
+    }
+  },
+  "series": [{
+      "type": "heatmap",
+      "name": "Punch Card",
+      "coordinateSystem": "matrix",
+      "pointSize": 20,
+      "blurSize": 20,
+      "progressive": 400,
+      "progressiveThreshold": 3000,
+      "label": {
+        "show": true,
+        "rotate": 0,
+        "formatter": (params) => params.value[2].toFixed(2),
+        "fontStyle": "normal",
+        "fontWeight": "normal",
+        "fontFamily": "sans-serif",
+        "fontSize": 12,
+        "lineHeight": 12,
+        "borderWidth": 0,
+        "borderType": "solid",
+        "borderDashOffset": 0,
+        "borderRadius": 2,
+        "shadowColor": "transparent",
+        "shadowBlur": 0,
+        "shadowOffsetX": 0,
+        "shadowOffsetY": 0,
+        "textBorderColor": null,
+        "textBorderWidth": 0,
+        "textBorderType": "solid",
+        "textBorderDashOffset": 0,
+        "textShadowColor": "transparent",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "overflow": "truncate",
+        "ellipsis": "..."
+      },
+      "data": [
+        [
+          "X1",
+          "Y1",
+          1
+        ],
+        [
+          "X2",
+          "Y1",
+          -0.01921165875122499
+        ],
+        [
+          "X2",
+          "Y2",
+          1
+        ],
+        [
+          "X3",
+          "Y1",
+          -0.8903486318375676
+        ],
+        [
+          "X3",
+          "Y2",
+          -0.08945529399879992
+        ],
+        [
+          "X3",
+          "Y3",
+          1
+        ],
+        [
+          "X4",
+          "Y1",
+          0.5248737621702597
+        ],
+        [
+          "X4",
+          "Y2",
+          -0.4466792044447172
+        ],
+        [
+          "X4",
+          "Y3",
+          0.6626108976372569
+        ],
+        [
+          "X4",
+          "Y4",
+          1
+        ],
+        [
+          "X5",
+          "Y1",
+          0.5013565893756955
+        ],
+        [
+          "X5",
+          "Y2",
+          0.3001976373140689
+        ],
+        [
+          "X5",
+          "Y3",
+          -0.5783096624437298
+        ],
+        [
+          "X5",
+          "Y4",
+          0.34950330823171116
+        ],
+        [
+          "X5",
+          "Y5",
+          1
+        ],
+        [
+          "X6",
+          "Y1",
+          0.10210145036787788
+        ],
+        [
+          "X6",
+          "Y2",
+          0.01907633292445743
+        ],
+        [
+          "X6",
+          "Y3",
+          0.6159274613558909
+        ],
+        [
+          "X6",
+          "Y4",
+          -0.10715699154285574
+        ],
+        [
+          "X6",
+          "Y5",
+          -0.9875568607764118
+        ],
+        [
+          "X6",
+          "Y6",
+          1
+        ],
+        [
+          "X7",
+          "Y1",
+          0.1318409308473769
+        ],
+        [
+          "X7",
+          "Y2",
+          -0.14947524813445068
+        ],
+        [
+          "X7",
+          "Y3",
+          -0.23049539571185385
+        ],
+        [
+          "X7",
+          "Y4",
+          0.06388427087286686
+        ],
+        [
+          "X7",
+          "Y5",
+          -0.29705943972666726
+        ],
+        [
+          "X7",
+          "Y6",
+          -0.6780034860959292
+        ],
+        [
+          "X7",
+          "Y7",
+          1
+        ],
+        [
+          "X8",
+          "Y1",
+          0.7954091857166072
+        ],
+        [
+          "X8",
+          "Y2",
+          0.44218433901769316
+        ],
+        [
+          "X8",
+          "Y3",
+          -0.20781412963187984
+        ],
+        [
+          "X8",
+          "Y4",
+          -0.7320767230037957
+        ],
+        [
+          "X8",
+          "Y5",
+          -0.013483524794449808
+        ],
+        [
+          "X8",
+          "Y6",
+          -0.6176012203179306
+        ],
+        [
+          "X8",
+          "Y7",
+          -0.023709883458777226
+        ],
+        [
+          "X8",
+          "Y8",
+          1
+        ]
+      ],
+      "zlevel": 0,
+      "z": 2,
+      "silent": false
+    }]
+};
+      chart_8668bc02aed5401cb5ee16342f052489.setOption(option_8668bc02aed5401cb5ee16342f052489);
+    </script>
+  </body>
+</html>
