@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>bar_with_axis_break</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <div id="id_1e3d60966aca4c4d8084875f6be8ad81" class="chart-container" style="width:900px; height:500px;"></div>
+    <script>
+      var chart_1e3d60966aca4c4d8084875f6be8ad81 = echarts.init(document.getElementById("id_1e3d60966aca4c4d8084875f6be8ad81"), null, {renderer: "canvas"});
+      var option_1e3d60966aca4c4d8084875f6be8ad81 = {
+  "backgroundColor": "rgba(0,0,0,0)",
+  "color": [
+    "#5470c6",
+    "#91cc75",
+    "#fac858",
+    "#ee6666",
+    "#73c0de",
+    "#3ba272",
+    "#fc8452",
+    "#9a60b4",
+    "#ea7ccc"
+  ],
+  "animation": true,
+  "animationDuration": 1000,
+  "animationDurationUpdate": 500,
+  "animationEasing": "cubicInOut",
+  "animationEasingUpdate": "cubicInOut",
+  "animationThreshold": 2000,
+  "progressiveThreshold": 3000,
+  "title": [{
+      "show": true,
+      "text": "Bar Chart with Axis Breaks",
+      "target": "blank",
+      "textStyle": {
+        "color": "#464646",
+        "fontStyle": "normal",
+        "fontFamily": "sans-serif",
+        "fontSize": 20,
+        "width": 100,
+        "height": 50,
+        "textBorderColor": null,
+        "textBorderWidth": 0,
+        "textBorderType": "solid",
+        "textBorderDashOffset": 0,
+        "textShadowColor": "transparent",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "overflow": null,
+        "ellipsis": "..."
+      },
+      "subtext": "Click the break area to expand it",
+      "subtarget": "blank",
+      "subtextStyle": {
+        "color": "#175ce5",
+        "fontStyle": "normal",
+        "fontWeight": "bold",
+        "fontFamily": "sans-serif",
+        "fontSize": 15,
+        "width": 100,
+        "height": 50,
+        "textBorderColor": null,
+        "textBorderWidth": 0,
+        "textBorderType": "solid",
+        "textBorderDashOffset": 0,
+        "textShadowColor": "transparent",
+        "textShadowBlur": 0,
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "overflow": null,
+        "ellipsis": "..."
+      },
+      "textAlign": null,
+      "textVerticalAlign": "auto",
+      "padding": 5,
+      "itemGap": 10,
+      "z": 2,
+      "left": "center",
+      "top": "auto",
+      "right": "auto",
+      "bottom": "auto",
+      "backgroundColor": "transparent",
+      "borderColor": "transparent",
+      "borderWidth": 1,
+      "borderRadius": 0,
+      "coordinateSystem": "none",
+      "coordinateSystemUsage": "box"
+    }],
+  "tooltip": [{
+      "show": true,
+      "trigger": "axis",
+      "axisPointer": {
+        "type": "shadow",
+        "axis": "auto",
+        "animation": true,
+        "animationThreshold": 2000,
+        "animationDuration": 1000,
+        "animationEasing": "cubicOut",
+        "animationDurationUpdate": 200,
+        "animationEasingUpdate": "exponentialOut"
+      },
+      "showContent": true,
+      "alwaysShowContent": false,
+      "triggerOn": "mousemove|click",
+      "transitionDuration": 0.4,
+      "padding": 5,
+      "order": "seriesAsc"
+    }],
+  "grid": [{
+      "top": 120,
+      "coordinateSystem": "none",
+      "coordinateSystemUsage": "box"
+    }],
+  "xAxis": [{
+      "show": true,
+      "type": "category",
+      "data": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "gridIndex": 0,
+      "position": "bottom",
+      "nameLocation": "end",
+      "nameGap": 15,
+      "nameRotate": 0,
+      "inverse": false,
+      "boundaryGap": true,
+      "scale": false,
+      "silent": false,
+      "triggerEvent": false,
+      "zlevel": 0,
+      "z": 0
+    }],
+  "yAxis": [{
+      "show": true,
+      "gridIndex": 0,
+      "position": "left",
+      "realtimeSort": true,
+      "sortSeriesIndex": 0,
+      "type": "value",
+      "nameLocation": "end",
+      "nameGap": 15,
+      "nameRotate": 0,
+      "inverse": false,
+      "boundaryGap": false,
+      "scale": false,
+      "silent": false,
+      "triggerEvent": false,
+      "zlevel": 0,
+      "z": 0,
+      "breaks": [
+        {
+          "start": 5000,
+          "end": 100000,
+          "gap": "1.5%"
+        },
+        {
+          "start": 105000,
+          "end": 3100000,
+          "gap": "1.5%"
+        }
+      ],
+      "breakArea": {
+        "show": true,
+        "itemStyle": {
+          "borderType": "solid",
+          "borderDashOffset": 0,
+          "borderCap": "butt",
+          "borderJoin": "bevel",
+          "opacity": 1
+        },
+        "zigzagZ": 200,
+        "expandOnClick": true
+      }
+    }],
+  "series": [
+    {
+      "type": "bar",
+      "name": "Data A",
+      "colorBy": "series",
+      "legendHoverLink": true,
+      "coordinateSystem": "cartesian2d",
+      "roundCap": false,
+      "showBackground": false,
+      "emphasis": {
+        "focus": "series",
+        "blurScope": "coordinateSystem"
+      },
+      "sampling": "max",
+      "cursor": "pointer",
+      "barMinWidth": null,
+      "barCategoryGap": "20%",
+      "large": false,
+      "largeThreshold": 400,
+      "data": [
+        1500,
+        2032,
+        2001,
+        3154,
+        2190,
+        4330,
+        2410
+      ],
+      "zlevel": 0,
+      "z": 2,
+      "silent": false,
+      "coordinateSystemUsage": "data",
+      "stackOrder": "seriesAsc"
+    },
+    {
+      "type": "bar",
+      "name": "Data B",
+      "colorBy": "series",
+      "legendHoverLink": true,
+      "coordinateSystem": "cartesian2d",
+      "roundCap": false,
+      "showBackground": false,
+      "emphasis": {
+        "focus": "series",
+        "blurScope": "coordinateSystem"
+      },
+      "sampling": "max",
+      "cursor": "pointer",
+      "barMinWidth": null,
+      "barCategoryGap": "20%",
+      "large": false,
+      "largeThreshold": 400,
+      "data": [
+        1200,
+        1320,
+        1010,
+        1340,
+        900,
+        2300,
+        2100
+      ],
+      "zlevel": 0,
+      "z": 2,
+      "silent": false,
+      "coordinateSystemUsage": "data",
+      "stackOrder": "seriesAsc"
+    },
+    {
+      "type": "bar",
+      "name": "Data C",
+      "colorBy": "series",
+      "legendHoverLink": true,
+      "coordinateSystem": "cartesian2d",
+      "roundCap": false,
+      "showBackground": false,
+      "emphasis": {
+        "focus": "series",
+        "blurScope": "coordinateSystem"
+      },
+      "sampling": "max",
+      "cursor": "pointer",
+      "barMinWidth": null,
+      "barCategoryGap": "20%",
+      "large": false,
+      "largeThreshold": 400,
+      "data": [
+        103200,
+        100320,
+        103010,
+        102340,
+        103900,
+        103300,
+        103200
+      ],
+      "zlevel": 0,
+      "z": 2,
+      "silent": false,
+      "coordinateSystemUsage": "data",
+      "stackOrder": "seriesAsc"
+    },
+    {
+      "type": "bar",
+      "name": "Data D",
+      "colorBy": "series",
+      "legendHoverLink": true,
+      "coordinateSystem": "cartesian2d",
+      "roundCap": false,
+      "showBackground": false,
+      "emphasis": {
+        "focus": "series",
+        "blurScope": "coordinateSystem"
+      },
+      "sampling": "max",
+      "cursor": "pointer",
+      "barMinWidth": null,
+      "barCategoryGap": "20%",
+      "large": false,
+      "largeThreshold": 400,
+      "data": [
+        3106212,
+        3102118,
+        3102643,
+        3104631,
+        3106679,
+        3100130,
+        3107022
+      ],
+      "zlevel": 0,
+      "z": 2,
+      "silent": false,
+      "coordinateSystemUsage": "data",
+      "stackOrder": "seriesAsc"
+    }
+  ]
+};
+      chart_1e3d60966aca4c4d8084875f6be8ad81.setOption(option_1e3d60966aca4c4d8084875f6be8ad81);
+    </script>
+  </body>
+</html>
