@@ -222,7 +222,7 @@ oo::define ticklecharts::Gridlayout {
                     }
 
                     # Replace 'center' property if exists by the one in args if exists.
-                    if {[dict get $opts @S=type] in {pie sunburst gauge}} {
+                    if {[dict get $opts @S=type] in {pie sunburst gauge chord}} {
                         if {[dict exists $argsopts "center"]} {
                             set center [dict get $argsopts "center"]
                             switch -exact -- [ticklecharts::typeOf $center] {
@@ -361,23 +361,6 @@ oo::define ticklecharts::Gridlayout {
             error "'Radar' property should not be added first."
         }
 
-        # Check if pie, sunburst, themeriver, sankey series exists
-        # in first place error if yes, not possible.
-        if {[dict exists $_options @D=series @S=type]} {
-            if {!$_indexchart2D} {
-                set series [dict get $_options @D=series @S=type]
-                if {
-                    $series in {
-                        pie sunburst themeRiver sankey gauge 
-                        wordCloud treemap map lines
-                    }
-                } {
-                    error "'$series' in Gridlayout class should not\
-                           be added first."
-                }
-            }
-        }
-
         return {}
     }
 
@@ -393,6 +376,43 @@ oo::define ticklecharts::Gridlayout {
         } {
             error "Several 'tooltips' are not supported\
                    with a version lower than '5.3.0'."
+        }
+
+        # Check if pie, sunburst, themeriver, sankey... series exists in first place.
+        # For not raise an error, the other series should include in typeseries.
+        set pos -1
+        set dictseries {}
+        set typeseries {
+            pie sunburst themeRiver sankey gauge 
+            wordCloud treemap map lines chord
+        }
+        foreach c [my getCharts "2D"] {
+            set s {} ; incr pos
+            foreach index [lsearch -all -exact [$c options] "@D=series"] {
+                set d [lrange [$c options] $index $index+1]
+                if {[dict exists $d @D=series @S=type]} {
+                    lappend s [dict get $d @D=series @S=type]
+                    dict set dictseries $pos [lsort -unique $s]
+                }
+            }
+        }
+        if {[dict exists $dictseries 0]} {
+            set has_series {}
+            foreach series [dict get $dictseries 0] {
+                if {$series in $typeseries} {set has_series $series ; break}
+            }
+            if {$has_series ne ""} {
+                foreach {key value} $dictseries {
+                    if {$key > 0} {
+                        foreach s $value {
+                            if {$s ni $typeseries} {
+                                error "'$has_series' series should\
+                                       not be added first."
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         # Insert or not global options in the top of list.
