@@ -415,15 +415,21 @@ proc ticklecharts::track {properties} {
             }
             "barSeries(*).data"  -
             "lineSeries(*).data" {
-                if {$value ne ""} {
+                if {$value ne "" && [llength $value] > 1} {
+                    lassign [split $keyP "."] series _
                     foreach axis {xAxis yAxis} {
-                        foreach {k info} [dict filter $properties key ${axis}(*).data] {
-                            if {($info ne "nothing") && [llength $value] > 1} {
-                                return -code error "'$keyP' is defined as \[\[X, Y] \[...]], data\
-                                    '$axis.data' property should not exist."
-                            }
+                        # Axis used by this series (0 by default).
+                        set idx 0
+                        set ikey $series.${axis}Index
+                        if {[dict exists $properties $ikey] && [dict get $properties $ikey] ni {nothing null}} {
+                            set idx [dict get $properties $ikey]
                         }
-                    }                    
+                        set akey ${axis}($idx).data
+                        if {[dict exists $properties $akey] && [dict get $properties $akey] ne "nothing"} {
+                            return -code error "'$keyP' is defined as \[\[X, Y] \[...]], data\
+                                '$akey' property should not exist."
+                        }
+                    }
                 }
             }
             "xAxis(*).data" -
