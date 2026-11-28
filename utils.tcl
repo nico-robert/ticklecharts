@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -1263,13 +1263,48 @@ proc ticklecharts::infoErrorProc {body k itemList} {
     return $msg
 }
 
+proc ticklecharts::isV6? {version} {
+    # Checks if an ECharts version is 6.0.0 or higher.
+    #
+    # version - version number.
+    #
+    # Returns true if 'version' is greater than or 
+    # equal to '6.0.0', otherwise false.
+    return [expr {[ticklecharts::vCompare $version "6.0.0"] >= 0}]
+}
+
+proc ticklecharts::forceThemeKey? {} {
+    # Checks if the theme key (e.g. 'itemStyle') must be forced
+    # in the generated options.
+    #
+    # Returns 1 if the key must be forced, otherwise 0.
+    # Raises an error if the theme is 'custom' with ECharts v5.x.x.
+    variable theme
+    variable echarts_version
+
+    set v6 [ticklecharts::isV6? $echarts_version]
+
+    if {!$v6 && $theme eq "custom"} {
+        error "With ECharts v5.x.x, theme should be 'v5'\
+              (or a built-in theme), not 'custom'."
+    }
+
+    # Native look : 'custom' on v6, 'v5' on v5. Nothing to force.
+    if {$theme eq "custom" || (!$v6 && $theme eq "v5")} {
+        return 0
+    }
+
+    return 1
+}
+
 proc ticklecharts::errorKeyArgs {property value} {
-    # Error key item.
+    # Raises an error when a required key is missing
+    # in an item property (e.g. 'coord' in a 'markPointItem').
     #
-    # property - name key
-    # value    - name
+    # property - name of the item property.
+    # value    - name of the missing key.
     #
-    # Raise an error.
+    # # Returns nothing (always raises an error).
     set level  [uplevel 1 {info level}]
     set levelP [ticklecharts::getLevelProperties $level]
 
