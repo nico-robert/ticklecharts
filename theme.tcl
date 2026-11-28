@@ -24,8 +24,7 @@ proc ticklecharts::setTheme {value} {
             set contrastColor   "#B9B8CE"
             set backgroundColor "#100C2A"
             set colorPalette    [list {#4992ff #7cffb2 #fddd60 #ff6e76 #58d9f9 #05c091 #ff8a45 #8d48e3 #dd79ff}]
-            
-            dict set opts_theme darkMode                                        "True"
+
             dict set opts_theme color                                           $colorPalette
             dict set opts_theme backgroundColor                                 $backgroundColor
                                                        
@@ -155,7 +154,6 @@ proc ticklecharts::setTheme {value} {
             set backgroundColor "rgba(254,248,239,1)"
             set colorPalette    [list {#d87c7c #919e8b #d7ab82 #6e7074 #61a0a8 #efa18d #787464 #cc7e63 #724e58 #4b565b}]
 
-            dict set opts_theme darkMode                                        "nothing"
             dict set opts_theme color                                           $colorPalette
             dict set opts_theme backgroundColor                                 $backgroundColor
                                                        
@@ -285,7 +283,6 @@ proc ticklecharts::setTheme {value} {
             set backgroundColor "rgba(0,0,0,0)"
             set colorPalette    [list {#516b91 #59c4e6 #edafda #93b7e3 #a5e7f0 #cbb0e3}]
 
-            dict set opts_theme darkMode                                        "nothing"
             dict set opts_theme color                                           $colorPalette
             dict set opts_theme backgroundColor                                 $backgroundColor
                                                        
@@ -415,7 +412,6 @@ proc ticklecharts::setTheme {value} {
             set backgroundColor "rgba(255,255,255,0)"
             set colorPalette    [list {#4ea397 #22c3aa #7bd9a5 #d0648a #f58db2 #f2b3c9}]
 
-            dict set opts_theme darkMode                                        "nothing"
             dict set opts_theme color                                           $colorPalette
             dict set opts_theme backgroundColor                                 $backgroundColor
                                                        
@@ -545,7 +541,6 @@ proc ticklecharts::setTheme {value} {
             set backgroundColor "rgba(0,0,0,0)"
             set colorPalette    [list {#5470c6 #91cc75 #fac858 #ee6666 #73c0de #3ba272 #fc8452 #9a60b4 #ea7ccc}]
 
-            dict set opts_theme darkMode                                        "nothing"
             dict set opts_theme color                                           $colorPalette
             dict set opts_theme backgroundColor                                 $backgroundColor
                                                        
@@ -675,7 +670,6 @@ proc ticklecharts::setTheme {value} {
             set backgroundColor "rgba(0,0,0,0)"
             set colorPalette    [list {#5070dd #b6d634 #505372 #ff994d #0ca8df #ffd10a #fb628b #785db0 #3fbe95}]
 
-            dict set opts_theme darkMode                                        "nothing"
             dict set opts_theme color                                           $colorPalette
             dict set opts_theme backgroundColor                                 $backgroundColor
                                                        
