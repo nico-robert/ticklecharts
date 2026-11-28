@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 # ticklEcharts - Tcl wrapper around Apache ECharts. (https://echarts.apache.org/en/index.html)
 
@@ -269,7 +269,7 @@ namespace eval ticklecharts {
     variable htmlstdout      "True"
     variable minProperties   "False"
     variable checkURL        "False" ; # Checks if a URL exists.
-    variable htmltemplate    [file join $edir html template.html]
+    variable htmltemplate    [file join $edir template template.tmpl]
     variable escript         "https://cdn.jsdelivr.net/npm/echarts@${echarts_version}/dist/echarts.min.js"
     variable eGLscript       "https://cdn.jsdelivr.net/npm/echarts-gl@${gl_version}/dist/echarts-gl.min.js"
     variable wcscript        "https://cdn.jsdelivr.net/npm/echarts-wordcloud@${wc_version}/dist/echarts-wordcloud.min.js"

@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2024 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 
 # Credit to Stefan Sobernig (https://github.com/mrcalvin) :
@@ -15,7 +15,7 @@ if {[info commands ::jupyter::html] ne ""} {
     namespace eval ticklecharts {
         set minProperties "True" ; # To gain speed
         set htmltemplate [readHTMLTemplate \
-                         [file join $edir html jupyter_template.html]]
+                         [file join $edir template jupyter_template.tmpl]]
     }
 
     # Define a new method 'RenderJupyter' for
