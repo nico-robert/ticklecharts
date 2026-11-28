@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 proc ticklecharts::traceEchartsVersion {minversion baseversion args} {
@@ -10,7 +10,7 @@ proc ticklecharts::traceEchartsVersion {minversion baseversion args} {
     #
     # Returns nothing.
     variable escript ; variable echarts_version
-    variable checkURL
+    variable checkURL ; variable theme
 
     # Minimum Echarts version.
     if {[ticklecharts::vCompare $minversion $echarts_version] == 1} {
@@ -27,6 +27,15 @@ proc ticklecharts::traceEchartsVersion {minversion baseversion args} {
                     If no pattern matches, the script path is left unchanged\
                     and the 'echarts_version' variable is set to base version"
         set echarts_version $baseversion
+    }
+
+    # Changes the theme if Echarts version is less 
+    # than 6.0.0 and theme is 'custom'.
+    if {
+        [ticklecharts::vCompare $echarts_version "6.0.0"] < 0 && 
+        $theme eq "custom"
+    } {
+        set theme "v5"
     }
 
     # Verify if a URL exists.
@@ -177,10 +186,20 @@ proc ticklecharts::readEchartsVersion {minversion baseversion args} {
     # args         - list command
     #
     # Returns nothing.
+    variable theme
+
     if {[ticklecharts::vCompare $minversion $baseversion] == 1} {
         error "The minimum version for '[lindex $args 0]' must be equal\
                to or greater to '$minversion', currently the variable\
                is equal to '$baseversion'"
+    }
+
+    if {
+        [ticklecharts::vCompare $baseversion "6.0.0"] < 0 &&
+        [lindex $args 0] eq "echarts_version" &&
+        $theme eq "custom"
+    } {
+        set theme "v5"
     }
 
     # Remove trace.
