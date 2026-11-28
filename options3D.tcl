@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2024 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -195,7 +195,7 @@ proc ticklecharts::axisLine3D {value} {
     set minP $minProperties
 
     if {![ticklecharts::keyDictExists "axisLine" $value key]} {
-        if {$theme ne "custom" && ![string match "*Item.*" $levelP]} {
+        if {[ticklecharts::forceThemeKey?] && ![string match "*Item.*" $levelP]} {
             set minProperties 1 ; set key "axisLine"
             dict set value $key {dummy null}
         } else {
@@ -243,7 +243,7 @@ proc ticklecharts::lineStyle3D {value} {
     set minP $minProperties
 
     if {![ticklecharts::keyDictExists "lineStyle" $value key]} {
-        if {$theme ne "custom" && ![string match "*Item.*" $levelP]} {
+        if {[ticklecharts::forceThemeKey?] && ![string match "*Item.*" $levelP]} {
             set minProperties 1 ; set key "lineStyle"
             dict set value $key {dummy null}
         } else {
@@ -314,7 +314,7 @@ proc ticklecharts::textStyle3D {value key} {
     set minP $minProperties
 
     if {![dict exists $value $key]} {
-        if {$theme ne "custom" && ![string match "*Item.*" $levelP]} {
+        if {[ticklecharts::forceThemeKey?] && ![string match "*Item.*" $levelP]} {
             set minProperties 1
             dict set value $key {dummy null}
         } else {
@@ -359,7 +359,7 @@ proc ticklecharts::axisTick3D {value} {
     set minP $minProperties
 
     if {![ticklecharts::keyDictExists "axisTick" $value key]} {
-        if {$theme ne "custom" && ![string match "*Item.*" $levelP]} {
+        if {[ticklecharts::forceThemeKey?] && ![string match "*Item.*" $levelP]} {
             set minProperties 1 ; set key "axisTick"
             dict set value $key {dummy null}
         } else {
@@ -408,7 +408,7 @@ proc ticklecharts::splitLine3D {value} {
     set minP $minProperties
 
     if {![ticklecharts::keyDictExists "splitLine" $value key]} {
-        if {$theme ne "custom" && ![string match "*Item.*" $levelP]} {
+        if {[ticklecharts::forceThemeKey?] && ![string match "*Item.*" $levelP]} {
             set minProperties 1 ; set key "splitLine"
             dict set value $key {dummy null}
         } else {
@@ -477,7 +477,7 @@ proc ticklecharts::itemStyle3D {value} {
     set minP $minProperties
 
     if {![ticklecharts::keyDictExists "itemStyle" $value key]} {
-        if {$theme ne "custom" && ![string match "*Item.*" $levelP]} {
+        if {[ticklecharts::forceThemeKey?] && ![string match "*Item.*" $levelP]} {
             set minProperties 1 ; set key "itemStyle"
             dict set value $key {dummy null}
         } else {
