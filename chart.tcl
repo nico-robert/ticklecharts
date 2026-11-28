@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -349,7 +349,7 @@ oo::define ticklecharts::chart {
         # Save variable.
         set _jschartvar [lindex [dict get $opts -jschartvar] 0]
 
-        set newhtml [ticklecharts::htmlMap [my get] $template $opts]
+        set newhtml [ticklecharts::htmlMap [my get] $template $opts [my options]]
 
         # Replaces json data in and return HTML.
         return [string map [list %json% $json] [join $newhtml "\n"]]
