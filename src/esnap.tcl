@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {
@@ -144,7 +144,7 @@ foreach class {
                             });
                         }
                     } catch(e) {
-                        throw new Error('Unexpected error: ' + e.message);
+                        throw new Error('Unexpected error: ' + e.name + ': ' + e.message);
                     }
                 }]
                 
@@ -240,7 +240,9 @@ foreach class {
                         [string match "*CVDisplayLinkCreateWithCGDisplay failed*" $line] ||
                         [string match "*TASK_CATEGORY_POLICY*" $line] ||
                         [string match "*TASK_SUPPRESSION_POLICY*" $line] ||
-                        [string match "*kAccountProviderFetchError*" $line]
+                        [string match "*kAccountProviderFetchError*" $line] ||
+                        [string match "*fallback_task_provider*" $line] ||
+                        [string match "*edge_elevation_service*" $line]
                     } {
                         if {$::ticklecharts::snapdebug} {
                             puts stdout "Browser warning (ignored): \
