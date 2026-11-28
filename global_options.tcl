@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -12,8 +12,16 @@ proc ticklecharts::globalOptions {value} {
 
     if {[llength $value] % 2} ticklecharts::errorEvenArgs
 
-    setdef options -darkMode                -minversion 5  -validvalue {}            -type bool.t|null               -trace no   -default [echartsOptsTheme darkMode]
-    setdef options -backgroundColor         -minversion 5  -validvalue formatColor   -type str.t|jsfunc|e.color|null -trace no   -default [echartsOptsTheme backgroundColor]
+    set backgroundColor [echartsOptsTheme backgroundColor]
+    if {[dict exists $value "-darkMode"]} {
+        set dm [dict get $value "-darkMode"]
+        if {([ticklecharts::typeOf $dm] eq "bool") && $dm} {
+            set backgroundColor "null"
+        }
+    }
+
+    setdef options -darkMode                -minversion 5  -validvalue {}            -type bool.t|null               -trace no   -default "nothing"
+    setdef options -backgroundColor         -minversion 5  -validvalue formatColor   -type str.t|jsfunc|e.color|null -trace no   -default $backgroundColor
     setdef options -color                   -minversion 5  -validvalue formatColor   -type list.st|e.color|null      -trace no   -default [echartsOptsTheme color]
     setdef options -animation               -minversion 5  -validvalue {}            -type bool|null                 -trace yes  -default "True"
     setdef options -animationDuration       -minversion 5  -validvalue {}            -type num|null                  -trace no   -default 1000
