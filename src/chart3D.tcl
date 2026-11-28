@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2024 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -364,7 +364,5 @@ oo::define ticklecharts::chart3D {
     }
 
     # export of methods
-    export AddLine3DSeries AddBar3DSeries AddSurfaceSeries AddScatter3DSeries AddLines3DSeries \
-           Xaxis3D Yaxis3D Zaxis3D SetOptions Render Add AddJSON
-
+    export Xaxis3D Yaxis3D Zaxis3D SetOptions Render Add AddJSON
 }

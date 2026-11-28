@@ -1287,9 +1287,6 @@ oo::define ticklecharts::chart {
     }
 
     # export of methods
-    export AddBarSeries AddLineSeries AddPieSeries AddFunnelSeries AddRadarSeries AddScatterSeries \
-           AddHeatmapSeries AddGraphic AddSunburstSeries AddTreeSeries AddThemeRiverSeries AddSankeySeries \
-           Xaxis Yaxis RadiusAxis RadarCoordinate AngleAxis SetOptions SingleAxis Render AddPictorialBarSeries \
-           AddCandlestickSeries AddParallelSeries ParallelAxis AddGaugeSeries AddGraphSeries AddWordCloudSeries \
-           AddBoxPlotSeries AddTreeMapSeries AddMapSeries AddLinesSeries AddChordSeries Add AddJSON
+    export Xaxis Yaxis RadiusAxis RadarCoordinate AngleAxis \
+           SetOptions SingleAxis Render ParallelAxis Add AddJSON
 }
