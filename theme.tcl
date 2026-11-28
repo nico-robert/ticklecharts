@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2023 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -541,7 +541,7 @@ proc ticklecharts::setTheme {value} {
             }
         }
 
-        custom {
+        v5 {
             set backgroundColor "rgba(0,0,0,0)"
             set colorPalette    [list {#5470c6 #91cc75 #fac858 #ee6666 #73c0de #3ba272 #fc8452 #9a60b4 #ea7ccc}]
 
@@ -666,6 +666,136 @@ proc ticklecharts::setTheme {value} {
                 dict set opts_theme ${axis}.splitLine.lineStyle.color       "#E0E6F1"
                 dict set opts_theme ${axis}.splitLine.lineStyle.width       1
                 dict set opts_theme ${axis}.splitArea.areaStyle.color       [list {rgba(250,250,250,0.2) rgba(210,219,238,0.2)}]
+                dict set opts_theme ${axis}.minorSplitLine.lineStyle.color  "nothing"
+                dict set opts_theme ${axis}.minorSplitLine.lineStyle.width  1
+            }
+        }
+
+        custom {
+            set backgroundColor "rgba(0,0,0,0)"
+            set colorPalette    [list {#5070dd #b6d634 #505372 #ff994d #0ca8df #ffd10a #fb628b #785db0 #3fbe95}]
+
+            dict set opts_theme darkMode                                        "nothing"
+            dict set opts_theme color                                           $colorPalette
+            dict set opts_theme backgroundColor                                 $backgroundColor
+                                                       
+            dict set opts_theme tooltip.axisPointer.lineStyle.color             "nothing"
+            dict set opts_theme tooltip.axisPointer.crossStyle.color            "nothing"
+            dict set opts_theme tooltip.axisPointer.label.color                 "nothing"
+
+            dict set opts_theme axisPointerGlobal.lineStyle.color               "nothing"
+            dict set opts_theme axisPointerGlobal.crossStyle.color              "nothing"
+            dict set opts_theme axisPointerGlobal.label.color                   "nothing"
+                                                                                                                                                                
+            dict set opts_theme legend.textStyle.color                          "#333"
+            dict set opts_theme legend.textStyle.fontSize                       "nothing"
+            dict set opts_theme legend.textStyle.fontWeight                     "nothing"
+            
+            dict set opts_theme textStyle.color                                 "nothing"
+                                                                                
+            dict set opts_theme title.textStyle.color                           "#464646"
+            dict set opts_theme title.textStyle.fontSize                        "nothing"
+            dict set opts_theme title.textStyle.fontWeight                      "nothing"
+            dict set opts_theme title.subtextStyle.color                        "#6E7079"
+            dict set opts_theme title.subtextStyle.fontSize                     "nothing"
+            dict set opts_theme title.subtextStyle.fontWeight                   "nothing"
+                                                                                
+            dict set opts_theme toolbox.iconStyle.borderColor                   "#666"
+                                                                                                                                        
+            dict set opts_theme dataZoom.borderColor                            "#ddd"
+            dict set opts_theme dataZoom.backgroundColor                        "rgba(47,69,84,0)"
+            dict set opts_theme dataZoom.textStyle.color                        "nothing"
+            dict set opts_theme dataZoom.textStyle.fontSize                     "nothing"
+            dict set opts_theme dataZoom.textStyle.fontWeight                   "nothing"
+            dict set opts_theme dataZoom.brushStyle.color                       "nothing"
+            dict set opts_theme dataZoom.handleStyle.color                      "nothing"
+            dict set opts_theme dataZoom.handleStyle.borderColor                "nothing"
+            dict set opts_theme dataZoom.moveHandleStyle.color                  "nothing"
+            dict set opts_theme dataZoom.moveHandleStyle.opacity                "nothing"
+            dict set opts_theme dataZoom.fillerColor                            "nothing"
+            dict set opts_theme dataZoom.emphasis.handleStyle.borderColor       "nothing"
+            dict set opts_theme dataZoom.emphasis.handleStyle.color             "nothing"
+            dict set opts_theme dataZoom.emphasis.moveHandleStyle.color         "nothing"
+            dict set opts_theme dataZoom.emphasis.moveHandleStyle.opacity       "nothing"
+            dict set opts_theme dataZoom.dataBackground.lineStyle.color         "nothing"
+            dict set opts_theme dataZoom.dataBackground.lineStyle.width         "nothing"
+            dict set opts_theme dataZoom.dataBackground.areaStyle.color         "nothing"
+            dict set opts_theme dataZoom.selectedDataBackground.lineStyle.color "nothing"
+            dict set opts_theme dataZoom.selectedDataBackground.areaStyle.color "nothing"
+            
+            dict set opts_theme visualMap.textStyle.color                       "nothing"
+            dict set opts_theme visualMap.textStyle.fontSize                    "nothing"
+            dict set opts_theme visualMap.textStyle.fontWeight                  "nothing"
+            
+            dict set opts_theme timelineOpts.itemStyle.color                    "nothing"
+            dict set opts_theme timelineOpts.lineStyle.color                    "#DAE1F5"
+            dict set opts_theme timelineOpts.label.color                        "#A4B1D7"
+            dict set opts_theme timelineOpts.controlStyle.color                 "#A4B1D7"
+            dict set opts_theme timelineOpts.controlStyle.borderColor           "#A4B1D7"
+            dict set opts_theme timelineOpts.checkPointStyle.color              "#316bf3"
+            dict set opts_theme timelineOpts.checkPointStyle.borderColor        "#ffffff"
+            dict set opts_theme timelineOpts.progress.label.color               "nothing"
+            dict set opts_theme timelineOpts.progress.itemStyle.color           "nothing"
+            dict set opts_theme timelineOpts.progress.lineStyle.color           "nothing"
+            
+            dict set opts_theme calendar.itemStyle.color                        "nothing"
+            dict set opts_theme calendar.dayLabel.color                         "nothing"
+            dict set opts_theme calendar.monthLabel.color                       "nothing"
+            dict set opts_theme calendar.yearLabel.color                        "nothing"
+            
+            dict set opts_theme lineSeries.symbol                               "emptyCircle"
+            dict set opts_theme lineSeries.symbolSize                           3
+            dict set opts_theme lineSeries.smooth                               "False"
+
+            dict set opts_theme graphSeries.color                               "#aaa"
+
+            dict set opts_theme gaugeSeries.title.color                         "nothing"
+            dict set opts_theme gaugeSeries.axisTick.show                       "True"
+
+            dict set opts_theme candlestickSeries.itemStyle.color               "nothing"
+            dict set opts_theme candlestickSeries.itemStyle.color0              "nothing"
+            dict set opts_theme candlestickSeries.itemStyle.borderColor         "nothing"
+            dict set opts_theme candlestickSeries.itemStyle.borderColor0        "nothing"
+
+            dict set opts_theme treeSeries.symbol                               "emptyCircle"
+            dict set opts_theme treeSeries.symbolSize                           3
+
+            dict set opts_theme linesSeries.symbol                              "emptyCircle"
+            dict set opts_theme linesSeries.symbolSize                          3
+
+            dict set opts_theme radarSeries.symbol                              "circle"
+            
+            dict set opts_theme xAxis.splitLine.show                            "True"
+            dict set opts_theme yAxis.splitLine.show                            "True"
+            
+            dict set opts_theme xAxis3D.splitLine.show                          "True"
+            dict set opts_theme yAxis3D.splitLine.show                          "True"
+            dict set opts_theme zAxis3D.splitLine.show                          "True"
+            
+            dict set opts_theme radiusAxis.axisTick.show                        "True"
+            dict set opts_theme radiusAxis.axisLabel.color                      "nothing"
+
+            dict set opts_theme radarCoordinate.axisTick.show                   "True"
+            dict set opts_theme radarCoordinate.axisLabel.color                 "nothing"
+
+            dict set opts_theme angleAxis.axisTick.show                         "True"
+            dict set opts_theme angleAxis.axisLabel.color                       "nothing"
+
+            dict set opts_theme singleAxis.axisTick.show                        "True"
+            dict set opts_theme singleAxis.axisLabel.color                      "nothing"
+
+            dict set opts_theme parallelAxis.axisTick.show                      "True"
+            dict set opts_theme parallelAxis.axisLabel.color                    "nothing"
+
+            foreach axis {xAxis yAxis xAxis3D yAxis3D zAxis3D} {
+                dict set opts_theme ${axis}.axisTick.show                   "True"
+                dict set opts_theme ${axis}.axisLabel.color                 "nothing"
+                dict set opts_theme ${axis}.axisLine.show                   "True"
+                dict set opts_theme ${axis}.axisLine.lineStyle.color        "#54555a"
+                dict set opts_theme ${axis}.axisLine.lineStyle.width        1
+                dict set opts_theme ${axis}.splitLine.lineStyle.color       "#dbdee4"
+                dict set opts_theme ${axis}.splitLine.lineStyle.width       1
+                dict set opts_theme ${axis}.splitArea.areaStyle.color       [list {rgba(234,237,245,0.5) rgba(255,255,255,0)}]
                 dict set opts_theme ${axis}.minorSplitLine.lineStyle.color  "nothing"
                 dict set opts_theme ${axis}.minorSplitLine.lineStyle.width  1
             }
