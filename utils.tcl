@@ -3,12 +3,13 @@
 #
 namespace eval ticklecharts {}
 
-proc ticklecharts::htmlMap {h html htmloptions} {
+proc ticklecharts::htmlMap {h html htmloptions chartOpts} {
     # Set options in html string.
     #
     # h            - huddle object.
     # html         - template html.
     # htmloptions  - html string map options.
+    # chartOpts    - chart options.
     #
     # Returns list map html
 
@@ -56,6 +57,15 @@ proc ticklecharts::htmlMap {h html htmloptions} {
             dict set mapoptions $style [format {width:%s;} $width]
         } elseif {($width eq "nothing") && ($height ne "nothing")} {
             dict set mapoptions $style [format {height:%s;} $height]
+        }
+    }
+
+    # Add dark mode if 'darkMode' option is defined.
+    dict set mapoptions "%echartstheme%" null
+    if {[dict exists $chartOpts "@B=darkMode"]} {
+        set value [dict get $chartOpts "@B=darkMode"]
+        if {[ticklecharts::typeOf $value] eq "bool" && $value} {
+            dict set mapoptions "%echartstheme%" [format {"%s"} "dark"]
         }
     }
 
