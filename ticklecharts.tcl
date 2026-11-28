@@ -260,7 +260,7 @@ package require huddle 0.3
 namespace eval ticklecharts {
     variable version         3.2.8 ; # ticklEcharts version
     variable echarts_version 6.1.0 ; # Echarts version    (https://echarts.apache.org/en/changelog.html#v6-1-0)
-    variable gl_version      2.0.9 ; # Echarts GL version (https://github.com/ecomfe/echarts-gl)
+    variable gl_version      2.1.0 ; # Echarts GL version (https://github.com/ecomfe/echarts-gl)
     variable wc_version      2.1.0 ; # wordCloud version  (https://github.com/ecomfe/echarts-wordcloud)
     variable gmap_version    1.7.0 ; # gmap version       (https://github.com/plainheart/echarts-extension-gmap)
     variable keyGMAPI        "??"  ; # Please replace '??' with your own API key.
