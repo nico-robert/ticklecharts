@@ -1,5 +1,5 @@
 .DS_Store
 ticklecharts_test.tcl
 ticklecharts_cdp.tcl
-html/all.html
+template/all.html
 .vscode
