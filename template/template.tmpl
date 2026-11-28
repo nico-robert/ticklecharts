@@ -8,7 +8,13 @@
   <body>
     <div id="%divid%" class="%class%" style="%style%"></div>
     <script>
-      var %jschartvar% = echarts.init(document.getElementById("%divid%"), null, {renderer: "%renderer%"});
+      var %jschartvar% = echarts.init(
+        document.getElementById("%divid%"), 
+        %echartstheme%, 
+        {
+          renderer: "%renderer%"
+        }
+      );
       var %jsvar% = %json%;
       %jschartvar%.setOption(%jsvar%);
     </script>
