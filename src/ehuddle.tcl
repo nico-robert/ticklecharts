@@ -402,7 +402,7 @@ proc ticklecharts::eHuddleCritcl {bool} {
 
     if {$bool} {
         if {![catch {
-            uplevel 1 [list source [file join $edir ehuddlecrit.tcl]]
+            uplevel 1 [list source [file join $edir src ehuddlecrit.tcl]]
         } infocrit]
         } {
             # JsonDump
