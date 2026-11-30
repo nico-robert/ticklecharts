@@ -354,7 +354,7 @@ foreach class {
                         svg {set dataImg $data ; set mode w+}
                     }
                     set fp [open $outfile $mode]
-                    puts $fp $dataImg
+                    puts -nonewline $fp $dataImg
                     if {$::ticklecharts::htmlstdout} {
                         puts stdout [format "${renderer}:%s" \
                             [file nativename $outfile] \
