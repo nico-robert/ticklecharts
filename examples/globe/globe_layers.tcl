@@ -10,7 +10,11 @@ try {
     # https://wiki.tcl-lang.org/page/HTTPS
     #
     package require http 2
-    if {[catch {package require -exact tls 1.7.22}]} {package require tls 1.7}
+    if {[catch {package require -exact tls 1.7.22}]} {
+        if {[catch {package require tls 2.0}]} {
+            package require tls 1.7
+        }
+    }
 
     # upload image from github
     http::register https 443 [list ::tls::socket -autoservername true]
