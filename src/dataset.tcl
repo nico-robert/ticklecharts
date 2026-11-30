@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2024 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -31,29 +31,10 @@ oo::class create ticklecharts::dataset {
             set value [list $value]
         }
 
-        foreach line [split [lindex [info class constructor [self class]] 1] "\n"] {
-            if {[string match {*-minversion [0-9]*} $line]} {
-                # Adds minus sign to key to control 
-                # Simply to check whether properties with a minus sign are also accepted.
-                ${ns}::setdef options -[lindex $line 2] -minversion {} -validvalue {} -type null -default "nothing"
-            }
-        }
-
         foreach item $value {
 
             if {[llength $item] % 2} {
                 error "dataset 'item' list must have an even number of elements."
-            }
-
-            # Keep compatibility with previous versions.
-            # Removes the minus sign at the beginning of the key.
-            # Note : Both are accepted, with or without.
-            foreach {key info} $item {
-                if {[string range $key 0 0] eq "-"} {
-                    set item   [dict remove $item $key]
-                    set newkey [string range $key 1 end]
-                    dict set item $newkey $info
-                }
             }
 
             set source [my source $item sType]
