@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {
@@ -22,6 +22,27 @@ namespace eval ticklecharts {
         }
 
     }; ::huddle::addType ::huddle::types::jsfunc
+
+    # Adds jsfunc as huddle type.
+    namespace eval ::huddle::types::se {
+        variable settings 
+
+        # type definition
+        set settings {
+            publicMethods "se"
+            tag "se" 
+            isContainer "no"
+        }
+
+        proc se {arg} {
+            return [wrap [list se $arg]]
+        }
+
+        proc jsondump {huddle_object offset newline nextoff} {
+            return [format {"%s"} [[lindex $huddle_object 1 1] get]]
+        }
+
+    }; ::huddle::addType ::huddle::types::se
 
     # Adds elist.n as huddle type.
     namespace eval ::huddle::types::listPn {
@@ -96,7 +117,7 @@ oo::define ticklecharts::ehuddle {
                 "@S"    {set value [list HUDDLE [list s $info]]}
                 "@N"    {set value [list HUDDLE [list num $info]]}
                 "@NULL" {set value [list HUDDLE null]}
-                "@SE"   {set value [list HUDDLE [list s [$info get]]]}
+                "@SE"   {set value [list HUDDLE [list se $info]]}
                 "@LS"   {
                         if {[llength $info] == 1} {
                             set info [join $info]
@@ -286,20 +307,9 @@ oo::define ticklecharts::ehuddle {
 
     method dump {} {
         # Transform huddle to JSON
-        # replace special chars by space, etc.
         # 
         # Returns JSON
-        set lstringmap {
-            <@!> " "
-            <s!> ""
-            <n?> "\\n"
-            <0123> \{
-            <0125> \}
-            <091> \[
-            <093> \]
-            \\/ /
-        }
-        return [string map $lstringmap [huddle jsondump [my extract]]]
+        return [huddle jsondump [my extract]]
     }
 }
 
@@ -348,7 +358,7 @@ proc ticklecharts::ehuddleListMap data {
                     switch -exact -- [ticklecharts::typeOf $v] {
                         num     {list num $v}
                         null    {list null}
-                        str.e   {list s [$v get]}
+                        str.e   {list se $v}
                         struct  {$v structHuddle}
                         default {list s $v}
                     }
@@ -372,7 +382,7 @@ proc ticklecharts::ehuddleListInsert data {
         switch -exact -- [ticklecharts::typeOf $val] {
             num     {lappend listv [list num $val]}
             null    {lappend listv [list null]}
-            str.e   {lappend listv [list s [$val get]]}
+            str.e   {lappend listv [list se $val]}
             struct  {lappend listv [$val structHuddle]}
             default {lappend listv [list s $val]}
         }
