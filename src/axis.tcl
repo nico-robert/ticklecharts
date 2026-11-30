@@ -395,31 +395,9 @@ proc ticklecharts::singleAxis {value} {
 
 proc ticklecharts::parallelAxis {value} {
 
-    set setopts {}
-    foreach line [split [info body ticklecharts::parallelAxis] "\n"] {
-        if {[string match {*-minversion [0-9]*} $line]} {
-            # Adds minus sign to key to control 
-            # Simply to check whether properties with a minus sign are also accepted.
-            lappend setopts [list setdef options -[lindex $line 2] -minversion {} -validvalue {} -type null -default "nothing"]
-        }
-    }
-
     foreach item $value {
 
         if {[llength $item] % 2} ticklecharts::errorEvenArgs
-
-        # Inserts properties with minus sign.
-        foreach val $setopts {{*}$val}
-
-        # Removes minus sign at the beginning of the item key.
-        # Note: both are accepted.
-        foreach {key info} $item {
-            if {[string range $key 0 0] eq "-"} {
-                set item   [dict remove $item $key]
-                set newkey [string range $key 1 end]
-                dict set item $newkey $info
-            }
-        }
 
         setdef options id              -minversion 5       -validvalue {}                  -type str|null            -trace yes  -default "nothing"
         setdef options dim             -minversion 5       -validvalue {}                  -type num                 -trace no   -default 0
