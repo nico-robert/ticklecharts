@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2025 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -847,6 +847,42 @@ set critCmd [string map [list \
                     Tcl_AppendObjToObj(dataobj, q);
 
                     return dataobj;
+
+                } else if (!strcmp(type, "se")) {
+                    Tcl_Obj* node = huddleUnwrapC(interp, huddle_object);
+                    if (node == NULL) return NULL;
+
+                    Tcl_Obj* seObj = NULL;
+                    if (Tcl_ListObjIndex(interp, node, 1, &seObj) != TCL_OK || seObj == NULL) {
+                        Tcl_SetObjResult(
+                            interp,
+                            Tcl_ObjPrintf("error(huddleJsonDumpC): invalid 'se' node.")
+                        );
+                        return NULL;
+                    }
+
+                    Tcl_Obj* cmd[2];
+                    cmd[0] = seObj;
+                    cmd[1] = Tcl_NewStringObj("get", 3);
+
+                    Tcl_IncrRefCount(cmd[0]);
+                    Tcl_IncrRefCount(cmd[1]);
+
+                    int rc = Tcl_EvalObjv(interp, 2, cmd, 0);
+
+                    Tcl_DecrRefCount(cmd[0]);
+                    Tcl_DecrRefCount(cmd[1]);
+
+                    if (rc != TCL_OK) {
+                        Tcl_SetObjResult(
+                            interp,
+                            Tcl_ObjPrintf("error(huddleJsonDumpC): %s",
+                            Tcl_GetString(Tcl_GetObjResult(interp)))
+                        );
+                        return NULL;
+                    }
+
+                    return Tcl_ObjPrintf("\"%s\"", Tcl_GetString(Tcl_GetObjResult(interp)));
 
                 } else if (!strcmp(type, "null")) {
                     // null
