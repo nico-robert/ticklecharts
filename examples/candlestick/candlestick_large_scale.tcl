@@ -6,6 +6,7 @@ lappend auto_path [file dirname [file dirname [file dirname [file dirname [file 
 # v4.0 : Update example with the new 'Add' method for chart series.
 # v5.0 : Update of the dataset class example with key property without the minus sign at the beginning.
 #        Note : Both are accepted, with or without.
+# v6.0 : <n?> is not supported anymore, replace it with new estr class.
 
 # source all.tcl
 if {[catch {package present ticklecharts}]} {package require ticklecharts}
@@ -40,7 +41,7 @@ proc getSign {data dataIndex openVal closeVal closeDimIdx} {
 proc generateOHLC {count} {
 
     set data {}
-    set base [clock scan {2011-01-01<n?>0:0:0} -format {%Y-%m-%d<n?>%H:%M:%S}]
+    set base [clock scan {2011-01-01\n0:0:0} -format {%Y-%m-%d\n%H:%M:%S}]
     set baseValue [expr {rand() * 12000}]
     set dayRange 12
 
@@ -63,7 +64,7 @@ proc generateOHLC {count} {
 
         set cc [clock scan {+60 seconds} -base $base]
 
-        set a [clock format $cc -format {%Y-%m-%d<n?>%H:%M:%S}]
+        set a [clock format $cc -format {%Y-%m-%d\n%H:%M:%S}]
         set b [format %.2f [lindex $boxVals $openIdx]]
         set c [format %.2f [lindex $boxVals 3]]
         set d [format %.2f [lindex $boxVals 0]]
@@ -71,7 +72,7 @@ proc generateOHLC {count} {
         set f [format %.0f $volumn]
         set g [getSign $data $i [lindex $boxVals $openIdx] [lindex $boxVals $closeIdx] 4]
 
-        lappend data [list $a $b $c $d $e $f $g]
+        lappend data [list [new estr $a] $b $c $d $e $f $g]
 
         set base $cc
 

@@ -1,6 +1,7 @@
 lappend auto_path [file dirname [file dirname [file dirname [file dirname [file normalize [info script]]]]]]
 
 # v1.0 : Initial example (matrix layout with one grid + line chart per cell)
+# v2.0 : <n?> is not supported anymore, replace it with new estr class.
 
 if {[catch {package present ticklecharts}]} {package require ticklecharts}
 
@@ -41,12 +42,12 @@ set seriesFakeDataLength 365
 
 set xData {Mon Tue Wed Thu Fri}
 set yData [list \
-    [list value {8:00<n?>~<n?>10:00}] \
-    [list value {10:00<n?>~<n?>12:00}] \
-    [list value {12:00<n?>~<n?>14:00} size 55] \
-    [list value {14:00<n?>~<n?>16:00}] \
-    [list value {16:00<n?>~<n?>18:00}] \
-    [list value {18:00<n?>~<n?>20:00}] \
+    [list value {8:00\n~\n10:00}] \
+    [list value {10:00\n~\n12:00}] \
+    [list value {12:00\n~\n14:00} size 55] \
+    [list value {14:00\n~\n16:00}] \
+    [list value {16:00\n~\n18:00}] \
+    [list value {18:00\n~\n20:00}] \
 ]
 
 $chart SetOptions -tooltip {trigger "axis"} \
@@ -108,7 +109,7 @@ foreach yItem $yData {
 
             $chart SetOptions -grid [list id $id \
                 coordinateSystem "matrix" \
-                coord [list [list $xval $yval]] \
+                coord [list [list $xval [new estr $yval]]] \
                 top 10 bottom 10 \
                 left "center" width "90%" \
                 containLabel "True"

@@ -2,6 +2,7 @@ lappend auto_path [file dirname [file dirname [file dirname [file dirname [file 
 
 # v1.0 : Initial example
 # v2.0 : Update example with the new 'Add' method for chart series.
+# v3.0 : <n?> is not supported anymore, replace it with new estr class.
 
 proc commify number {
     # From wiki (always !!) 
@@ -19,13 +20,12 @@ proc next {idx} {
 
 }
 
-
 proc generateData {count} {
     global base
 
     for {set i 0} {$i < $count} {incr i} {
 
-        lappend categoryData [clock format $base -format {%Y-%m-%d<n?>%H:%M:%S}]
+        lappend categoryData [new estr [clock format $base -format {%Y-%m-%d\n%H:%M:%S}]]
         lappend valueData [format %.2f [next $i]]
         set base [clock scan {+1000 seconds} -base $base]
     }
@@ -33,17 +33,16 @@ proc generateData {count} {
     return [list $categoryData $valueData]
 }
 
+# source all.tcl
+if {[catch {package present ticklecharts}]} {package require ticklecharts}
+
 set baseValue [expr {rand() * 1000}]
-set base [clock scan {2011-01-01<n?>0:0:0} -format {%Y-%m-%d<n?>%H:%M:%S}]
+set base [clock scan {2011-01-01\n0:0:0} -format {%Y-%m-%d\n%H:%M:%S}]
 set smallBaseValue 0
 
 set dataCount 5000
 
 lassign [generateData $dataCount] categoryData valueData
-
-
-# source all.tcl
-if {[catch {package present ticklecharts}]} {package require ticklecharts}
 
 set chart [ticklecharts::chart new]
 
