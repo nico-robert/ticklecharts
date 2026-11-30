@@ -17,7 +17,6 @@ foreach class {
             # args - Options described below.
             # 
             # -address           - Local adress.
-            # -port              - Port number.
             # -exe               - Full path executable.
             # -html              - Html fragment.
             # -renderer          - base64, png or svg.
@@ -38,18 +37,24 @@ foreach class {
                 my variable connection
                 my variable timeout
                 my variable jschartvar
+                my variable profileDir
+                my variable browserChan
+                my variable browserLog
 
                 package require huddle::json
                 package require websocket
 
                 if {[llength $args] % 2} {
                     error "wrong # args: should be \"[self] [self method]\
-                          ?-port port? ...\""
+                          ?-renderer renderer? ...\""
                 }
 
                 set imginfo -1
                 set connection 0
                 set isrendered 0
+                set browserChan ""
+                set profileDir ""
+
                 # Gets arguments options
                 foreach {key info} [ticklecharts::renderOptions $args [self method]] {
                     set k  [string map {- ""} $key]
@@ -151,10 +156,10 @@ foreach class {
                 # A temporary file is created when the command is executed.
                 # This may change in future versions of 'ticklEcharts'
                 set htmltmpfile [ticklecharts::htmlTmpFile $html]
-                my StartBrowser $exe $port $address $htmltmpfile
+                set wsport [my StartBrowser $exe $address $htmltmpfile]
 
                 if {$browser != 2} {
-                    set url "http://${address}:${port}/json"
+                    set url "http://${address}:${wsport}/json"
                     my ConnectLocalHost $url $htmltmpfile
                     vwait [my varname forever]
                 }
@@ -164,20 +169,35 @@ foreach class {
             } on error {result options} {
                 error "error(snap): [dict get $options -errorinfo]"
             } finally {
+                # Wait for the browser exit (EOF on its output pipe).
+                catch {
+                    set end [expr {[clock milliseconds] + 5000}]
+                    while {![eof $browserChan] && [clock milliseconds] < $end} {
+                        after 50 [list set [my varname tick] 1]
+                        vwait [my varname tick]
+                    }
+                    close $browserChan
+                }
+                # Delete temporary profile directory.
+                catch {file delete -force $profileDir}
                 # Delete temporary file.
                 catch {file delete -force $htmltmpfile}
             }
         }
 
-        method StartBrowser {exe port address tmpfile} {
+        method StartBrowser {exe address tmpfile} {
             # Start Browser.
             #
             # exe      - full path executable.
-            # port     - port number.
             # adress   - adress local host.
             # tempfile - full path html temporary file.
             #
+            # Returns the real port number.
+            #
             my variable browser
+            my variable profileDir
+            my variable browserChan
+            my variable browserLog
 
             if {$::tcl_platform(platform) eq "windows"} {
                 set fileUrl "file:///[string map {\\ /} $tmpfile]"
@@ -185,14 +205,20 @@ foreach class {
                 set fileUrl "file://$tmpfile"
             }
 
+            # The browser writes the 'DevToolsActivePort' file in its
+            # profile directory, so a dedicated one is used.
+            set profileDir "[file rootname $tmpfile]_profile"
+            file mkdir $profileDir
+
             if {$::ticklecharts::snapdebug} {
                 puts stderr "DEBUG: $exe\
-                    port=$port address=$address url=$fileUrl"
+                    address=$address url=$fileUrl"
             }
 
             set cmd [list $exe \
-                        --remote-debugging-port=$port \
+                        --remote-debugging-port=0 \
                         --remote-debugging-address=$address \
+                        --user-data-dir=$profileDir \
                         --headless=new \
                         --disable-gpu \
                         --no-sandbox \
@@ -201,71 +227,54 @@ foreach class {
                         --disable-background-networking \
                         $fileUrl]
 
-            set f [open "|$cmd 2>@1" r]
-            fconfigure $f -blocking 0
-            fileevent $f readable [callback ReadBrowser $f]
-            vwait [my varname browser]
+            set browserLog {}
+            set browser 0
+            set browserChan [open "|$cmd 2>@1" r]
+            fconfigure $browserChan -blocking 0
+            fileevent $browserChan readable [callback ReadBrowser $browserChan]
 
-            if {$browser != 1} {
-                error "error(snap): Chrome failed to start properly."
+            # With port 0 the real port is on the first line
+            # of the 'DevToolsActivePort' file.
+            set wsport [my DevToolsPort $profileDir]
+
+            if {$wsport eq ""} {
+                error "error(snap): Chrome failed to start properly.\
+                    Last browser messages:\n[join $browserLog \n]"
             }
 
             if {$::ticklecharts::snapdebug} {
-                puts stderr "DEBUG: Chrome started, \
+                puts stderr "DEBUG: Chrome started on port $wsport,\
                     waiting before connecting..."
             }
+
+            return $wsport
         }
 
+
         method ReadBrowser {f} {
-            # Capture stderr, stdout '-exe' file.
+            # Drain the output (stdout, stderr) of the browser and detect
+            # its exit.
             #
             # f - open file
             #
             my variable browser
+            my variable browserLog
 
-            set status [catch {gets $f line} result]
-            if {$status != 0} {
-                puts stderr "error(snap): $result"
+            if {[catch {gets $f line} result]} {
+                # Read error.
                 set browser 2
+                fileevent $f readable {}
             } elseif {$result >= 0} {
-                if {[string match {*ERROR:*} $line]} {
-                    # Errors to ignore (specific to Edge/Chrome or macOS).
-                    # These errors are not critical and can be ignored.
-                    # They are not related to the 'SnapShot' method.
-                    if {
-                        [string match "*error code 577*" $line] ||
-                        [string match "*EDGE_IDENTITY:*" $line] ||
-                        [string match "*edge_auth_errors*" $line] ||
-                        [string match "*kImplicitSignInFailure*" $line] ||
-                        [string match "*CVDisplayLinkCreateWithCGDisplay failed*" $line] ||
-                        [string match "*TASK_CATEGORY_POLICY*" $line] ||
-                        [string match "*TASK_SUPPRESSION_POLICY*" $line] ||
-                        [string match "*kAccountProviderFetchError*" $line] ||
-                        [string match "*fallback_task_provider*" $line] ||
-                        [string match "*edge_elevation_service*" $line]
-                    } {
-                        if {$::ticklecharts::snapdebug} {
-                            puts stdout "Browser warning (ignored): \
-                                [string range $line 0 100]..."
-                        }
-                        set browser 1
-                    } else {
-                        # Real error
-                        puts stderr "error(snap): $line"
-                        set browser 2
-                    }
-                } elseif {[string match {*WARNING:*} $line]} {
-                    if {$::ticklecharts::snapdebug} {
-                        puts stdout $line
-                    }
-                    set browser 1
-                } else {
-                    set browser 1
+                if {$::ticklecharts::snapdebug} {
+                    puts stderr "DEBUG: browser: $line"
                 }
+                # Keep the last lines for the error message.
+                lappend browserLog $line
+                set browserLog [lrange $browserLog end-9 end]
             } elseif {[eof $f]} {
+                # The browser has exited.
                 set browser 2
-            } elseif {[fblocked $f]} {
-                # do nothing
+                fileevent $f readable {}
             }
         }
 
@@ -540,6 +549,41 @@ foreach class {
             set forever 1
 
             return {}
+        }
+
+        method DevToolsPort {dir {tries 50}} {
+            # Reads the port chosen by the browser.
+            #
+            # dir   - profile directory of the browser.
+            # tries - number of attempts.
+            #
+            # Returns the port number.
+            my variable browser
+
+            set apf [file join $dir DevToolsActivePort]
+
+            for {set i 0} {$i < $tries} {incr i} {
+                if {![catch {open $apf r} fp]} {
+                    set status [catch {read $fp} data]
+                    close $fp
+                    if {!$status} {
+                        set lines [split [string trim $data] \n]
+                        set candidate [string trim [lindex $lines 0]]
+                        if {
+                            [llength $lines] >= 2 &&
+                            [string is integer -strict $candidate]
+                        } {
+                            return $candidate
+                        }
+                    }
+                }
+                # No need to wait if the browser has exited.
+                if {$browser == 2} {break}
+                after 100 [list set [my varname tick] 1]
+                vwait [my varname tick]
+            }
+
+            return ""
         }
 
         # export new method.
