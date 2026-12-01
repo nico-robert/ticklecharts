@@ -122,9 +122,13 @@ oo::define ticklecharts::ehuddle {
                         if {[llength $info] == 1} {
                             set info [join $info]
                         }
-                        set value [format {HUDDLE {L {%s}}} [ \
-                            lmap str $info {list s $str} \
-                        ]]
+                        set value [format {HUDDLE {L {%s}}} [lmap str $info {
+                            if {[ticklecharts::iseStringClass $str]} {
+                                list se $str
+                            } else {
+                                list s $str
+                            }
+                        }]]
                     }
                 "@LN"   {
                         set listv [ticklecharts::ehuddleListNum $info]
