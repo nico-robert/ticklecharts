@@ -1,4 +1,4 @@
-# Copyright (c) 2022-2024 Nicolas ROBERT.
+# Copyright (c) 2022-2026 Nicolas ROBERT.
 # Distributed under MIT license. Please see LICENSE for details.
 #
 namespace eval ticklecharts {}
@@ -150,19 +150,19 @@ oo::define ticklecharts::Gridlayout {
                         set data_name {}
                         foreach s_opts [lsearch -all [$chart options] *=series] {
                             set myserie [lindex [$chart options] $s_opts+1]
-                            # if item data.
+                            # Series name
+                            set serie_name [ticklecharts::gridlayoutGetName $myserie]
                             if {[dict exists $myserie @DO=data @AO]} {
                                 foreach data_item [dict get $myserie @DO=data @AO] {
-                                    if {[dict exists $data_item @S=name]} {
-                                        lappend data_name [dict get $data_item @S=name]
-                                    } else {
-                                        if {[dict get $myserie @S=name] ni $data_name} {
-                                            lappend data_name [dict get $myserie @S=name]
-                                        }
+                                    set item_name [ticklecharts::gridlayoutGetName $data_item]
+                                    if {$item_name ne ""} {
+                                        lappend data_name $item_name
+                                    } elseif {$serie_name ni $data_name} {
+                                        lappend data_name $serie_name
                                     }
                                 }
                             } else {
-                                lappend data_name [dict get $myserie @S=name]
+                                lappend data_name $serie_name
                             }
                         }
                         # Adds data name in legend.
@@ -516,6 +516,24 @@ oo::define ticklecharts::Gridlayout {
 
     # export of methods
     export Add Render SetGlobalOptions
+}
+
+proc ticklecharts::gridlayoutGetName {opts} {
+    # Gets 'name' value from a series (or a data item) options dict.
+    # The key is '@S=name' for a plain string, or '@SE=name' when the value
+    # is an eString object.
+    #
+    # opts - dict options
+    #
+    # Returns name, or an empty string if not found.
+    foreach key {@S=name @SE=name} {
+        if {[dict exists $opts $key]} {
+            set name [dict get $opts $key]
+            return $name
+        }
+    }
+
+    return ""
 }
 
 proc ticklecharts::isGridlayoutClass {value} {
