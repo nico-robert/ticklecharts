@@ -91,7 +91,7 @@ foreach class {
                     }
                 }
                 foreach c $charts {
-                    foreach {keyP value} [my getTrace] {
+                    foreach {keyP value} [$c getTrace] {
                         # 'track' list filter.
                         if {[string match -nocase {*animation*} $keyP]} {
                             if {$value ni {null nothing}} {
