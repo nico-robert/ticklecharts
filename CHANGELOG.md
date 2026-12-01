@@ -255,3 +255,19 @@ replace the html template file `template.html` with a string. See [this file](ex
 - Adds `elist.n` as huddle type (improves performance ++).
 ## 04-Jul-2025 : 3.2.8
 - Try to fix Chrome DevTools Protocol connection issues in `SnapShot` method.
+## 01-Dec-2026 : 4.0.0
+- Adds support for ECharts `v6.1.0`.
+- Updates ECharts GL to `v2.1.0`.
+- Adds new ECharts v6+ options and improves property validation.
+- Adds support for the `chord` series type and the new `matrix` option.
+- Adds support for multiple lists in the `title` and `grid` options.
+- Adds support for the `se` (eString) huddle type in JSON serialization.
+- Improves `GridLayout` support for `eString` items and series names.
+- Fixes axis handling in line and bar series to correctly account for `axisIndex`.
+- Improves theme management and compatibility with ECharts versions earlier than `6.0.0`.
+- Adds dark mode support for ECharts and updates chart templates accordingly.
+- Reworks SnapShot browser startup with automatic port selection and temporary profiles.
+- Removes the `AddXXXSeries` methods (**breaking change**).
+- Removes support for option names prefixed with a minus sign in `parallelAxis` and `dataset` (**breaking change**).
+- Removes HTML files from the examples directory, keeping only Tcl examples.
+- Removes the character mapping previously used in `ehuddle dump`; the `eString` class now handles this instead (**breaking change**).
