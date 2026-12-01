@@ -1,0 +1,120 @@
+<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1566 866">
+<rect width="1566" height="866" x="0" y="0" fill="none" stroke="#e5e7eb" rx="16" fill-opacity="0"></rect>
+<path d="M90.9976 802.5L1480.8735 802.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 650.5L1480.8735 650.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 499.5L1480.8735 499.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 347.5L1480.8735 347.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 195.5L1480.8735 195.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 43.5L1480.8735 43.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 802.5L1480.8735 802.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 650.5L1480.8735 650.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 499.5L1480.8735 499.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 347.5L1480.8735 347.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 195.5L1480.8735 195.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M90.9976 43.5L1480.8735 43.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="-6.125999450683594" transform="translate(90.9976 28.3)" fill="#54555a">Precipitation</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="-6.125999450683594" transform="translate(1480.8735 28.3)" fill="#54555a">Temperature</text>
+<path d="M90.9976 802.5L1480.8735 802.5" fill="none" stroke="#54555a" stroke-linecap="round" class="zr0-cls-0"></path>
+<path d="M-22.6699 -6l22.6699 0l0 12l-22.6699 0Z" transform="translate(82.9976 802.448)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(82.9976 802.448)" fill="#54555a">0 ml</text>
+<path d="M-29.3437 -6l29.3438 0l0 12l-29.3437 0Z" transform="translate(82.9976 650.6184)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(82.9976 650.6184)" fill="#54555a">50 ml</text>
+<path d="M-36.0176 -6l36.0176 0l0 12l-36.0176 0Z" transform="translate(82.9976 498.7888)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(82.9976 498.7888)" fill="#54555a">100 ml</text>
+<path d="M-36.0176 -6l36.0176 0l0 12l-36.0176 0Z" transform="translate(82.9976 346.9592)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(82.9976 346.9592)" fill="#54555a">150 ml</text>
+<path d="M-36.0176 -6l36.0176 0l0 12l-36.0176 0Z" transform="translate(82.9976 195.1296)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(82.9976 195.1296)" fill="#54555a">200 ml</text>
+<path d="M-36.0176 -6l36.0176 0l0 12l-36.0176 0Z" transform="translate(82.9976 43.3)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(82.9976 43.3)" fill="#54555a">250 ml</text>
+<path d="M0 -6l23.4727 0l0 12l-23.4727 0Z" transform="translate(1488.8735 802.448)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(1488.8735 802.448)" fill="#54555a">0 °C</text>
+<path d="M0 -6l23.4727 0l0 12l-23.4727 0Z" transform="translate(1488.8735 650.6184)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(1488.8735 650.6184)" fill="#54555a">5 °C</text>
+<path d="M0 -6l30.1465 0l0 12l-30.1465 0Z" transform="translate(1488.8735 498.7888)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(1488.8735 498.7888)" fill="#54555a">10 °C</text>
+<path d="M0 -6l30.1465 0l0 12l-30.1465 0Z" transform="translate(1488.8735 346.9592)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(1488.8735 346.9592)" fill="#54555a">15 °C</text>
+<path d="M0 -6l30.1465 0l0 12l-30.1465 0Z" transform="translate(1488.8735 195.1296)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(1488.8735 195.1296)" fill="#54555a">20 °C</text>
+<path d="M0 -6l30.1465 0l0 12l-30.1465 0Z" transform="translate(1488.8735 43.3)" fill="none" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(1488.8735 43.3)" fill="#54555a">25 °C</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(190.2744 810.448)" fill="#54555a">Mon</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(388.8281 810.448)" fill="#54555a">Tue</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(587.3818 810.448)" fill="#54555a">Wed</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(785.9355 810.448)" fill="#54555a">Thu</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(984.4893 810.448)" fill="#54555a">Fri</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(1183.043 810.448)" fill="#54555a">Sat</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(1381.5967 810.448)" fill="#54555a">Sun</text>
+<path d="M-5 -5l318.4434 0l0 24l-318.4434 0Z" transform="translate(628.7783 5)" fill="none" stroke="#b7b9be" stroke-width="0" class="zr0-cls-0"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(628.7783 5)" fill="#5070dd" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="30" y="7" transform="translate(628.7783 5)" fill="#54555a">Evaporation</text>
+<path d="M0 0l94.043 0l0 14l-94.043 0Z" transform="translate(628.7783 5)" fill="none" class="zr0-cls-1"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(732.8213 5)" fill="#b6d634" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="30" y="7" transform="translate(732.8213 5)" fill="#54555a">Precipitation</text>
+<path d="M0 0l96.0352 0l0 14l-96.0352 0Z" transform="translate(732.8213 5)" fill="none" class="zr0-cls-1"></path>
+<path d="M0 7L25 7" transform="translate(839.8564 5)" fill="#000" stroke="#505372" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr0-cls-0"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(839.8564 5)" fill="#fff" stroke="#505372" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="30" y="7" transform="translate(839.8564 5)" fill="#54555a">Temperature</text>
+<path d="M-1 0.4l98.3652 0l0 13.2l-98.3652 0Z" transform="translate(839.8564 5)" fill="none" class="zr0-cls-1"></path>
+<path d="M110.8529 802.448l75.6395 0l0 -6.0732l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M309.4067 802.448l75.6395 0l0 -14.8793l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M507.9604 802.448l75.6395 0l0 -21.2561l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M706.5141 802.448l75.6395 0l0 -70.4489l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M905.0678 802.448l75.6395 0l0 -77.7368l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M1103.6215 802.448l75.6395 0l0 -232.9066l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M1302.1752 802.448l75.6395 0l0 -411.7619l-75.6395 0Z" fill="#5070dd" class="zr0-cls-2"></path>
+<path d="M194.0564 802.448l75.6395 0l0 -7.8951l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<path d="M392.6101 802.448l75.6395 0l0 -17.9159l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<path d="M591.1638 802.448l75.6395 0l0 -27.3293l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<path d="M789.7175 802.448l75.6395 0l0 -80.166l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<path d="M988.2712 802.448l75.6395 0l0 -87.1502l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<path d="M1186.8249 802.448l75.6395 0l0 -214.6871l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<path d="M1385.3786 802.448l75.6395 0l0 -533.2256l-75.6395 0Z" fill="#b6d634" class="zr0-cls-3"></path>
+<g clip-path="url(#zr0-c0)">
+<path d="M190.2744 741.7162L388.8281 735.643L587.3818 702.2405L785.9355 665.8013L984.4893 611.1427L1183.043 492.7156L1381.5967 186.0198L1580.1504 91.8855L1778.7041 104.0318L1977.2578 301.4103L2175.8115 438.0569L2374.3652 614.1793" fill="none" stroke="#505372" stroke-width="2" stroke-linejoin="bevel" class="zr0-cls-5"></path>
+</g>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,190.2744,741.7162)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,388.8281,735.643)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,587.3818,702.2405)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,785.9355,665.8013)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,984.4893,611.1427)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,1183.043,492.7156)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,1381.5967,186.0198)" fill="#fff" stroke="#505372" stroke-width="1.3333333333333333" class="zr0-cls-6"></path>
+<defs >
+<clipPath id="zr0-c0">
+<path d="M89 42.3l1393 0l0 761.148l-1393 0Z" fill="#000" class="zr0-cls-4"></path>
+</clipPath>
+</defs>
+<style ><![CDATA[
+.zr0-cls-0:hover {
+pointer-events:none;
+}
+.zr0-cls-1:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+.zr0-cls-2:hover {
+cursor:pointer;
+fill:rgba(88,123,243,1);
+}
+.zr0-cls-3:hover {
+cursor:pointer;
+fill:rgba(200,235,57,1);
+}
+.zr0-cls-4:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr0-cls-5:hover {
+cursor:pointer;
+}
+.zr0-cls-6:hover {
+cursor:pointer;
+fill:rgba(255,255,255,1);
+}
+
+]]>
+
+</style>
+</svg>

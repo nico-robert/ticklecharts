@@ -1,0 +1,59 @@
+<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1566 866">
+<rect width="1566" height="866" x="0" y="0" fill="none" stroke="#e5e7eb" rx="16" fill-opacity="0"></rect>
+<path d="M75.0015 802.5L1519.02 802.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 676.5L1519.02 676.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 549.5L1519.02 549.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 423.5L1519.02 423.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 296.5L1519.02 296.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 170.5L1519.02 170.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 43.5L1519.02 43.5" fill="none" stroke="#dbdee4" class="zr0-cls-0"></path>
+<path d="M75.0015 802.5L1519.02 802.5" fill="none" stroke="#54555a" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 802.448)" fill="#54555a">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 675.9233)" fill="#54555a">50</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 549.3987)" fill="#54555a">100</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 422.874)" fill="#54555a">150</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 296.3493)" fill="#54555a">200</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 169.8247)" fill="#54555a">250</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" transform="translate(67.0015 43.3)" fill="#54555a">300</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(178.1457 810.448)" fill="#54555a">Mon</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(384.434 810.448)" fill="#54555a">Tue</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(590.7224 810.448)" fill="#54555a">Wed</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(797.0107 810.448)" fill="#54555a">Thu</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(1003.2991 810.448)" fill="#54555a">Fri</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(1209.5875 810.448)" fill="#54555a">Sat</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6.125999450683594" transform="translate(1415.8758 810.448)" fill="#54555a">Sun</text>
+<g clip-path="url(#zr0-c0)">
+<path d="M178.1457 422.874L384.434 220.4345L590.7224 235.6175L797.0107 250.8005L1003.2991 460.8314L1209.5874 430.4655L1415.8759 144.5197" fill="none" stroke="#5070dd" stroke-width="2" stroke-linejoin="bevel" class="zr0-cls-2"></path>
+</g>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,178.1457,422.874)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,384.434,220.4345)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,590.7224,235.6175)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,797.0107,250.8005)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,1003.2991,460.8314)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,1209.5874,430.4655)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(1.5,0,0,1.5,1415.8759,144.5197)" fill="#fff" stroke="#5070dd" stroke-width="1.3333333333333333" class="zr0-cls-3"></path>
+<defs >
+<clipPath id="zr0-c0">
+<path d="M74 42.3l1448 0l0 761.148l-1448 0Z" fill="#000" class="zr0-cls-1"></path>
+</clipPath>
+</defs>
+<style ><![CDATA[
+.zr0-cls-0:hover {
+pointer-events:none;
+}
+.zr0-cls-1:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr0-cls-2:hover {
+cursor:pointer;
+}
+.zr0-cls-3:hover {
+cursor:pointer;
+fill:rgba(255,255,255,1);
+}
+
+]]>
+
+</style>
+</svg>
